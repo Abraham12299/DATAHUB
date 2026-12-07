@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="description" content="DataHub — mobile real estate valuation with phone-trace measuring, live area calculations and exports.">
+<title>DataHub — Property Valuation</title>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --bg:#f1f5f9;
+    --surface:#ffffff;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --brand:#2563eb;
+    --brand-dark:#1d4ed8;
+    --brand-soft:#eff6ff;
+    --ok:#047857;
+    --ok-soft:#ecfdf5;
+    --warn:#b45309;
+    --warn-soft:#fffbeb;
+    --danger:#dc2626;
+    --danger-soft:#fef2f2;
+    --r-lg:18px;
+    --r-md:14px;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px -18px rgba(15,23,42,.4);
+  }
+
+  /* ============ BASE ============ */
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 560px at 110% -12%, #dbeafe 0%, rgba(219,234,254,0) 62%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p,dl,dd,dt,ul{margin:0}
+  ul{padding:0;list-style:none}
+  button{font:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(255,255,255,.86);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .logo{
+    width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(140deg,#3b82f6,#1d4ed8);
+    box-shadow:0 6px 16px -8px rgba(29,78,216,.95);
+  }
+  .brand-text h1{font-size:16px;line-height:1.1;letter-spacing:-.01em}
+  .brand-text p{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+  .save-pill{
+    font-size:11.5px;font-weight:700;color:var(--ok);
+    background:var(--ok-soft);border:1px solid #a7f3d0;
+    padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s;
+  }
+  .save-pill.is-busy{color:var(--brand-dark);background:var(--brand-soft);border-color:#bfdbfe}
+
+  /* ============ LAYOUT ============ */
+  main.wrap{
+    padding-top:16px;padding-bottom:16px;
+    display:grid;gap:14px;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"dash" "form" "inv";
+    align-items:start;
+  }
+  @media(min-width:1000px){
+    main.wrap{
+      padding-top:22px;padding-bottom:22px;gap:18px;
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-areas:"dash dash" "form inv";
+    }
+  }
+
+  /* ============ DASHBOARD ============ */
+  .dash{grid-area:dash;display:grid;gap:12px}
+  .stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px;box-shadow:var(--shadow);display:grid;gap:4px;min-width:0;
+  }
+  .stat--primary{
+    grid-column:1/-1;border:none;color:#fff;
+    background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 52%,#3b82f6 100%);
+    box-shadow:0 14px 30px -18px rgba(29,78,216,.95);
+  }
+  .stat-label{
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  }
+  .stat--primary .stat-label{color:rgba(255,255,255,.82)}
+  .stat-value-row{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .stat-value-row strong{
+    font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.12;
+    font-variant-numeric:tabular-nums;
+  }
+  .stat-unit{font-size:13px;font-weight:700;opacity:.8}
+  .stat-name{
+    font-size:17px !important;font-weight:700 !important;letter-spacing:-.01em !important;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%;
+  }
+  .stat-sub{font-size:12px;color:var(--muted);font-weight:500}
+  .stat--primary .stat-sub{color:rgba(255,255,255,.78)}
+  @media(min-width:640px){
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .stat--primary{grid-column:auto}
+    .stat-value-row strong{font-size:31px}
+    .stat-name{font-size:18px !important}
+  }
+
+  /* ============ EXPORT BAR ============ */
+  .export-bar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:11px 12px;box-shadow:var(--shadow);
+  }
+  .export-label{
+    flex:1 1 100%;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  }
+  .export-btns{display:flex;gap:8px;flex:1 1 100%}
+  .btn-export{
+    flex:1 1 0;min-width:0;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 8px;border-radius:11px;border:1px solid var(--line);
+    background:#f8fafc;color:var(--ink);
+    font-size:12.5px;font-weight:700;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,transform .08s;
+  }
+  .btn-export svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .btn-export:hover{background:var(--brand-soft);border-color:#bfdbfe;color:var(--brand-dark)}
+  .btn-export:active{transform:scale(.97)}
+  @media(min-width:560px){
+    .export-label{flex:0 0 auto;margin-right:auto}
+    .export-btns{flex:0 1 auto}
+    .btn-export{flex:0 0 auto;padding:9px 14px}
+  }
+
+  /* ============ CARDS ============ */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow);padding:16px;display:grid;gap:14px;min-width:0;
+  }
+  #intakeCard{grid-area:form}
+  #inventoryCard{grid-area:inv}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .card-head h2{font-size:15px;letter-spacing:-.01em}
+  .hint{
+    font-size:11px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);
+    border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .hint--edit{color:var(--warn);background:var(--warn-soft);border-color:#fcd34d}
+
+  /* ============ SEGMENTED MODE SWITCH ============ */
+  .segmented{
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    background:#f1f5f9;border:1px solid var(--line);border-radius:13px;padding:4px;
+  }
+  .segmented button{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 6px;border:none;border-radius:10px;background:transparent;
+    font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;
+    transition:background .15s,color .15s,box-shadow .15s;
+    white-space:nowrap;
+  }
+  .segmented button[aria-selected="true"]{
+    background:#fff;color:var(--brand-dark);
+    box-shadow:0 1px 3px rgba(15,23,42,.14);
+  }
+  .segmented svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ============ TRACE PANEL ============ */
+  .trace-panel{
+    display:grid;gap:12px;padding:14px;border-radius:var(--r-md);
+    background:linear-gradient(180deg,#f7fbff,#fbfdff);
+    border:1.5px solid #dbeafe;
+  }
+  .trace-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#334155}
+  .sensor-dot{
+    width:9px;height:9px;border-radius:50%;background:#94a3b8;flex:none;
+    transition:background .2s,box-shadow .2s;
+  }
+  .sensor-dot.ok{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+  .sensor-dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+  .sensor-dot.err{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+  .trace-hint{font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:500}
+  .trace-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .metric{
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:8px 4px;text-align:center;display:grid;gap:2px;min-width:0;
+  }
+  .metric span{
+    font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .metric strong{
+    font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .trace-points{display:grid;gap:5px;max-height:152px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .trace-point{
+    display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;
+    padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:9px;
+  }
+  .trace-point span{color:var(--muted);font-weight:600}
+  .trace-point b{font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
+  .trace-actions{display:grid;grid-template-columns:1.7fr 1fr;gap:8px}
+  .trace-actions .btn{padding:15px 10px;font-size:14px}
+  .stride-row{
+    display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;
+    flex-wrap:wrap;
+  }
+  .stride-row input{
+    width:78px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;
+    font:inherit;font-size:13px;font-weight:700;text-align:center;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .stride-row input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+  .trace-result{
+    display:grid;gap:7px;padding:12px;background:#fff;
+    border:1px solid #bfdbfe;border-radius:11px;
+  }
+  .trace-result .tr-head{
+    font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  }
+  .tr-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+  .tr-row dt{color:var(--muted);font-weight:500}
+  .tr-row dd{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .tr-verdict{
+    font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:9px;font-weight:600;
+    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155;
+  }
+  .tr-verdict--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
+  .tr-verdict--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
+  .tr-verdict--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
+
+  /* ============ FORM ============ */
+  .field{display:grid;gap:6px}
+  .field-label{
+    font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  }
+  .opt{font-style:normal;font-weight:600;font-size:10px;letter-spacing:0;text-transform:none;color:#94a3b8}
+  .input-wrap{position:relative;display:block}
+  .input-wrap input{
+    width:100%;padding:12px 48px 12px 13px;
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:16px;font-weight:600;color:var(--ink);
+    font-variant-numeric:tabular-nums;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .input-wrap input::placeholder{color:#cbd5e1;font-weight:500}
+  .input-wrap input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+  .input-wrap .unit{
+    position:absolute;right:13px;top:50%;transform:translateY(-50%);
+    font-size:12px;font-weight:700;color:var(--muted);pointer-events:none;
+  }
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+  /* shape picker */
+  .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .shape{
+    display:grid;justify-items:center;gap:5px;
+    padding:11px 4px;border:1.5px solid var(--line);border-radius:13px;background:#fff;
+    color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
+    transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
+  }
+  .shape svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+  .shape:hover{border-color:#bfdbfe;background:#f8fbff}
+  .shape[aria-checked="true"]{
+    border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+
+  /* summary */
+  .summary{
+    border:1.5px dashed var(--line);border-radius:var(--r-md);padding:14px;
+    background:#fbfdff;display:grid;gap:10px;
+    transition:border-color .2s,background .2s;
+  }
+  .summary.is-valid{border-style:solid;border-color:#bfdbfe;background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .summary-title{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .summary-area{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .summary-area strong{
+    font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .summary-area span{font-size:14px;font-weight:700;color:var(--muted)}
+  .summary-area em{font-size:12px;font-style:normal;font-weight:600;color:var(--muted)}
+  .summary-rows{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:11px}
+  .summary-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+  .summary-rows dt{color:var(--muted);font-weight:500}
+  .summary-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+
+  .notes{display:grid;gap:6px}
+  .note{
+    font-size:12px;line-height:1.45;padding:8px 11px;border-radius:10px;
+    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155;
+  }
+  .note--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
+  .note--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
+  .note--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
+  .note--muted{border-color:#cbd5e1;background:#f8fafc;color:#64748b}
+  .note--err{border-color:var(--danger);background:var(--danger-soft);color:#991b1b}
+
+  /* buttons */
+  .form-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 18px;border-radius:12px;border:1.5px solid transparent;
+    font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .08s, background .15s, box-shadow .15s, border-color .15s;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn-primary{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
+    box-shadow:0 10px 22px -12px rgba(29,78,216,.95);
+  }
+  .btn-primary:hover{box-shadow:0 14px 26px -12px rgba(29,78,216,1)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);flex:0 1 auto}
+  .btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  /* ============ INVENTORY ============ */
+  .room-list{display:grid;gap:9px}
+  .room{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;
+    padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .room:hover{border-color:#cbd5e1;box-shadow:0 8px 20px -16px rgba(15,23,42,.75)}
+  .room-info{min-width:0}
+  .room-title{display:flex;align-items:center;gap:7px;min-width:0}
+  .room-title h3{
+    font-size:14px;font-weight:700;letter-spacing:-.01em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
+  }
+  .room-dims{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .room-area{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .room-area strong{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .room-area span{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
+  .room-actions{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end}
+  @media(min-width:560px){
+    .room{grid-template-columns:minmax(0,1fr) auto auto}
+    .room-actions{grid-column:auto}
+  }
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#f8fafc;
+    color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .icon-btn:hover{background:#eef2ff;color:var(--brand-dark);border-color:#c7d2fe}
+  .icon-btn--danger:hover{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+
+  .chip{
+    font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;
+    background:#f1f5f9;color:var(--muted);border:1px solid var(--line);
+  }
+  .chip--rect{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .chip--circle{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
+  .chip--triangle{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+
+  .flag{
+    display:inline-grid;place-items:center;width:16px;height:16px;flex:none;
+    border-radius:50%;background:#fef3c7;color:#b45309;
+    font-size:10px;font-weight:800;border:1px solid #fcd34d;
+  }
+
+  .empty{
+    display:grid;justify-items:center;gap:7px;padding:28px 14px;text-align:center;
+    color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r-md);background:#fbfdff;
+  }
+  .empty svg{width:34px;height:34px;stroke:#cbd5e1;fill:none;stroke-width:1.6;stroke-linejoin:round}
+  .empty strong{font-size:13.5px;color:#475569}
+  .empty p{font-size:12px;max-width:250px;line-height:1.5}
+
+  /* ============ TOAST ============ */
+  .toast{
+    position:fixed;left:50%;bottom:22px;z-index:60;
+    transform:translate(-50%,20px);
+    background:#0f172a;color:#fff;font-size:13px;font-weight:600;
+    padding:12px 20px;border-radius:999px;text-align:center;
+    max-width:calc(100% - 32px);
+    box-shadow:0 16px 34px -12px rgba(15,23,42,.7);
+    opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast--ok{background:#065f46}
+  .toast--warn{background:#b45309}
+  .toast--err{background:#b91c1c}
+
+  .footer{
+    padding-top:4px;padding-bottom:34px;
+    text-align:center;font-size:11.5px;color:#94a3b8;font-weight:500;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>DataHub</h1>
+        <p>Real estate valuation</p>
+      </div>
+    </div>
+    <span class="save-pill" id="savePill">Local · saved</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="dash" aria-label="Dashboard">
+    <div class="stats">
+      <article class="stat stat--primary">
+        <span class="stat-label">Total building area</span>
+        <div class="stat-value-row">
+          <strong id="totalArea">0.00</strong><span class="stat-unit">m²</span>
+        </div>
+        <span class="stat-sub" id="totalAreaFt">0.00 ft²</span>
+      </article>
+
+      <article class="stat">
+        <span class="stat-label">Rooms</span>
+        <div class="stat-value-row"><strong id="roomCount">0</strong></div>
+        <span class="stat-sub">in inventory</span>
+      </article>
+
+      <article class="stat">
+        <span class="stat-label">Largest space</span>
+        <div class="stat-value-row"><strong class="stat-name" id="largestRoom">—</strong></div>
+        <span class="stat-sub" id="largestArea">no data</span>
+      </article>
+    </div>
+
+    <div class="export-bar">
+      <span class="export-label">Quick export</span>
+      <div class="export-btns">
+        <button class="btn-export" type="button" data-export="json">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
+          JSON
+        </button>
+        <button class="btn-export" type="button" data-export="csv">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>
+          CSV
+        </button>
+        <button class="btn-export" type="button" data-export="xls">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
+          Excel
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTAKE FORM ============ -->
+  <section class="card" id="intakeCard">
+    <div class="card-head">
+      <h2>Room intake</h2>
+      <span class="hint" id="modeHint">New room</span>
+    </div>
+
+    <div class="segmented" id="modeToggle" role="tablist" aria-label="Measurement method">
+      <button type="button" role="tab" data-mode="manual" aria-selected="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16 16 6l2 2L8 18z"/><path d="M14 8l2 2"/></svg>
+        Manual entry
+      </button>
+      <button type="button" role="tab" data-mode="trace" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+        Trace with phone
+      </button>
+    </div>
+
+    <!-- ---- TRACE PANEL ---- -->
+    <div class="trace-panel" id="tracePanel" hidden>
+      <div class="trace-head">
+        <span class="sensor-dot" id="sensorDot"></span>
+        <span id="sensorStatus">Checking sensors…</span>
+      </div>
+
+      <p class="trace-hint" id="traceHint">
+        Walk the room holding your phone. Tap <b>Mark point</b> at each corner — DataHub turns the
+        walked distances into the room's measurements.
+      </p>
+
+      <button type="button" class="btn btn-primary" id="enableSensors" hidden>Enable motion sensors</button>
+
+      <button type="button" class="btn btn-primary" id="startTrace">Start tracing</button>
+
+      <div id="traceActive" hidden>
+        <div class="trace-metrics">
+          <div class="metric"><span>Steps</span><strong id="tSteps">0</strong></div>
+          <div class="metric"><span>Walked</span><strong id="tDist">0.00 m</strong></div>
+          <div class="metric"><span>Time</span><strong id="tTime">0:00</strong></div>
+          <div class="metric"><span>Heading</span><strong id="tHead">—</strong></div>
+        </div>
+
+        <div class="trace-points" id="tracePoints" style="margin-top:12px"></div>
+
+        <div class="trace-actions" style="margin-top:12px">
+          <button type="button" class="btn btn-primary" id="markPoint">Mark point</button>
+          <button type="button" class="btn btn-ghost" id="stopTrace">Stop</button>
+        </div>
+      </div>
+
+      <div class="trace-result" id="traceResult" hidden aria-live="polite"></div>
+
+      <div class="stride-row">
+        <label for="strideInput">Stride length</label>
+        <input type="number" id="strideInput" step="0.01" min="0.30" max="1.50" value="0.72">
+        <span>m — adjust to match your pace</span>
+      </div>
+    </div>
+
+    <form id="roomForm" novalidate autocomplete="off">
+      <div class="field">
+        <label class="field-label" for="roomName">Room name</label>
+        <span class="input-wrap">
+          <input type="text" id="roomName" placeholder="e.g. Master bedroom" maxlength="60">
+        </span>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <span class="field-label" id="shapeLabel">Shape</span>
+        <div class="shapes" id="shapePicker" role="radiogroup" aria-labelledby="shapeLabel">
+          <button type="button" class="shape" data-shape="rect" role="radio" aria-checked="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg>
+            <span>Rectangle</span>
+          </button>
+          <button type="button" class="shape" data-shape="circle" role="radio" aria-checked="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+            <span>Circle</span>
+          </button>
+          <button type="button" class="shape" data-shape="triangle" role="radio" aria-checked="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 20.5 19.5H3.5z"/></svg>
+            <span>Triangle</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="shapeFields" style="display:grid;gap:12px;margin-top:14px"></div>
+
+      <!-- live summary -->
+      <div class="summary" id="summaryCard" aria-live="polite" style="margin-top:16px"></div>
+
+      <div class="form-actions" style="margin-top:14px">
+        <button type="submit" class="btn btn-primary" id="commitBtn">Add to inventory</button>
+        <button type="button" class="btn btn-ghost" id="cancelEdit" hidden>Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ INVENTORY ============ -->
+  <section class="card" id="inventoryCard">
+    <div class="card-head">
+      <h2>Inventory</h2>
+      <span class="hint" id="invCount">0</span>
+    </div>
+
+    <ul class="room-list" id="inventoryList"></ul>
+
+    <div class="empty" id="emptyState">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/></svg>
+      <strong>No rooms yet</strong>
+      <p>Measure a space, review the live summary, then commit it to your inventory.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap footer">DataHub · every measurement is stored locally in this browser</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONSTANTS
+     ============================================================ */
+  var STORAGE_KEY = 'datahub.inventory.v1';
+  var FT2 = 10.7639104167;
+
+  var SHAPES = {
+    rect: {
+      label: 'Rectangle',
+      fields: [
+        { key: 'length',   label: 'Length',            unit: 'm' },
+        { key: 'width',    label: 'Width',             unit: 'm' },
+        { key: 'diagonal', label: 'Measured diagonal', unit: 'm', optional: true }
+      ]
+    },
+    circle: {
+      label: 'Circle',
+      fields: [
+        { key: 'diameter', label: 'Diameter', unit: 'm' }
+      ]
+    },
+    triangle: {
+      label: 'Triangle',
+      fields: [
+        { key: 'a', label: 'Side A', unit: 'm' },
+        { key: 'b', label: 'Side B', unit: 'm' },
+        { key: 'c', label: 'Side C', unit: 'm' }
+      ]
+    }
+  };
+
+  /* ============================================================
+     SMALL HELPERS
+     ============================================================ */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmt(n, d) {
+    d = (d === undefined) ? 2 : d;
+    if (!Number.isFinite(n)) return '—';
+    return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function round(n, d) {
+    d = (d === undefined) ? 3 : d;
+    if (!Number.isFinite(n)) return 0;
+    var p = Math.pow(10, d);
+    return Math.round(n * p) / p;
+  }
+
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function stamp() {
+    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+           '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function dist2d(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  function formatTime(ms) {
+    var s = Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function buzz(pattern) {
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  var state = {
+    rooms: [],
+    shape: 'rect',
+    mode: 'manual',
+    editingId: null,
+    draft: { rect: {}, circle: {}, triangle: {} }
+  };
+
+  var els = {};
+
+  /* ============================================================
+     GEOMETRY ENGINE
+     ============================================================ */
+  function angleOpposite(a, b, c) {
+    var cos = (b * b + c * c - a * a) / (2 * b * c);
+    cos = Math.max(-1, Math.min(1, cos));
+    return Math.acos(cos) * 180 / Math.PI;
+  }
+
+  function triType(a, b, c) {
+    var eq = function (x, y) { return Math.abs(x - y) < 0.005; };
+    if (eq(a, b) && eq(b, c)) return 'Equilateral';
+    if (eq(a, b) || eq(b, c) || eq(a, c)) return 'Isosceles';
+    return 'Scalene';
+  }
+
+  function readValues() {
+    var v = {};
+    $$('input[data-key]', els.fields).forEach(function (inp) {
+      var raw = inp.value.trim();
+      v[inp.dataset.key] = raw === '' ? NaN : Number(raw);
+    });
+    return v;
+  }
+
+  /**
+   * Core calculation.
+   * Returns { ok, area, perimeter, rows, notes, status }
+   */
+  function compute() {
+    var shape = state.shape;
+    var v = readValues();
+    var rows = [];
+    var notes = [];
+    var area = NaN, perimeter = NaN, ok = false, status = 'none';
+
+    /* ---------- RECTANGLE ---------- */
+    if (shape === 'rect') {
+      var L = v.length, W = v.width, D = v.diagonal;
+
+      if (L > 0 && W > 0) {
+        area = L * W;
+        perimeter = 2 * (L + W);
+        ok = true;
+        status = 'ok';
+
+        var diag = Math.hypot(L, W);
+        rows.push(['Perimeter', fmt(perimeter) + ' m']);
+        rows.push(['Pythagoras diagonal √(L²+W²)', fmt(diag) + ' m']);
+
+        if (D > 0) {
+          var diff = Math.abs(D - diag);
+          var tol = Math.max(0.02, diag * 0.01);
+          rows.push(['Measured diagonal', fmt(D) + ' m']);
+
+          if (diff <= tol) {
+            notes.push({
+              t: 'ok',
+              text: 'Right angle verified — measured diagonal ' + fmt(D) +
+                    ' m matches √(L²+W²) = ' + fmt(diag) + ' m (Δ ' + fmt(diff, 3) + ' m).'
+            });
+          } else {
+            status = 'warn';
+            notes.push({
+              t: 'warn',
+              text: 'Corner out of square — the measured diagonal differs by ' + fmt(diff) +
+                    ' m (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.'
+            });
+          }
+        } else {
+          notes.push({
+            t: 'info',
+            text: 'Optional: enter a measured diagonal to verify the 90° corners using Pythagoras.'
+          });
+        }
+      } else {
+        notes.push({ t: 'muted', text: 'Enter length and width to calculate the area.' });
+      }
+    }
+
+    /* ---------- CIRCLE ---------- */
+    else if (shape === 'circle') {
+      var dia = v.diameter;
+
+      if (dia > 0) {
+        var r = dia / 2;
+        area = Math.PI * r * r;
+        perimeter = Math.PI * dia;
+        ok = true;
+        status = 'ok';
+
+        rows.push(['Radius (⌀ ÷ 2)', fmt(r) + ' m']);
+        rows.push(['Circumference π·⌀', fmt(perimeter) + ' m']);
+        notes.push({
+          t: 'info',
+          text: 'Area derived from diameter: π × (' + fmt(dia) + ' ÷ 2)² = ' + fmt(area) + ' m².'
+        });
+      } else {
+        notes.push({ t: 'muted', text: 'Enter the diameter to derive the circular area.' });
+      }
+    }
+
+    /* ---------- TRIANGLE (triangulation) ---------- */
+    else {
+      var a = v.a, b = v.b, c = v.c;
+
+      if (a > 0 && b > 0 && c > 0) {
+        if (a + b > c && a + c > b && b + c > a) {
+          var s = (a + b + c) / 2;
+          area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+          perimeter = a + b + c;
+          ok = true;
+          status = 'ok';
+
+          var sorted = [a, b, c].sort(function (x, y) { return x - y; });
+          var x = sorted[0], y = sorted[1], z = sorted[2];
+          var hyp = Math.hypot(x, y);
+          var d2 = Math.abs(z - hyp);
+          var tol2 = Math.max(0.02, z * 0.01);
+
+          rows.push(['Semi-perimeter s', fmt(s) + ' m']);
+          rows.push(['Perimeter', fmt(perimeter) + ' m']);
+          rows.push([
+            'Angles α / β / γ',
+            angleOpposite(a, b, c).toFixed(1) + '° / ' +
+            angleOpposite(b, c, a).toFixed(1) + '° / ' +
+            angleOpposite(c, a, b).toFixed(1) + '°'
+          ]);
+          rows.push(['Triangle type', triType(a, b, c)]);
+
+          if (d2 <= tol2) {
+            notes.push({
+              t: 'ok',
+              text: 'Right angle verified — ' + fmt(x) + '² + ' + fmt(y) + '² = ' + fmt(z) +
+                    '² (Pythagoras). Area = ½ × ' + fmt(x) + ' × ' + fmt(y) + ' = ' + fmt(area) + ' m².'
+            });
+          } else {
+            status = 'warn';
+            notes.push({
+              t: 'warn',
+              text: 'No right angle — longest side ' + fmt(z) + ' m vs ' + fmt(hyp) +
+                    ' m expected for a square corner. Area triangulated with Heron\'s formula.'
+            });
+          }
+        } else {
+          notes.push({
+            t: 'err',
+            text: 'These sides cannot form a triangle — the triangle inequality fails (a + b must exceed c).'
+          });
+        }
+      } else {
+        notes.push({
+          t: 'muted',
+          text: 'Enter all three side lengths to triangulate the space.'
+        });
+      }
+    }
+
+    return { ok: ok, area: area, perimeter: perimeter, rows: rows, notes: notes, status: status };
+  }
+
+  /* ============================================================
+     FORM RENDERING
+     ============================================================ */
+  function draftValue(key) {
+    var d = state.draft[state.shape] || {};
+    var raw = d[key];
+    if (raw === undefined || raw === null) return '';
+    return String(raw);
+  }
+
+  function renderFields() {
+    var cfg = SHAPES[state.shape];
+
+    els.fields.innerHTML = cfg.fields.map(function (f) {
+      return '<label class="field">' +
+        '<span class="field-label">' + esc(f.label) +
+          (f.optional ? ' <em class="opt">optional</em>' : '') +
+        '</span>' +
+        '<span class="input-wrap">' +
+          '<input type="number" inputmode="decimal" step="0.01" min="0" ' +
+                 'data-key="' + f.key + '" placeholder="0.00" value="' + esc(draftValue(f.key)) + '">' +
+          '<span class="unit">' + esc(f.unit) + '</span>' +
+        '</span>' +
+      '</label>';
+    }).join('');
+
+    $$('input[data-key]', els.fields).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        state.draft[state.shape][inp.dataset.key] = inp.value;
+        updateSummary();
+      });
+    });
+
+    updateSummary();
+  }
+
+  function setFieldValue(key, value) {
+    var v = (value === null || value === undefined || !isFinite(value)) ? '' : Number(value).toFixed(2);
+    state.draft[state.shape][key] = v;
+    var inp = els.fields.querySelector('input[data-key="' + key + '"]');
+    if (inp) inp.value = v;
+  }
+
+  function setShape(shape) {
+    if (!SHAPES[shape]) return;
+    if (trace.active) stopTrace(true);
+    if (state.shape !== shape) resetTraceState();
+    state.shape = shape;
+    if (!state.draft[shape]) state.draft[shape] = {};
+    $$('.shape', els.shapePicker).forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.dataset.shape === shape));
+    });
+    renderFields();
+    updateTraceHint();
+  }
+
+  /* ============================================================
+     LIVE SUMMARY
+     ============================================================ */
+  function updateSummary() {
+    renderSummary(compute());
+  }
+
+  function renderSummary(res) {
+    var shapeLabel = SHAPES[state.shape].label;
+    var ft = Number.isFinite(res.area) ? res.area * FT2 : NaN;
+
+    els.summary.classList.toggle('is-valid', !!res.ok);
+
+    var html = '' +
+      '<div class="summary-head">' +
+        '<span class="summary-title">Live summary</span>' +
+        '<span class="chip chip--' + state.shape + '">' + shapeLabel + '</span>' +
+      '</div>' +
+      '<div class="summary-area">' +
+        '<strong>' + (res.ok ? fmt(res.area) : '—') + '</strong>' +
+        '<span>m²</span>' +
+        (res.ok ? '<em>≈ ' + fmt(ft) + ' ft²</em>' : '') +
+      '</div>';
+
+    if (res.rows.length) {
+      html += '<dl class="summary-rows">' + res.rows.map(function (row) {
+        return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+      }).join('') + '</dl>';
+    }
+
+    if (res.notes.length) {
+      html += '<ul class="notes">' + res.notes.map(function (n) {
+        return '<li class="note note--' + n.t + '">' + esc(n.text) + '</li>';
+      }).join('') + '</ul>';
+    }
+
+    els.summary.innerHTML = html;
+  }
+
+  /* ============================================================
+     INVENTORY
+     ============================================================ */
+  function dimsText(room) {
+    var i = room.inputs || {};
+    if (room.shape === 'rect') {
+      var base = fmt(i.length) + ' × ' + fmt(i.width) + ' m';
+      if (i.diagonal > 0) base += ' · diag ' + fmt(i.diagonal) + ' m';
+      return base;
+    }
+    if (room.shape === 'circle') {
+      return '⌀ ' + fmt(i.diameter) + ' m · circumference ' + fmt(room.perimeter) + ' m';
+    }
+    return fmt(i.a) + ' / ' + fmt(i.b) + ' / ' + fmt(i.c) + ' m';
+  }
+
+  function statusText(room) {
+    if (room.status === 'ok')   return 'Right angle verified';
+    if (room.status === 'warn') return 'Not square / triangulated';
+    return '—';
+  }
+
+  function renderList() {
+    els.invCount.textContent = state.rooms.length;
+
+    if (!state.rooms.length) {
+      els.list.innerHTML = '';
+      els.empty.hidden = false;
+      return;
+    }
+    els.empty.hidden = true;
+
+    els.list.innerHTML = state.rooms.map(function (r) {
+      var shape = SHAPES[r.shape];
+      var flag = r.status === 'warn'
+        ? '<span class="flag" title="Not square">!</span>'
+        : '';
+
+      return '<li class="room" data-id="' + r.id + '">' +
+        '<div class="room-info">' +
+          '<div class="room-title">' +
+            '<h3>' + esc(r.name) + '</h3>' +
+            '<span class="chip chip--' + r.shape + '">' + shape.label + '</span>' +
+            flag +
+          '</div>' +
+          '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
+        '</div>' +
+        '<div class="room-area"><strong>' + fmt(r.area) + '</strong><span>m²</span></div>' +
+        '<div class="room-actions">' +
+          '<button class="icon-btn" type="button" data-act="edit">Edit</button>' +
+          '<button class="icon-btn icon-btn--danger" type="button" data-act="delete">Delete</button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+  }
+
+  function renderDashboard() {
+    var total = state.rooms.reduce(function (sum, r) { return sum + r.area; }, 0);
+
+    els.totalArea.textContent = fmt(total);
+    els.totalAreaFt.textContent = fmt(total * FT2) + ' ft²';
+    els.roomCount.textContent = state.rooms.length;
+
+    if (state.rooms.length) {
+      var big = state.rooms.reduce(function (a, b) { return b.area > a.area ? b : a; });
+      els.largestRoom.textContent = big.name;
+      els.largestRoom.title = big.name;
+      els.largestArea.textContent = fmt(big.area) + ' m² · ' + SHAPES[big.shape].label;
+    } else {
+      els.largestRoom.textContent = '—';
+      els.largestRoom.title = '';
+      els.largestArea.textContent = 'no data';
+    }
+  }
+
+  /* ============================================================
+     PERSISTENCE
+     ============================================================ */
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      state.rooms = Array.isArray(parsed)
+        ? parsed.filter(function (r) { return r && r.id && r.shape && SHAPES[r.shape]; })
+        : [];
+    } catch (err) {
+      state.rooms = [];
+    }
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rooms));
+      els.savePill.textContent = 'Local · saved';
+      els.savePill.classList.remove('is-busy');
+    } catch (err) {
+      els.savePill.textContent = 'Session only';
+      els.savePill.classList.add('is-busy');
+    }
+  }
+
+  /* ============================================================
+     TRACE ENGINE  —  dead-reckoning from phone motion sensors
+     ============================================================ */
+  var STEP_THRESHOLD = 1.15;     // m/s²  (linear accel magnitude)
+  var STEP_REFRACTORY = 300;     // ms between steps
+  var STEP_RELEASE    = 0.60;    // fraction of threshold to re-arm
+
+  var trace = {
+    active: false,
+    sensorOk: false,
+    permission: 'unknown',
+    steps: 0,
+    x: 0, y: 0,
+    pathLength: 0,
+    heading: 0,
+    headingKnown: false,
+    points: [],
+    samples: [],
+    startTime: 0,
+    stride: 0.72,
+    wakeLock: null,
+    lastStepAt: 0,
+    lp: { x: 0, y: 0, z: 0 },
+    armed: true,
+    clock: null
+  };
+
+  /* ---- sensor status helpers ---- */
+  function setSensorStatus(kind, text) {
+    els.sensorDot.className = 'sensor-dot ' + kind;
+    els.sensorStatus.textContent = text;
+  }
+
+  function initTrace() {
+    if (!window.isSecureContext) {
+      setSensorStatus('err', 'Requires HTTPS — sensors blocked');
+      els.startTrace.disabled = true;
+      return;
+    }
+    var hasMotion = typeof DeviceMotionEvent !== 'undefined';
+    var hasOrient = typeof DeviceOrientationEvent !== 'undefined';
+
+    if (!hasMotion) {
+      setSensorStatus('warn', 'No motion sensor on this device');
+      els.startTrace.disabled = true;
+      return;
+    }
+
+    var needsPermission =
+      (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') ||
+      (hasOrient && typeof DeviceOrientationEvent.requestPermission === 'function');
+
+    if (needsPermission) {
+      setSensorStatus('warn', 'Permission required');
+      els.enableSensors.hidden = false;
+      els.startTrace.hidden = true;
+    } else {
+      setSensorStatus('ok', 'Sensors ready');
+      trace.sensorOk = true;
+    }
+  }
+
+  function requestSensorPermission() {
+    var jobs = [];
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+      jobs.push(DeviceMotionEvent.requestPermission());
+    }
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      jobs.push(DeviceOrientationEvent.requestPermission());
+    }
+    if (!jobs.length) {
+      trace.sensorOk = true;
+      setSensorStatus('ok', 'Sensors ready');
+      els.enableSensors.hidden = true;
+      els.startTrace.hidden = false;
+      return;
+    }
+    Promise.all(jobs).then(function (results) {
+      var granted = results.every(function (r) { return r === 'granted'; });
+      if (granted) {
+        trace.sensorOk = true;
+        setSensorStatus('ok', 'Sensors ready');
+        els.enableSensors.hidden = true;
+        els.startTrace.hidden = false;
+        toast('Motion sensors enabled', 'ok');
+      } else {
+        setSensorStatus('err', 'Permission denied — use manual entry');
+        toast('Permission denied', 'err');
+      }
+    }).catch(function () {
+      setSensorStatus('err', 'Permission denied — use manual entry');
+    });
+  }
+
+  /* ---- step detection ---- */
+  function handleMotion(ev) {
+    if (!trace.active) return;
+    var a = ev.accelerationIncludingGravity || ev.acceleration;
+    if (!a || a.x == null) return;
+
+    var k = 0.90;
+    trace.lp.x = trace.lp.x * k + a.x * (1 - k);
+    trace.lp.y = trace.lp.y * k + a.y * (1 - k);
+    trace.lp.z = trace.lp.z * k + a.z * (1 - k);
+
+    var lx = a.x - trace.lp.x;
+    var ly = a.y - trace.lp.y;
+    var lz = a.z - trace.lp.z;
+    var mag = Math.sqrt(lx * lx + ly * ly + lz * lz);
+
+    var now = performance.now();
+
+    if (mag > STEP_THRESHOLD) {
+      if (trace.armed && now - trace.lastStepAt > STEP_REFRACTORY) {
+        trace.armed = false;
+        trace.lastStepAt = now;
+        registerStep();
+      }
+    } else if (mag < STEP_THRESHOLD * STEP_RELEASE) {
+      trace.armed = true;
+    }
+  }
+
+  /* ---- heading ---- */
+  function handleOrient(ev) {
+    if (!trace.active) return;
+    var h = null;
+    if (typeof ev.webkitCompassHeading === 'number') {
+      h = ev.webkitCompassHeading;
+    } else if (typeof ev.alpha === 'number') {
+      h = ev.alpha;
+    }
+    if (h == null || !isFinite(h)) return;
+
+    h = ((h % 360) + 360) % 360;
+    if (!trace.headingKnown) {
+      trace.heading = h;
+      trace.headingKnown = true;
+      return;
+    }
+    var delta = ((h - trace.heading + 540) % 360) - 180;
+    trace.heading = ((trace.heading + delta * 0.25) % 360 + 360) % 360;
+  }
+
+  /* ---- step → position ---- */
+  function registerStep() {
+    trace.steps++;
+    trace.pathLength += trace.stride;
+
+    var rad = trace.heading * Math.PI / 180;
+    trace.x += trace.stride * Math.sin(rad);
+    trace.y += trace.stride * Math.cos(rad);
+
+    if (state.shape === 'circle') {
+      var last = trace.samples[trace.samples.length - 1];
+      if (!last || dist2d(last, { x: trace.x, y: trace.y }) > 0.20) {
+        trace.samples.push({ x: trace.x, y: trace.y });
+      }
+      updateTraceResult();
+    }
+
+    renderTraceLive();
+  }
+
+  /* ---- UI: live metrics ---- */
+  function renderTraceLive() {
+    if (!els.tSteps) return;
+    els.tSteps.textContent = trace.steps;
+    els.tDist.textContent = fmt(trace.pathLength) + ' m';
+    els.tTime.textContent = formatTime(performance.now() - trace.startTime);
+    els.tHead.textContent = trace.headingKnown ? Math.round(trace.heading) + '°' : '—';
+
+    var pts = trace.points;
+    if (state.shape === 'circle') {
+      els.tracePoints.innerHTML = pts.length
+        ? pts.map(function (p, i) {
+            return '<div class="trace-point"><span>' + pointLabel(i) + '</span><b>' +
+                   dist2d(trace.points[i - 1] || trace.points[0], p).toFixed(2) + ' m</b></div>';
+          }).join('')
+        : '<div class="trace-point"><span>Auto-sampling path…</span><b>' +
+          trace.samples.length + ' pts</b></div>';
+      return;
+    }
+
+    els.tracePoints.innerHTML = pts.map(function (p, i) {
+      var seg = i > 0 ? dist2d(pts[i - 1], p).toFixed(2) + ' m' : 'origin';
+      return '<div class="trace-point"><span>' + esc(pointLabel(i)) + '</span><b>' + seg + '</b></div>';
+    }).join('') || '<div class="trace-point"><span>No points marked yet</span><b>—</b></div>';
+  }
+
+  function pointLabel(i) {
+    if (state.shape === 'rect') {
+      return ['Start corner', 'End of length', 'End of width'][i] || ('Point ' + (i + 1));
+    }
+    if (state.shape === 'triangle') {
+      return ['Corner 1', 'Corner 2', 'Corner 3'][i] || ('Point ' + (i + 1));
+    }
+    return 'Point ' + (i + 1);
+  }
+
+  function updateTraceHint() {
+    if (!els.traceHint) return;
+    if (state.shape === 'circle') {
+      els.traceHint.innerHTML =
+        'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
+    } else if (state.shape === 'triangle') {
+      els.traceHint.innerHTML =
+        'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
+    } else {
+      els.traceHint.innerHTML =
+        'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
+    }
+  }
+
+  /* ---- trace lifecycle ---- */
+  function resetTraceState() {
+    trace.steps = 0;
+    trace.x = 0; trace.y = 0;
+    trace.pathLength = 0;
+    trace.heading = 0;
+    trace.headingKnown = false;
+    trace.points = [];
+    trace.samples = [];
+    trace.lp = { x: 0, y: 0, z: 0 };
+    trace.armed = true;
+    trace.lastStepAt = 0;
+    if (els.traceResult) els.traceResult.hidden = true;
+  }
+
+  function acquireWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        navigator.wakeLock.request('screen').then(function (lock) {
+          trace.wakeLock = lock;
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function releaseWakeLock() {
+    if (trace.wakeLock) {
+      try { trace.wakeLock.release(); } catch (e) {}
+      trace.wakeLock = null;
+    }
+  }
+
+  function startTrace() {
+    if (!trace.sensorOk) {
+      requestSensorPermission();
+      return;
+    }
+    resetTraceState();
+
+    trace.active = true;
+    trace.startTime = performance.now();
+    trace.points.push({ x: 0, y: 0 });
+
+    window.addEventListener('devicemotion', handleMotion, { passive: true });
+    window.addEventListener('deviceorientation', handleOrient, { passive: true });
+    window.addEventListener('deviceorientationabsolute', handleOrient, { passive: true });
+
+    acquireWakeLock();
+
+    els.startTrace.hidden = true;
+    els.traceActive.hidden = false;
+    els.markPoint.disabled = (state.shape === 'circle');
+    els.markPoint.textContent = (state.shape === 'circle') ? 'Auto-sampling…' : 'Mark point';
+
+    trace.clock = setInterval(function () {
+      if (!trace.active) return;
+      els.tTime.textContent = formatTime(performance.now() - trace.startTime);
+    }, 500);
+
+    renderTraceLive();
+    updateTraceHint();
+    buzz([12, 40, 12]);
+    toast('Tracing — start walking', 'ok');
+  }
+
+  function markPoint() {
+    if (!trace.active || state.shape === 'circle') return;
+    trace.points.push({ x: trace.x, y: trace.y });
+    buzz(25);
+    renderTraceLive();
+    updateTraceResult();
+  }
+
+  function stopTrace(silent) {
+    if (!trace.active) return;
+    trace.active = false;
+
+    window.removeEventListener('devicemotion', handleMotion);
+    window.removeEventListener('deviceorientation', handleOrient);
+    window.removeEventListener('deviceorientationabsolute', handleOrient);
+
+    clearInterval(trace.clock);
+    trace.clock = null;
+    releaseWakeLock();
+
+    els.startTrace.hidden = false;
+    els.traceActive.hidden = true;
+
+    updateTraceResult();
+    if (!silent) {
+      buzz([20, 60, 20]);
+      toast('Trace stopped — review the measurements', 'ok');
+    }
+  }
+
+  /* ---- circle fitting (Kåsa least squares) ---- */
+  function fitCircle(pts) {
+    var n = pts.length;
+    if (n < 3) return null;
+
+    var mx = 0, my = 0;
+    pts.forEach(function (p) { mx += p.x; my += p.y; });
+    mx /= n; my /= n;
+
+    var Suu = 0, Svv = 0, Suv = 0, Su = 0, Sv = 0;
+    var Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
+
+    pts.forEach(function (p) {
+      var u = p.x - mx, v = p.y - my;
+      Suu += u * u;
+      Svv += v * v;
+      Suv += u * v;
+      Su += u;
+      Sv += v;
+      Suuu += u * u * u;
+      Svvv += v * v * v;
+      Suvv += u * v * v;
+      Svuu += v * u * u;
+    });
+
+    // Solve:
+    //  Suu*D + Suv*E + Su*F  = -(Suuu + Suvv)
+    //  Suv*D + Svv*E + Sv*F  = -(Svvv + Svuu)
+    //  Su *D + Sv *E + n *F  = -(Suu + Svv)
+    var A = [
+      [Suu, Suv, Su, -(Suuu + Suvv)],
+      [Suv, Svv, Sv, -(Svvv + Svuu)],
+      [Su,  Sv,  n,  -(Suu + Svv)]
+    ];
+
+    // Gaussian elimination with partial pivoting
+    for (var col = 0; col < 3; col++) {
+      var piv = col;
+      for (var r = col + 1; r < 3; r++) {
+        if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      }
+      if (Math.abs(A[piv][col]) < 1e-9) return null;
+      var tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
+
+      var pv = A[col][col];
+      for (var c2 = col; c2 < 4; c2++) A[col][c2] /= pv;
+
+      for (var rr = 0; rr < 3; rr++) {
+        if (rr === col) continue;
+        var f = A[rr][col];
+        if (!f) continue;
+        for (var cc = col; cc < 4; cc++) A[rr][cc] -= f * A[col][cc];
+      }
+    }
+
+    var D = A[0][3], E = A[1][3], F = A[2][3];
+    var cx = mx - D / 2;
+    var cy = my - E / 2;
+    var r2 = (D * D + E * E) / 4 - F;
+    if (!(r2 > 0)) return null;
+    var radius = Math.sqrt(r2);
+
+    // residual
+    var sum = 0;
+    pts.forEach(function (p) {
+      var d = Math.hypot(p.x - cx, p.y - cy) - radius;
+      sum += d * d;
+    });
+    var rms = Math.sqrt(sum / n);
+
+    return { cx: cx, cy: cy, radius: radius, rms: rms };
+  }
+
+  /* ---- trace → shape values ---- */
+  function updateTraceResult() {
+    if (!els.traceResult) return;
+    var res = null;
+
+    if (state.shape === 'rect') res = rectTraceResult();
+    else if (state.shape === 'triangle') res = triTraceResult();
+    else res = circleTraceResult();
+
+    if (!res) {
+      els.traceResult.hidden = true;
+      return;
+    }
+
+    els.traceResult.hidden = false;
+    els.traceResult.innerHTML = res.html;
+
+    Object.keys(res.values).forEach(function (k) {
+      setFieldValue(k, res.values[k]);
+    });
+    updateSummary();
+  }
+
+  function rectTraceResult() {
+    var p = trace.points;
+    if (p.length < 3) return null;
+
+    var L = dist2d(p[0], p[1]);
+    var W = dist2d(p[1], p[2]);
+    var D = dist2d(p[0], p[2]);
+    var hyp = Math.hypot(L, W);
+    var diff = Math.abs(D - hyp);
+    var tol = Math.max(0.08, hyp * 0.04);   // sensor-friendly tolerance
+
+    var verdict, vclass;
+    if (diff <= tol) {
+      verdict = '✓ Right angle verified — traced diagonal ' + fmt(D) +
+                ' m matches √(L²+W²) = ' + fmt(hyp) + ' m (Δ ' + fmt(diff, 2) + ' m).';
+      vclass = 'ok';
+    } else {
+      verdict = '⚠ Slight deviation — traced diagonal ' + fmt(D) + ' m vs √(L²+W²) = ' +
+                fmt(hyp) + ' m (Δ ' + fmt(diff, 2) + ' m). Sensor drift, or the room is not square.';
+      vclass = 'warn';
+    }
+
+    var html = '<div class="tr-head">Traced measurements</div>' +
+      '<div class="tr-row"><dt>Length (start → point 2)</dt><dd>' + fmt(L) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Width (point 2 → point 3)</dt><dd>' + fmt(W) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Traced diagonal</dt><dd>' + fmt(D) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Area</dt><dd>' + fmt(L * W) + ' m²</dd></div>' +
+      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
+
+    return { html: html, values: { length: L, width: W } };
+  }
+
+  function triTraceResult() {
+    var p = trace.points;
+    if (p.length < 3) return null;
+
+    var a = dist2d(p[0], p[1]);
+    var b = dist2d(p[1], p[2]);
+    var c = dist2d(p[2], p[0]);
+
+    var s = (a + b + c) / 2;
+    var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+
+    var sorted = [a, b, c].sort(function (x, y) { return x - y; });
+    var hyp = Math.hypot(sorted[0], sorted[1]);
+    var diff = Math.abs(sorted[2] - hyp);
+    var tol = Math.max(0.08, sorted[2] * 0.04);
+
+    var verdict, vclass;
+    if (diff <= tol) {
+      verdict = '✓ Right angle verified — ' + fmt(sorted[0]) + '² + ' + fmt(sorted[1]) +
+                '² = ' + fmt(sorted[2]) + '² (Pythagoras).';
+      vclass = 'ok';
+    } else {
+      verdict = 'ⓘ No right angle — longest side ' + fmt(sorted[2]) + ' m vs ' +
+                fmt(hyp) + ' m expected. Area via Heron\'s formula.';
+      vclass = 'info';
+    }
+
+    var html = '<div class="tr-head">Traced triangulation</div>' +
+      '<div class="tr-row"><dt>Side A</dt><dd>' + fmt(a) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Side B</dt><dd>' + fmt(b) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Side C (auto)</dt><dd>' + fmt(c) + ' m</dd></div>' +
+      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmt(area) + ' m²</dd></div>' +
+      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
+
+    return { html: html, values: { a: a, b: b, c: c } };
+  }
+
+  function circleTraceResult() {
+    var pts = trace.samples;
+    if (pts.length < 4) {
+      els.traceResult.hidden = false;
+      els.traceResult.innerHTML =
+        '<div class="tr-head">Tracing…</div>' +
+        '<div class="tr-row"><dt>Samples captured</dt><dd>' + pts.length + '</dd></div>' +
+        '<div class="tr-verdict tr-verdict--info">Keep walking around the room — at least 6 samples are needed to fit the circle.</div>';
+      return null;
+    }
+
+    var fit = fitCircle(pts);
+    var diameter, method, html;
+
+    if (fit && fit.radius > 0.15 && fit.radius < 60) {
+      diameter = fit.radius * 2;
+      method = 'Least-squares circle fit';
+
+      var quality = fit.rms < 0.25 ? 'ok' : (fit.rms < 0.6 ? 'warn' : 'warn');
+      var qualityText = fit.rms < 0.25
+        ? '✓ Good fit — path deviates by ' + fmt(fit.rms, 2) + ' m on average.'
+        : '⚠ Loose fit — path deviates by ' + fmt(fit.rms, 2) +
+          ' m on average. Walk more steadily, or re-trace.';
+
+      html = '<div class="tr-head">Traced circle</div>' +
+        '<div class="tr-row"><dt>Method</dt><dd>' + method + '</dd></div>' +
+        '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
+        '<div class="tr-row"><dt>Fitted radius</dt><dd>' + fmt(fit.radius) + ' m</dd></div>' +
+        '<div class="tr-row"><dt>Diameter (2r)</dt><dd>' + fmt(diameter) + ' m</dd></div>' +
+        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmt(Math.PI * fit.radius * fit.radius) + ' m²</dd></div>' +
+        '<div class="tr-verdict tr-verdict--' + quality + '">' + qualityText + '</div>';
+    } else {
+      // fallback: widest span across the traced path
+      var maxD = 0;
+      for (var i = 0; i < pts.length; i++) {
+        for (var j = i + 1; j < pts.length; j++) {
+          var d = dist2d(pts[i], pts[j]);
+          if (d > maxD) maxD = d;
+        }
+      }
+      if (maxD < 0.4) return null;
+      diameter = maxD;
+      html = '<div class="tr-head">Traced circle</div>' +
+        '<div class="tr-row"><dt>Method</dt><dd>Widest traced span</dd></div>' +
+        '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
+        '<div class="tr-row"><dt>Diameter</dt><dd>' + fmt(diameter) + ' m</dd></div>' +
+        '<div class="tr-verdict tr-verdict--warn">Circle fit failed — using the widest span of your path instead. Re-trace for a better fit.</div>';
+    }
+
+    return { html: html, values: { diameter: diameter } };
+  }
+
+  /* ============================================================
+     MODE SWITCH
+     ============================================================ */
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    if (mode === 'manual' && trace.active) stopTrace(true);
+
+    state.mode = mode;
+
+    $$('#modeToggle button').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.dataset.mode === mode));
+    });
+
+    var tracing = (mode === 'trace');
+    els.tracePanel.hidden = !tracing;
+    els.fields.hidden = tracing;
+
+    if (tracing) {
+      updateTraceHint();
+      if (!trace.sensorOk && trace.permission === 'unknown') initTrace();
+    }
+  }
+
+  /* ============================================================
+     EDIT / COMMIT FLOW
+     ============================================================ */
+  function resetForm() {
+    els.name.value = '';
+    state.draft[state.shape] = {};
+    renderFields();
+    resetTraceState();
+  }
+
+  function exitEditMode() {
+    state.editingId = null;
+    els.commitBtn.textContent = 'Add to inventory';
+    els.cancelBtn.hidden = true;
+    els.modeHint.textContent = 'New room';
+    els.modeHint.classList.remove('hint--edit');
+  }
+
+  function startEdit(id) {
+    var room = state.rooms.find(function (r) { return r.id === id; });
+    if (!room) return;
+
+    state.editingId = id;
+    els.name.value = room.name;
+
+    state.draft[room.shape] = {};
+    Object.keys(room.inputs || {}).forEach(function (k) {
+      state.draft[room.shape][k] = room.inputs[k];
+    });
+
+    setShape(room.shape);
+    setMode('manual');
+
+    els.commitBtn.textContent = 'Update room';
+    els.cancelBtn.hidden = false;
+    els.modeHint.textContent = 'Editing';
+    els.modeHint.classList.add('hint--edit');
+
+    document.getElementById('intakeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { els.name.focus({ preventScroll: true }); }, 320);
+  }
+
+  function commitRoom(event) {
+    event.preventDefault();
+
+    var res = compute();
+    if (!res.ok) {
+      toast('Finish the measurements first', 'warn');
+      return;
+    }
+
+    var values = readValues();
+    var typed = els.name.value.trim();
+    var name = typed || (SHAPES[state.shape].label + ' ' + (state.rooms.length + 1));
+    var now = new Date().toISOString();
+
+    var payload = {
+      name: name,
+      shape: state.shape,
+      inputs: values,
+      area: round(res.area),
+      perimeter: round(res.perimeter),
+      status: res.status,
+      notes: res.notes.map(function (n) { return n.text; }),
+      updatedAt: now
+    };
+
+    if (state.editingId) {
+      var target = state.rooms.find(function (r) { return r.id === state.editingId; });
+      if (target) Object.assign(target, payload);
+      exitEditMode();
+      resetForm();
+      toast('Room updated', 'ok');
+    } else {
+      payload.id = uid();
+      payload.createdAt = now;
+      state.rooms.unshift(payload);
+      resetForm();
+      toast('Added to inventory', 'ok');
+    }
+
+    persist();
+    renderList();
+    renderDashboard();
+  }
+
+  function deleteRoom(id) {
+    var room = state.rooms.find(function (r) { return r.id === id; });
+    if (!room) return;
+    if (!window.confirm('Delete "' + room.name + '" from the inventory?')) return;
+
+    state.rooms = state.rooms.filter(function (r) { return r.id !== id; });
+
+    if (state.editingId === id) {
+      exitEditMode();
+      resetForm();
+    }
+
+    persist();
+    renderList();
+    renderDashboard();
+    toast('Room deleted', 'ok');
+  }
+
+  /* ============================================================
+     EXPORTS
+     ============================================================ */
+  function download(content, filename, mime) {
+    var blob = new Blob([content], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportJSON() {
+    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
+    var payload = {
+      app: 'DataHub',
+      type: 'property-inventory',
+      generatedAt: new Date().toISOString(),
+      unit: 'metre',
+      totals: {
+        rooms: state.rooms.length,
+        totalArea: round(total),
+        totalAreaFt2: round(total * FT2)
+      },
+      rooms: state.rooms
+    };
+    download(
+      JSON.stringify(payload, null, 2),
+      'datahub-inventory-' + stamp() + '.json',
+      'application/json;charset=utf-8'
+    );
+    toast('JSON exported', 'ok');
+  }
+
+  function csvCell(v) {
+    return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  }
+
+  function exportCSV() {
+    var head = ['Room', 'Shape', 'Area (m2)', 'Area (ft2)', 'Perimeter (m)',
+                'Dimensions', 'Right angle', 'Updated'];
+    var lines = [head.map(csvCell).join(',')];
+
+    state.rooms.forEach(function (r) {
+      lines.push([
+        r.name,
+        SHAPES[r.shape].label,
+        r.area.toFixed(2),
+        (r.area * FT2).toFixed(2),
+        (r.perimeter || 0).toFixed(2),
+        dimsText(r),
+        statusText(r),
+        new Date(r.updatedAt).toLocaleString()
+      ].map(csvCell).join(','));
+    });
+
+    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
+    lines.push('');
+    lines.push([csvCell('TOTAL'), csvCell(state.rooms.length + ' rooms'),
+                csvCell(total.toFixed(2)), csvCell((total * FT2).toFixed(2))].join(','));
+
+    download(
+      '\uFEFF' + lines.join('\r\n'),
+      'datahub-inventory-' + stamp() + '.csv',
+      'text/csv;charset=utf-8'
+    );
+    toast('CSV exported', 'ok');
+  }
+
+  function exportExcel() {
+    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
+
+    var rows = state.rooms.map(function (r) {
+      return '<tr>' +
+        '<td>' + esc(r.name) + '</td>' +
+        '<td>' + esc(SHAPES[r.shape].label) + '</td>' +
+        '<td class="num">' + r.area.toFixed(2) + '</td>' +
+        '<td class="num">' + (r.area * FT2).toFixed(2) + '</td>' +
+        '<td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
+        '<td>' + esc(dimsText(r)) + '</td>' +
+        '<td>' + esc(statusText(r)) + '</td>' +
+        '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+      'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
+      'xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8">' +
+      '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
+      '<x:Name>DataHub Inventory</x:Name>' +
+      '<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
+      '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+      '<style>' +
+        'table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt}' +
+        'th{background:#1d4ed8;color:#ffffff;font-weight:700;padding:9px 12px;' +
+           'border:1px solid #1e40af;text-align:left;white-space:nowrap}' +
+        'td{padding:6px 12px;border:1px solid #cbd5e1;vertical-align:middle}' +
+        '.num{mso-number-format:"0\\.00";text-align:right}' +
+        '.title{font-size:16pt;font-weight:700;color:#1d4ed8;border:none;padding:4px 0}' +
+        '.meta{font-size:9pt;color:#64748b;border:none;padding:0 0 10px 0}' +
+        '.tfoot td{font-weight:700;background:#eff6ff;border-top:2px solid #1d4ed8}' +
+      '</style></head><body>' +
+      '<table>' +
+        '<tr><td colspan="8" class="title">DataHub — Property Inventory</td></tr>' +
+        '<tr><td colspan="8" class="meta">Generated ' +
+            esc(new Date().toLocaleString()) + ' · all measurements in metres</td></tr>' +
+        '<tr>' +
+          '<th>Room</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th>' +
+          '<th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th>' +
+        '</tr>' +
+        rows +
+        '<tr class="tfoot">' +
+          '<td colspan="2">TOTAL — ' + state.rooms.length + ' rooms</td>' +
+          '<td class="num">' + total.toFixed(2) + '</td>' +
+          '<td class="num">' + (total * FT2).toFixed(2) + '</td>' +
+          '<td colspan="4"></td>' +
+        '</tr>' +
+      '</table></body></html>';
+
+    download(
+      html,
+      'datahub-inventory-' + stamp() + '.xls',
+      'application/vnd.ms-excel;charset=utf-8'
+    );
+    toast('Excel sheet exported', 'ok');
+  }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  var toastTimer = null;
+  function toast(message, type) {
+    els.toast.textContent = message;
+    els.toast.className = 'toast show toast--' + (type || 'ok');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      els.toast.className = 'toast';
+    }, 2600);
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  function init() {
+    els.shapePicker   = $('#shapePicker');
+    els.fields        = $('#shapeFields');
+    els.summary       = $('#summaryCard');
+    els.form          = $('#roomForm');
+    els.name          = $('#roomName');
+    els.commitBtn     = $('#commitBtn');
+    els.cancelBtn     = $('#cancelEdit');
+    els.modeHint      = $('#modeHint');
+    els.list          = $('#inventoryList');
+    els.empty         = $('#emptyState');
+    els.invCount      = $('#invCount');
+    els.totalArea     = $('#totalArea');
+    els.totalAreaFt   = $('#totalAreaFt');
+    els.roomCount     = $('#roomCount');
+    els.largestRoom   = $('#largestRoom');
+    els.largestArea   = $('#largestArea');
+    els.toast         = $('#toast');
+    els.savePill      = $('#savePill');
+
+    els.modeToggle    = $('#modeToggle');
+    els.tracePanel    = $('#tracePanel');
+    els.sensorDot     = $('#sensorDot');
+    els.sensorStatus  = $('#sensorStatus');
+    els.traceHint     = $('#traceHint');
+    els.enableSensors = $('#enableSensors');
+    els.startTrace    = $('#startTrace');
+    els.traceActive   = $('#traceActive');
+    els.markPoint     = $('#markPoint');
+    els.stopTrace     = $('#stopTrace');
+    els.tracePoints   = $('#tracePoints');
+    els.traceResult   = $('#traceResult');
+    els.tSteps        = $('#tSteps');
+    els.tDist         = $('#tDist');
+    els.tTime         = $('#tTime');
+    els.tHead         = $('#tHead');
+    els.strideInput   = $('#strideInput');
+
+    load();
+
+    /* mode toggle */
+    els.modeToggle.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-mode]');
+      if (!btn) return;
+      setMode(btn.dataset.mode);
+    });
+
+    /* shape picker */
+    els.shapePicker.addEventListener('click', function (e) {
+      var btn = e.target.closest('.shape');
+      if (!btn) return;
+      setShape(btn.dataset.shape);
+      toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
+    });
+
+    /* sensors */
+    els.enableSensors.addEventListener('click', requestSensorPermission);
+    els.startTrace.addEventListener('click', startTrace);
+    els.stopTrace.addEventListener('click', function () { stopTrace(false); });
+    els.markPoint.addEventListener('click', markPoint);
+
+    els.strideInput.addEventListener('input', function () {
+      var v = parseFloat(els.strideInput.value);
+      if (isFinite(v) && v >= 0.30 && v <= 1.50) trace.stride = v;
+    });
+
+    /* commit / update */
+    els.form.addEventListener('submit', commitRoom);
+
+    /* cancel edit */
+    els.cancelBtn.addEventListener('click', function () {
+      exitEditMode();
+      resetForm();
+      toast('Edit cancelled', 'ok');
+    });
+
+    /* inventory actions */
+    els.list.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      var li = btn.closest('.room');
+      if (!li) return;
+      if (btn.dataset.act === 'edit') startEdit(li.dataset.id);
+      else deleteRoom(li.dataset.id);
+    });
+
+    /* exports */
+    $$('[data-export]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!state.rooms.length) {
+          toast('Inventory is empty — add a room first', 'warn');
+          return;
+        }
+        var kind = btn.dataset.export;
+        if (kind === 'json') exportJSON();
+        else if (kind === 'csv') exportCSV();
+        else exportExcel();
+      });
+    });
+
+    /* first paint */
+    setShape('rect');
+    renderList();
+    renderDashboard();
+    persist();
+    initTrace();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
