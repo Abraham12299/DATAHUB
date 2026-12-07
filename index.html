@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="DataHub — mobile real estate valuation with phone-trace measuring, live area calculations and exports.">
+<meta name="description" content="DataHub — mobile real estate valuation with phone-trace measuring, live diagrams, unit switching and printable sheets.">
 <title>DataHub — Property Valuation</title>
 <style>
   /* ============ TOKENS ============ */
@@ -122,6 +122,29 @@
     .stat-name{font-size:18px !important}
   }
 
+  /* ============ UNIT BAR ============ */
+  .unit-bar{
+    display:flex;align-items:center;gap:10px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:10px 12px;box-shadow:var(--shadow);
+  }
+  .unit-label{
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap;
+  }
+  .unit-btns{display:flex;gap:5px;flex:1;min-width:0}
+  .unit-btns button{
+    flex:1 1 0;min-width:0;padding:7px 2px;border-radius:9px;
+    border:1px solid var(--line);background:#f8fafc;
+    font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+  }
+  .unit-btns button:hover{background:#eef2ff;border-color:#c7d2fe;color:var(--brand-dark)}
+  .unit-btns button[aria-pressed="true"]{
+    background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 6px 14px -8px rgba(37,99,235,.95);
+  }
+
   /* ============ EXPORT BAR ============ */
   .export-bar{
     display:flex;flex-wrap:wrap;align-items:center;gap:8px;
@@ -132,9 +155,9 @@
     flex:1 1 100%;
     font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
   }
-  .export-btns{display:flex;gap:8px;flex:1 1 100%}
+  .export-btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
   .btn-export{
-    flex:1 1 0;min-width:0;
+    flex:1 1 calc(50% - 4px);min-width:0;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     padding:10px 8px;border-radius:11px;border:1px solid var(--line);
     background:#f8fafc;color:var(--ink);
@@ -268,9 +291,6 @@
     position:absolute;right:13px;top:50%;transform:translateY(-50%);
     font-size:12px;font-weight:700;color:var(--muted);pointer-events:none;
   }
-  input[type=number]::-webkit-outer-spin-button,
-  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-  input[type=number]{-moz-appearance:textfield;appearance:textfield}
 
   /* shape picker */
   .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -287,7 +307,7 @@
     box-shadow:0 0 0 3px rgba(37,99,235,.12);
   }
 
-  /* summary */
+  /* ============ SUMMARY ============ */
   .summary{
     border:1.5px dashed var(--line);border-radius:var(--r-md);padding:14px;
     background:#fbfdff;display:grid;gap:10px;
@@ -296,6 +316,10 @@
   .summary.is-valid{border-style:solid;border-color:#bfdbfe;background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
   .summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .summary-title{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .summary-diagram{
+    background:#fff;border:1px solid #e8eef6;border-radius:12px;
+    padding:4px 2px;overflow:hidden;
+  }
   .summary-area{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
   .summary-area strong{
     font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
@@ -354,7 +378,7 @@
   .room-area{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .room-area strong{font-size:16px;font-weight:800;letter-spacing:-.02em}
   .room-area span{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
-  .room-actions{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end}
+  .room-actions{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
   @media(min-width:560px){
     .room{grid-template-columns:minmax(0,1fr) auto auto}
     .room-actions{grid-column:auto}
@@ -391,9 +415,84 @@
   .empty strong{font-size:13.5px;color:#475569}
   .empty p{font-size:12px;max-width:250px;line-height:1.5}
 
+  /* ============ DIAGRAM (shared by summary + sheets) ============ */
+  .diag{display:block;width:100%;height:auto;font-family:inherit}
+  .diag .shape-fill{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5;stroke-linejoin:round}
+  .diag .d-line{stroke:#94a3b8;stroke-width:1.2;stroke-linecap:round}
+  .diag .d-name{font-size:16px;font-weight:800;fill:#0f172a}
+  .diag .d-area{font-size:12px;font-weight:600;fill:#64748b}
+  .diag .d-dim{font-size:12px;font-weight:800;fill:#1d4ed8}
+
+  /* ============ SHEET (modal + print) ============ */
+  .sheet-room{
+    border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
+    display:grid;gap:12px;margin-bottom:12px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sheet-room:last-child{margin-bottom:0}
+  .sheet-diagram{
+    background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sheet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sheet-meta>div{
+    background:#f8fafc;border:1px solid var(--line);border-radius:10px;
+    padding:8px 10px;display:grid;gap:2px;min-width:0;
+  }
+  .sheet-meta span{
+    font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  }
+  .sheet-meta strong{
+    font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .sheet-rows{display:grid;gap:0}
+  .sheet-rows>div{
+    display:flex;justify-content:space-between;gap:12px;font-size:12px;
+    padding:6px 0;border-bottom:1px dashed var(--line);
+  }
+  .sheet-rows>div:last-child{border-bottom:none}
+  .sheet-rows dt{color:var(--muted);font-weight:500}
+  .sheet-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .sheet-foot{
+    font-size:10.5px;color:#94a3b8;font-weight:600;text-align:center;
+    padding-top:2px;border-top:1px solid var(--line);
+  }
+  .sheet-doc-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--brand);
+    flex-wrap:wrap;
+  }
+  .sheet-doc-head strong{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);display:block}
+  .sheet-doc-head span{font-size:11px;font-weight:600;color:var(--muted)}
+  .sheet-doc-meta{
+    font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;line-height:1.6;
+  }
+
+  /* ============ MODAL ============ */
+  .modal{
+    position:fixed;inset:0;z-index:80;padding:12px;
+    background:rgba(15,23,42,.55);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:flex;
+  }
+  .modal-inner{
+    margin:auto;width:100%;max-width:640px;max-height:100%;
+    display:flex;flex-direction:column;
+    background:#fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(15,23,42,.6);
+  }
+  .modal-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-bottom:1px solid var(--line);background:#f8fafc;
+  }
+  .modal-bar strong{font-size:14px;letter-spacing:-.01em}
+  .modal-actions{display:flex;gap:8px}
+  .modal-body{overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+
   /* ============ TOAST ============ */
   .toast{
-    position:fixed;left:50%;bottom:22px;z-index:60;
+    position:fixed;left:50%;bottom:22px;z-index:90;
     transform:translate(-50%,20px);
     background:#0f172a;color:#fff;font-size:13px;font-weight:600;
     padding:12px 20px;border-radius:999px;text-align:center;
@@ -409,6 +508,21 @@
   .footer{
     padding-top:4px;padding-bottom:34px;
     text-align:center;font-size:11.5px;color:#94a3b8;font-weight:500;
+  }
+
+  /* ============ PRINT ============ */
+  #printRoot{display:none}
+  @media print{
+    html,body{background:#fff !important}
+    body > *{display:none !important}
+    body > #printRoot{display:block !important}
+    #printRoot{padding:0}
+    .sheet-room{
+      break-inside:avoid;page-break-inside:avoid;
+      box-shadow:none;border-color:#cbd5e1;margin-bottom:14px;
+    }
+    .modal{display:none !important}
+    @page{margin:14mm}
   }
 </style>
 </head>
@@ -440,7 +554,7 @@
       <article class="stat stat--primary">
         <span class="stat-label">Total building area</span>
         <div class="stat-value-row">
-          <strong id="totalArea">0.00</strong><span class="stat-unit">m²</span>
+          <strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span>
         </div>
         <span class="stat-sub" id="totalAreaFt">0.00 ft²</span>
       </article>
@@ -458,6 +572,17 @@
       </article>
     </div>
 
+    <div class="unit-bar">
+      <span class="unit-label">Units</span>
+      <div class="unit-btns" id="unitToggle" role="group" aria-label="Measurement units">
+        <button type="button" data-unit="m" aria-pressed="true">m</button>
+        <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+        <button type="button" data-unit="mm" aria-pressed="false">mm</button>
+        <button type="button" data-unit="ft" aria-pressed="false">ft</button>
+        <button type="button" data-unit="in" aria-pressed="false">in</button>
+      </div>
+    </div>
+
     <div class="export-bar">
       <span class="export-label">Quick export</span>
       <div class="export-btns">
@@ -472,6 +597,10 @@
         <button class="btn-export" type="button" data-export="xls">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
           Excel
+        </button>
+        <button class="btn-export" type="button" data-export="print">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+          Print
         </button>
       </div>
     </div>
@@ -532,7 +661,7 @@
       <div class="stride-row">
         <label for="strideInput">Stride length</label>
         <input type="number" id="strideInput" step="0.01" min="0.30" max="1.50" value="0.72">
-        <span>m — adjust to match your pace</span>
+        <span><span id="strideUnit">m</span> — adjust to match your pace</span>
       </div>
     </div>
 
@@ -594,6 +723,23 @@
 
 <footer class="wrap footer">DataHub · every measurement is stored locally in this browser</footer>
 
+<!-- ============ ROOM SHEET MODAL ============ -->
+<div class="modal" id="sheetModal" hidden>
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Room sheet">
+    <div class="modal-bar">
+      <strong>Room sheet</strong>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="modalPrint">Print</button>
+        <button type="button" class="icon-btn" id="modalClose">Close</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============ PRINT ROOT (print-only) ============ -->
+<div id="printRoot" aria-hidden="true"></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -604,29 +750,36 @@
      CONSTANTS
      ============================================================ */
   var STORAGE_KEY = 'datahub.inventory.v1';
-  var FT2 = 10.7639104167;
+
+  var UNITS = {
+    m:  { short: 'm',  area: 'm²',  factor: 1,            dec: 2, areaDec: 2 },
+    cm: { short: 'cm', area: 'cm²', factor: 100,          dec: 0, areaDec: 0 },
+    mm: { short: 'mm', area: 'mm²', factor: 1000,         dec: 0, areaDec: 0 },
+    ft: { short: 'ft', area: 'ft²', factor: 3.280839895,  dec: 2, areaDec: 2 },
+    in: { short: 'in', area: 'in²', factor: 39.37007874,  dec: 1, areaDec: 0 }
+  };
 
   var SHAPES = {
     rect: {
       label: 'Rectangle',
       fields: [
-        { key: 'length',   label: 'Length',            unit: 'm' },
-        { key: 'width',    label: 'Width',             unit: 'm' },
-        { key: 'diagonal', label: 'Measured diagonal', unit: 'm', optional: true }
+        { key: 'length',   label: 'Length',            unit: 'len' },
+        { key: 'width',    label: 'Width',             unit: 'len' },
+        { key: 'diagonal', label: 'Measured diagonal', unit: 'len', optional: true }
       ]
     },
     circle: {
       label: 'Circle',
       fields: [
-        { key: 'diameter', label: 'Diameter', unit: 'm' }
+        { key: 'diameter', label: 'Diameter', unit: 'len' }
       ]
     },
     triangle: {
       label: 'Triangle',
       fields: [
-        { key: 'a', label: 'Side A', unit: 'm' },
-        { key: 'b', label: 'Side B', unit: 'm' },
-        { key: 'c', label: 'Side C', unit: 'm' }
+        { key: 'a', label: 'Side A', unit: 'len' },
+        { key: 'b', label: 'Side B', unit: 'len' },
+        { key: 'c', label: 'Side C', unit: 'len' }
       ]
     }
   };
@@ -643,10 +796,18 @@
     });
   }
 
-  function fmt(n, d) {
-    d = (d === undefined) ? 2 : d;
-    if (!Number.isFinite(n)) return '—';
-    return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  function trimZeros(s) {
+    if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
+    return s;
+  }
+
+  function fmtNum(n, dec) {
+    if (!isFinite(n)) return '—';
+    var s = n.toFixed(dec);
+    if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
   }
 
   function round(n, d) {
@@ -684,11 +845,49 @@
     rooms: [],
     shape: 'rect',
     mode: 'manual',
+    unit: 'm',
     editingId: null,
+    /* canonical draft values are ALWAYS stored in metres */
     draft: { rect: {}, circle: {}, triangle: {} }
   };
 
   var els = {};
+
+  /* ============================================================
+     UNIT FORMATTERS
+     ============================================================ */
+  function fmtLen(m) {
+    if (!isFinite(m)) return '—';
+    var u = UNITS[state.unit];
+    return fmtNum(m * u.factor, u.dec) + ' ' + u.short;
+  }
+
+  function fmtLen3(m) {
+    if (!isFinite(m)) return '—';
+    var u = UNITS[state.unit];
+    return fmtNum(m * u.factor, 3) + ' ' + u.short;
+  }
+
+  function lenNum(m) {
+    if (!isFinite(m)) return '—';
+    var u = UNITS[state.unit];
+    return fmtNum(m * u.factor, u.dec);
+  }
+
+  function fmtAreaIn(m2, key) {
+    if (!isFinite(m2)) return '—';
+    var u = UNITS[key];
+    return fmtNum(m2 * u.factor * u.factor, u.areaDec) + ' ' + u.area;
+  }
+
+  function fmtArea(m2) {
+    return fmtAreaIn(m2, state.unit);
+  }
+
+  function secondaryArea(m2) {
+    var imperial = (state.unit === 'ft' || state.unit === 'in');
+    return imperial ? fmtAreaIn(m2, 'm') : fmtAreaIn(m2, 'ft');
+  }
 
   /* ============================================================
      GEOMETRY ENGINE
@@ -707,16 +906,18 @@
   }
 
   function readValues() {
+    var cfg = SHAPES[state.shape];
+    var d = state.draft[state.shape] || {};
     var v = {};
-    $$('input[data-key]', els.fields).forEach(function (inp) {
-      var raw = inp.value.trim();
-      v[inp.dataset.key] = raw === '' ? NaN : Number(raw);
+    cfg.fields.forEach(function (f) {
+      var x = d[f.key];
+      v[f.key] = (x === undefined || x === null) ? NaN : x;
     });
     return v;
   }
 
   /**
-   * Core calculation.
+   * Core calculation. All inputs and outputs are in metres / m².
    * Returns { ok, area, perimeter, rows, notes, status }
    */
   function compute() {
@@ -737,26 +938,26 @@
         status = 'ok';
 
         var diag = Math.hypot(L, W);
-        rows.push(['Perimeter', fmt(perimeter) + ' m']);
-        rows.push(['Pythagoras diagonal √(L²+W²)', fmt(diag) + ' m']);
+        rows.push(['Perimeter', fmtLen(perimeter)]);
+        rows.push(['Pythagoras diagonal √(L²+W²)', fmtLen(diag)]);
 
         if (D > 0) {
           var diff = Math.abs(D - diag);
           var tol = Math.max(0.02, diag * 0.01);
-          rows.push(['Measured diagonal', fmt(D) + ' m']);
+          rows.push(['Measured diagonal', fmtLen(D)]);
 
           if (diff <= tol) {
             notes.push({
               t: 'ok',
-              text: 'Right angle verified — measured diagonal ' + fmt(D) +
-                    ' m matches √(L²+W²) = ' + fmt(diag) + ' m (Δ ' + fmt(diff, 3) + ' m).'
+              text: 'Right angle verified — measured diagonal ' + fmtLen(D) +
+                    ' matches √(L²+W²) = ' + fmtLen(diag) + ' (Δ ' + fmtLen3(diff) + ').'
             });
           } else {
             status = 'warn';
             notes.push({
               t: 'warn',
-              text: 'Corner out of square — the measured diagonal differs by ' + fmt(diff) +
-                    ' m (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.'
+              text: 'Corner out of square — the measured diagonal differs by ' + fmtLen(diff) +
+                    ' (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.'
             });
           }
         } else {
@@ -781,11 +982,11 @@
         ok = true;
         status = 'ok';
 
-        rows.push(['Radius (⌀ ÷ 2)', fmt(r) + ' m']);
-        rows.push(['Circumference π·⌀', fmt(perimeter) + ' m']);
+        rows.push(['Radius (⌀ ÷ 2)', fmtLen(r)]);
+        rows.push(['Circumference π·⌀', fmtLen(perimeter)]);
         notes.push({
           t: 'info',
-          text: 'Area derived from diameter: π × (' + fmt(dia) + ' ÷ 2)² = ' + fmt(area) + ' m².'
+          text: 'Area derived from diameter: π × (' + fmtLen(dia) + ' ÷ 2)² = ' + fmtArea(area) + '.'
         });
       } else {
         notes.push({ t: 'muted', text: 'Enter the diameter to derive the circular area.' });
@@ -810,8 +1011,8 @@
           var d2 = Math.abs(z - hyp);
           var tol2 = Math.max(0.02, z * 0.01);
 
-          rows.push(['Semi-perimeter s', fmt(s) + ' m']);
-          rows.push(['Perimeter', fmt(perimeter) + ' m']);
+          rows.push(['Semi-perimeter s', fmtLen(s)]);
+          rows.push(['Perimeter', fmtLen(perimeter)]);
           rows.push([
             'Angles α / β / γ',
             angleOpposite(a, b, c).toFixed(1) + '° / ' +
@@ -823,15 +1024,15 @@
           if (d2 <= tol2) {
             notes.push({
               t: 'ok',
-              text: 'Right angle verified — ' + fmt(x) + '² + ' + fmt(y) + '² = ' + fmt(z) +
-                    '² (Pythagoras). Area = ½ × ' + fmt(x) + ' × ' + fmt(y) + ' = ' + fmt(area) + ' m².'
+              text: 'Right angle verified — ' + fmtLen(x) + '² + ' + fmtLen(y) + '² = ' + fmtLen(z) +
+                    '² (Pythagoras). Area = ½ × ' + fmtLen(x) + ' × ' + fmtLen(y) + ' = ' + fmtArea(area) + '.'
             });
           } else {
             status = 'warn';
             notes.push({
               t: 'warn',
-              text: 'No right angle — longest side ' + fmt(z) + ' m vs ' + fmt(hyp) +
-                    ' m expected for a square corner. Area triangulated with Heron\'s formula.'
+              text: 'No right angle — longest side ' + fmtLen(z) + ' vs ' + fmtLen(hyp) +
+                    ' expected for a square corner. Area triangulated with Heron\'s formula.'
             });
           }
         } else {
@@ -852,34 +1053,183 @@
   }
 
   /* ============================================================
-     FORM RENDERING
+     DIAGRAM BUILDER  (SVG, unit-aware)
      ============================================================ */
-  function draftValue(key) {
-    var d = state.draft[state.shape] || {};
-    var raw = d[key];
-    if (raw === undefined || raw === null) return '';
-    return String(raw);
+  function clipText(str, n) {
+    str = String(str == null ? '' : str);
+    return str.length > n ? str.slice(0, n - 1) + '…' : str;
   }
 
+  function svgText(x, y, str, cls, anchor, extra) {
+    return '<text x="' + x + '" y="' + y + '" class="' + cls + '" text-anchor="' +
+      (anchor || 'middle') + '"' + (extra || '') + '>' + esc(str) + '</text>';
+  }
+
+  function placeholderSVG(name) {
+    return '<svg class="diag" viewBox="0 0 420 300" role="img" aria-label="Empty room diagram">' +
+      '<rect x="76" y="64" width="268" height="172" rx="12" fill="none" ' +
+      'stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7"/>' +
+      svgText(210, 146, name, 'd-name') +
+      svgText(210, 172, 'Enter measurements', 'd-area') +
+    '</svg>';
+  }
+
+  function diagramSVG(room) {
+    var W = 420, H = 300;
+    var PADX = 76, PADY = 64;
+    var innerW = W - PADX * 2, innerH = H - PADY * 2;
+
+    var name = clipText((room.name || '').trim() || 'Room', 20);
+    var inputs = room.inputs || {};
+    var area = room.area, perimeter = room.perimeter;
+    var body = '';
+
+    /* ---------- RECTANGLE ---------- */
+    if (room.shape === 'rect') {
+      var L = inputs.length, Wd = inputs.width;
+      if (!(L > 0 && Wd > 0)) return placeholderSVG(name);
+
+      var s = Math.min(innerW / L, innerH / Wd);
+      var rw = L * s, rh = Wd * s;
+      var x = (W - rw) / 2, y = (H - rh) / 2;
+      var cx = W / 2, cy = H / 2;
+
+      body += '<rect class="shape-fill" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
+              '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="6"/>';
+
+      body += svgText(cx, cy + (rh >= 76 ? -4 : 6), name, 'd-name');
+      if (rh >= 76) body += svgText(cx, cy + 20, fmtArea(area), 'd-area');
+
+      /* length dimension line above the top edge */
+      var ly = y - 28;
+      body += '<line class="d-line" x1="' + x.toFixed(1) + '" y1="' + ly.toFixed(1) +
+              '" x2="' + (x + rw).toFixed(1) + '" y2="' + ly.toFixed(1) + '"/>';
+      body += '<line class="d-line" x1="' + x.toFixed(1) + '" y1="' + (ly - 5).toFixed(1) +
+              '" x2="' + x.toFixed(1) + '" y2="' + (ly + 5).toFixed(1) + '"/>';
+      body += '<line class="d-line" x1="' + (x + rw).toFixed(1) + '" y1="' + (ly - 5).toFixed(1) +
+              '" x2="' + (x + rw).toFixed(1) + '" y2="' + (ly + 5).toFixed(1) + '"/>';
+      body += svgText(cx, ly - 9, fmtLen(L), 'd-dim');
+
+      /* width dimension line on the left */
+      var lx = x - 28;
+      body += '<line class="d-line" x1="' + lx.toFixed(1) + '" y1="' + y.toFixed(1) +
+              '" x2="' + lx.toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
+      body += '<line class="d-line" x1="' + (lx - 5).toFixed(1) + '" y1="' + y.toFixed(1) +
+              '" x2="' + (lx + 5).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+      body += '<line class="d-line" x1="' + (lx - 5).toFixed(1) + '" y1="' + (y + rh).toFixed(1) +
+              '" x2="' + (lx + 5).toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
+      body += svgText(lx - 9, y + rh / 2, fmtLen(Wd), 'd-dim', 'middle',
+        ' transform="rotate(-90 ' + (lx - 9).toFixed(1) + ' ' + (y + rh / 2).toFixed(1) + ')"');
+    }
+
+    /* ---------- CIRCLE ---------- */
+    else if (room.shape === 'circle') {
+      var d = inputs.diameter;
+      if (!(d > 0)) return placeholderSVG(name);
+
+      var size = Math.min(W - 2 * 86, H - 2 * 78);
+      var s2 = size / d;
+      var R = (d / 2) * s2;
+      var cx2 = W / 2, cy2 = H / 2;
+
+      body += '<circle class="shape-fill" cx="' + cx2 + '" cy="' + cy2 + '" r="' + R.toFixed(1) + '"/>';
+      body += svgText(cx2, cy2 - 4, name, 'd-name');
+      body += svgText(cx2, cy2 + 20, fmtArea(area), 'd-area');
+      body += svgText(cx2, cy2 - R - 18, '⌀ ' + fmtLen(d), 'd-dim');
+      if (isFinite(perimeter)) {
+        body += svgText(cx2, cy2 + R + 28, 'circumference ' + fmtLen(perimeter), 'd-area');
+      }
+    }
+
+    /* ---------- TRIANGLE ---------- */
+    else {
+      var a = inputs.a, b = inputs.b, c = inputs.c;
+      var valid = a > 0 && b > 0 && c > 0 && a + b > c && a + c > b && b + c > a;
+      if (!valid) return placeholderSVG(name);
+
+      var px = (b * b + c * c - a * a) / (2 * c);
+      var py2 = b * b - px * px;
+      if (!(py2 > 0)) return placeholderSVG(name);
+      var py = Math.sqrt(py2);
+
+      var minX = Math.min(0, px, c), maxX = Math.max(0, px, c);
+      var maxY = Math.max(0, py);
+      var bw = Math.max(maxX - minX, 1e-6), bh = Math.max(maxY, 1e-6);
+
+      var s3 = Math.min(innerW / bw, innerH / bh);
+      var ox = (W - bw * s3) / 2, oy = (H - bh * s3) / 2;
+
+      function TX(v) { return ox + (v - minX) * s3; }
+      function TY(v) { return oy + (maxY - v) * s3; }
+
+      var A = { x: TX(0), y: TY(0) };
+      var B = { x: TX(c), y: TY(0) };
+      var C = { x: TX(px), y: TY(py) };
+
+      body += '<polygon class="shape-fill" points="' +
+        A.x.toFixed(1) + ',' + A.y.toFixed(1) + ' ' +
+        B.x.toFixed(1) + ',' + B.y.toFixed(1) + ' ' +
+        C.x.toFixed(1) + ',' + C.y.toFixed(1) + '"/>';
+
+      var G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
+
+      function sideLabel(P, Q, text) {
+        var mx = (P.x + Q.x) / 2, my = (P.y + Q.y) / 2;
+        var dx = mx - G.x, dy = my - G.y;
+        var len = Math.hypot(dx, dy) || 1;
+        var tx = mx + dx / len * 20;
+        var ty = my + dy / len * 20;
+        return svgText(tx.toFixed(1), (ty + 4).toFixed(1), text, 'd-dim');
+      }
+
+      body += sideLabel(B, C, fmtLen(a));   /* |BC| = a */
+      body += sideLabel(C, A, fmtLen(b));   /* |CA| = b */
+      body += sideLabel(A, B, fmtLen(c));   /* |AB| = c */
+
+      body += svgText(G.x.toFixed(1), (G.y - 4).toFixed(1), name, 'd-name');
+      body += svgText(G.x.toFixed(1), (G.y + 18).toFixed(1), fmtArea(area), 'd-area');
+    }
+
+    return '<svg class="diag" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
+      esc('Room diagram: ' + name) + '">' + body + '</svg>';
+  }
+
+  /* ============================================================
+     FORM RENDERING  (draft stored in metres, displayed in unit)
+     ============================================================ */
   function renderFields() {
     var cfg = SHAPES[state.shape];
+    var u = UNITS[state.unit];
+    var draft = state.draft[state.shape] || {};
 
     els.fields.innerHTML = cfg.fields.map(function (f) {
+      var metres = draft[f.key];
+      var display = (isFinite(metres) && metres > 0)
+        ? trimZeros((metres * u.factor).toFixed(u.dec))
+        : '';
+
       return '<label class="field">' +
         '<span class="field-label">' + esc(f.label) +
           (f.optional ? ' <em class="opt">optional</em>' : '') +
         '</span>' +
         '<span class="input-wrap">' +
-          '<input type="number" inputmode="decimal" step="0.01" min="0" ' +
-                 'data-key="' + f.key + '" placeholder="0.00" value="' + esc(draftValue(f.key)) + '">' +
-          '<span class="unit">' + esc(f.unit) + '</span>' +
+          '<input type="text" inputmode="decimal" ' +
+                 'data-key="' + f.key + '" placeholder="0.00" value="' + esc(display) + '">' +
+          '<span class="unit">' + esc(u.short) + '</span>' +
         '</span>' +
       '</label>';
     }).join('');
 
     $$('input[data-key]', els.fields).forEach(function (inp) {
       inp.addEventListener('input', function () {
-        state.draft[state.shape][inp.dataset.key] = inp.value;
+        var key = inp.dataset.key;
+        var raw = inp.value.replace(/,/g, '').trim();
+        if (raw === '') {
+          state.draft[state.shape][key] = NaN;
+        } else {
+          var v = parseFloat(raw);
+          state.draft[state.shape][key] = isFinite(v) ? v / u.factor : NaN;
+        }
         updateSummary();
       });
     });
@@ -887,11 +1237,15 @@
     updateSummary();
   }
 
-  function setFieldValue(key, value) {
-    var v = (value === null || value === undefined || !isFinite(value)) ? '' : Number(value).toFixed(2);
-    state.draft[state.shape][key] = v;
+  function setFieldValue(key, metres) {
+    state.draft[state.shape][key] = isFinite(metres) ? metres : NaN;
     var inp = els.fields.querySelector('input[data-key="' + key + '"]');
-    if (inp) inp.value = v;
+    if (inp) {
+      var u = UNITS[state.unit];
+      inp.value = isFinite(metres)
+        ? trimZeros((metres * u.factor).toFixed(u.dec))
+        : '';
+    }
   }
 
   function setShape(shape) {
@@ -908,15 +1262,23 @@
   }
 
   /* ============================================================
-     LIVE SUMMARY
+     LIVE SUMMARY  (with diagram)
      ============================================================ */
   function updateSummary() {
     renderSummary(compute());
   }
 
   function renderSummary(res) {
+    var u = UNITS[state.unit];
     var shapeLabel = SHAPES[state.shape].label;
-    var ft = Number.isFinite(res.area) ? res.area * FT2 : NaN;
+
+    var diagram = diagramSVG({
+      name: els.name.value.trim() || shapeLabel,
+      shape: state.shape,
+      inputs: readValues(),
+      area: res.area,
+      perimeter: res.perimeter
+    });
 
     els.summary.classList.toggle('is-valid', !!res.ok);
 
@@ -925,10 +1287,11 @@
         '<span class="summary-title">Live summary</span>' +
         '<span class="chip chip--' + state.shape + '">' + shapeLabel + '</span>' +
       '</div>' +
+      '<div class="summary-diagram">' + diagram + '</div>' +
       '<div class="summary-area">' +
-        '<strong>' + (res.ok ? fmt(res.area) : '—') + '</strong>' +
-        '<span>m²</span>' +
-        (res.ok ? '<em>≈ ' + fmt(ft) + ' ft²</em>' : '') +
+        '<strong>' + (res.ok ? fmtNum(res.area * u.factor * u.factor, u.areaDec) : '—') + '</strong>' +
+        '<span>' + u.area + '</span>' +
+        (res.ok ? '<em>≈ ' + secondaryArea(res.area) + '</em>' : '') +
       '</div>';
 
     if (res.rows.length) {
@@ -952,14 +1315,14 @@
   function dimsText(room) {
     var i = room.inputs || {};
     if (room.shape === 'rect') {
-      var base = fmt(i.length) + ' × ' + fmt(i.width) + ' m';
-      if (i.diagonal > 0) base += ' · diag ' + fmt(i.diagonal) + ' m';
+      var base = lenNum(i.length) + ' × ' + fmtLen(i.width);
+      if (i.diagonal > 0) base += ' · diag ' + fmtLen(i.diagonal);
       return base;
     }
     if (room.shape === 'circle') {
-      return '⌀ ' + fmt(i.diameter) + ' m · circumference ' + fmt(room.perimeter) + ' m';
+      return '⌀ ' + fmtLen(i.diameter) + ' · circumference ' + fmtLen(room.perimeter);
     }
-    return fmt(i.a) + ' / ' + fmt(i.b) + ' / ' + fmt(i.c) + ' m';
+    return fmtLen(i.a) + ' / ' + fmtLen(i.b) + ' / ' + fmtLen(i.c);
   }
 
   function statusText(room) {
@@ -993,8 +1356,10 @@
           '</div>' +
           '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
         '</div>' +
-        '<div class="room-area"><strong>' + fmt(r.area) + '</strong><span>m²</span></div>' +
+        '<div class="room-area"><strong>' + fmtNum(r.area * UNITS[state.unit].factor * UNITS[state.unit].factor, UNITS[state.unit].areaDec) +
+          '</strong><span>' + UNITS[state.unit].area + '</span></div>' +
         '<div class="room-actions">' +
+          '<button class="icon-btn" type="button" data-act="view">View</button>' +
           '<button class="icon-btn" type="button" data-act="edit">Edit</button>' +
           '<button class="icon-btn icon-btn--danger" type="button" data-act="delete">Delete</button>' +
         '</div>' +
@@ -1005,15 +1370,17 @@
   function renderDashboard() {
     var total = state.rooms.reduce(function (sum, r) { return sum + r.area; }, 0);
 
-    els.totalArea.textContent = fmt(total);
-    els.totalAreaFt.textContent = fmt(total * FT2) + ' ft²';
+    els.totalArea.textContent = fmtNum(total * UNITS[state.unit].factor * UNITS[state.unit].factor,
+                                       UNITS[state.unit].areaDec);
+    els.totalAreaUnit.textContent = UNITS[state.unit].area;
+    els.totalAreaFt.textContent = secondaryArea(total);
     els.roomCount.textContent = state.rooms.length;
 
     if (state.rooms.length) {
       var big = state.rooms.reduce(function (a, b) { return b.area > a.area ? b : a; });
       els.largestRoom.textContent = big.name;
       els.largestRoom.title = big.name;
-      els.largestArea.textContent = fmt(big.area) + ' m² · ' + SHAPES[big.shape].label;
+      els.largestArea.textContent = fmtArea(big.area) + ' · ' + SHAPES[big.shape].label;
     } else {
       els.largestRoom.textContent = '—';
       els.largestRoom.title = '';
@@ -1057,7 +1424,6 @@
   var trace = {
     active: false,
     sensorOk: false,
-    permission: 'unknown',
     steps: 0,
     x: 0, y: 0,
     pathLength: 0,
@@ -1066,7 +1432,7 @@
     points: [],
     samples: [],
     startTime: 0,
-    stride: 0.72,
+    stride: 0.72,                 // ALWAYS metres
     wakeLock: null,
     lastStepAt: 0,
     lp: { x: 0, y: 0, z: 0 },
@@ -1074,7 +1440,6 @@
     clock: null
   };
 
-  /* ---- sensor status helpers ---- */
   function setSensorStatus(kind, text) {
     els.sensorDot.className = 'sensor-dot ' + kind;
     els.sensorStatus.textContent = text;
@@ -1141,7 +1506,6 @@
     });
   }
 
-  /* ---- step detection ---- */
   function handleMotion(ev) {
     if (!trace.active) return;
     var a = ev.accelerationIncludingGravity || ev.acceleration;
@@ -1170,7 +1534,6 @@
     }
   }
 
-  /* ---- heading ---- */
   function handleOrient(ev) {
     if (!trace.active) return;
     var h = null;
@@ -1191,7 +1554,6 @@
     trace.heading = ((trace.heading + delta * 0.25) % 360 + 360) % 360;
   }
 
-  /* ---- step → position ---- */
   function registerStep() {
     trace.steps++;
     trace.pathLength += trace.stride;
@@ -1211,11 +1573,10 @@
     renderTraceLive();
   }
 
-  /* ---- UI: live metrics ---- */
   function renderTraceLive() {
     if (!els.tSteps) return;
     els.tSteps.textContent = trace.steps;
-    els.tDist.textContent = fmt(trace.pathLength) + ' m';
+    els.tDist.textContent = fmtLen(trace.pathLength);
     els.tTime.textContent = formatTime(performance.now() - trace.startTime);
     els.tHead.textContent = trace.headingKnown ? Math.round(trace.heading) + '°' : '—';
 
@@ -1224,7 +1585,7 @@
       els.tracePoints.innerHTML = pts.length
         ? pts.map(function (p, i) {
             return '<div class="trace-point"><span>' + pointLabel(i) + '</span><b>' +
-                   dist2d(trace.points[i - 1] || trace.points[0], p).toFixed(2) + ' m</b></div>';
+                   fmtLen(dist2d(trace.points[i - 1] || trace.points[0], p)) + '</b></div>';
           }).join('')
         : '<div class="trace-point"><span>Auto-sampling path…</span><b>' +
           trace.samples.length + ' pts</b></div>';
@@ -1232,7 +1593,7 @@
     }
 
     els.tracePoints.innerHTML = pts.map(function (p, i) {
-      var seg = i > 0 ? dist2d(pts[i - 1], p).toFixed(2) + ' m' : 'origin';
+      var seg = i > 0 ? fmtLen(dist2d(pts[i - 1], p)) : 'origin';
       return '<div class="trace-point"><span>' + esc(pointLabel(i)) + '</span><b>' + seg + '</b></div>';
     }).join('') || '<div class="trace-point"><span>No points marked yet</span><b>—</b></div>';
   }
@@ -1261,7 +1622,6 @@
     }
   }
 
-  /* ---- trace lifecycle ---- */
   function resetTraceState() {
     trace.steps = 0;
     trace.x = 0; trace.y = 0;
@@ -1381,17 +1741,12 @@
       Svuu += v * u * u;
     });
 
-    // Solve:
-    //  Suu*D + Suv*E + Su*F  = -(Suuu + Suvv)
-    //  Suv*D + Svv*E + Sv*F  = -(Svvv + Svuu)
-    //  Su *D + Sv *E + n *F  = -(Suu + Svv)
     var A = [
       [Suu, Suv, Su, -(Suuu + Suvv)],
       [Suv, Svv, Sv, -(Svvv + Svuu)],
       [Su,  Sv,  n,  -(Suu + Svv)]
     ];
 
-    // Gaussian elimination with partial pivoting
     for (var col = 0; col < 3; col++) {
       var piv = col;
       for (var r = col + 1; r < 3; r++) {
@@ -1418,7 +1773,6 @@
     if (!(r2 > 0)) return null;
     var radius = Math.sqrt(r2);
 
-    // residual
     var sum = 0;
     pts.forEach(function (p) {
       var d = Math.hypot(p.x - cx, p.y - cy) - radius;
@@ -1461,24 +1815,24 @@
     var D = dist2d(p[0], p[2]);
     var hyp = Math.hypot(L, W);
     var diff = Math.abs(D - hyp);
-    var tol = Math.max(0.08, hyp * 0.04);   // sensor-friendly tolerance
+    var tol = Math.max(0.08, hyp * 0.04);
 
     var verdict, vclass;
     if (diff <= tol) {
-      verdict = '✓ Right angle verified — traced diagonal ' + fmt(D) +
-                ' m matches √(L²+W²) = ' + fmt(hyp) + ' m (Δ ' + fmt(diff, 2) + ' m).';
+      verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) +
+                ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').';
       vclass = 'ok';
     } else {
-      verdict = '⚠ Slight deviation — traced diagonal ' + fmt(D) + ' m vs √(L²+W²) = ' +
-                fmt(hyp) + ' m (Δ ' + fmt(diff, 2) + ' m). Sensor drift, or the room is not square.';
+      verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' +
+                fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + '). Sensor drift, or the room is not square.';
       vclass = 'warn';
     }
 
     var html = '<div class="tr-head">Traced measurements</div>' +
-      '<div class="tr-row"><dt>Length (start → point 2)</dt><dd>' + fmt(L) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Width (point 2 → point 3)</dt><dd>' + fmt(W) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Traced diagonal</dt><dd>' + fmt(D) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Area</dt><dd>' + fmt(L * W) + ' m²</dd></div>' +
+      '<div class="tr-row"><dt>Length (start → point 2)</dt><dd>' + fmtLen(L) + '</dd></div>' +
+      '<div class="tr-row"><dt>Width (point 2 → point 3)</dt><dd>' + fmtLen(W) + '</dd></div>' +
+      '<div class="tr-row"><dt>Traced diagonal</dt><dd>' + fmtLen(D) + '</dd></div>' +
+      '<div class="tr-row"><dt>Area</dt><dd>' + fmtArea(L * W) + '</dd></div>' +
       '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
 
     return { html: html, values: { length: L, width: W } };
@@ -1502,20 +1856,20 @@
 
     var verdict, vclass;
     if (diff <= tol) {
-      verdict = '✓ Right angle verified — ' + fmt(sorted[0]) + '² + ' + fmt(sorted[1]) +
-                '² = ' + fmt(sorted[2]) + '² (Pythagoras).';
+      verdict = '✓ Right angle verified — ' + fmtLen(sorted[0]) + '² + ' + fmtLen(sorted[1]) +
+                '² = ' + fmtLen(sorted[2]) + '² (Pythagoras).';
       vclass = 'ok';
     } else {
-      verdict = 'ⓘ No right angle — longest side ' + fmt(sorted[2]) + ' m vs ' +
-                fmt(hyp) + ' m expected. Area via Heron\'s formula.';
+      verdict = 'ⓘ No right angle — longest side ' + fmtLen(sorted[2]) + ' vs ' +
+                fmtLen(hyp) + ' expected. Area via Heron\'s formula.';
       vclass = 'info';
     }
 
     var html = '<div class="tr-head">Traced triangulation</div>' +
-      '<div class="tr-row"><dt>Side A</dt><dd>' + fmt(a) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Side B</dt><dd>' + fmt(b) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Side C (auto)</dt><dd>' + fmt(c) + ' m</dd></div>' +
-      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmt(area) + ' m²</dd></div>' +
+      '<div class="tr-row"><dt>Side A</dt><dd>' + fmtLen(a) + '</dd></div>' +
+      '<div class="tr-row"><dt>Side B</dt><dd>' + fmtLen(b) + '</dd></div>' +
+      '<div class="tr-row"><dt>Side C (auto)</dt><dd>' + fmtLen(c) + '</dd></div>' +
+      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmtArea(area) + '</dd></div>' +
       '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
 
     return { html: html, values: { a: a, b: b, c: c } };
@@ -1533,27 +1887,25 @@
     }
 
     var fit = fitCircle(pts);
-    var diameter, method, html;
+    var diameter, html;
 
     if (fit && fit.radius > 0.15 && fit.radius < 60) {
       diameter = fit.radius * 2;
-      method = 'Least-squares circle fit';
 
-      var quality = fit.rms < 0.25 ? 'ok' : (fit.rms < 0.6 ? 'warn' : 'warn');
+      var quality = fit.rms < 0.25 ? 'ok' : 'warn';
       var qualityText = fit.rms < 0.25
-        ? '✓ Good fit — path deviates by ' + fmt(fit.rms, 2) + ' m on average.'
-        : '⚠ Loose fit — path deviates by ' + fmt(fit.rms, 2) +
-          ' m on average. Walk more steadily, or re-trace.';
+        ? '✓ Good fit — path deviates by ' + fmtLen3(fit.rms) + ' on average.'
+        : '⚠ Loose fit — path deviates by ' + fmtLen3(fit.rms) +
+          ' on average. Walk more steadily, or re-trace.';
 
       html = '<div class="tr-head">Traced circle</div>' +
-        '<div class="tr-row"><dt>Method</dt><dd>' + method + '</dd></div>' +
+        '<div class="tr-row"><dt>Method</dt><dd>Least-squares fit</dd></div>' +
         '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
-        '<div class="tr-row"><dt>Fitted radius</dt><dd>' + fmt(fit.radius) + ' m</dd></div>' +
-        '<div class="tr-row"><dt>Diameter (2r)</dt><dd>' + fmt(diameter) + ' m</dd></div>' +
-        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmt(Math.PI * fit.radius * fit.radius) + ' m²</dd></div>' +
+        '<div class="tr-row"><dt>Fitted radius</dt><dd>' + fmtLen(fit.radius) + '</dd></div>' +
+        '<div class="tr-row"><dt>Diameter (2r)</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
+        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmtArea(Math.PI * fit.radius * fit.radius) + '</dd></div>' +
         '<div class="tr-verdict tr-verdict--' + quality + '">' + qualityText + '</div>';
     } else {
-      // fallback: widest span across the traced path
       var maxD = 0;
       for (var i = 0; i < pts.length; i++) {
         for (var j = i + 1; j < pts.length; j++) {
@@ -1566,7 +1918,7 @@
       html = '<div class="tr-head">Traced circle</div>' +
         '<div class="tr-row"><dt>Method</dt><dd>Widest traced span</dd></div>' +
         '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
-        '<div class="tr-row"><dt>Diameter</dt><dd>' + fmt(diameter) + ' m</dd></div>' +
+        '<div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
         '<div class="tr-verdict tr-verdict--warn">Circle fit failed — using the widest span of your path instead. Re-trace for a better fit.</div>';
     }
 
@@ -1574,7 +1926,7 @@
   }
 
   /* ============================================================
-     MODE SWITCH
+     MODE + UNITS
      ============================================================ */
   function setMode(mode) {
     if (mode === state.mode) return;
@@ -1592,8 +1944,126 @@
 
     if (tracing) {
       updateTraceHint();
-      if (!trace.sensorOk && trace.permission === 'unknown') initTrace();
+      if (!trace.sensorOk) initTrace();
     }
+  }
+
+  function syncStrideInput() {
+    var u = UNITS[state.unit];
+    els.strideInput.value = trimZeros((trace.stride * u.factor).toFixed(u.dec));
+    els.strideInput.min = (0.30 * u.factor).toFixed(2);
+    els.strideInput.max = (1.50 * u.factor).toFixed(2);
+    els.strideInput.step = (0.01 * u.factor).toFixed(4);
+    els.strideUnit.textContent = u.short;
+  }
+
+  function setUnit(key) {
+    if (!UNITS[key] || key === state.unit) return;
+    state.unit = key;
+
+    $$('#unitToggle button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.unit === key));
+    });
+
+    renderFields();        /* re-renders inputs + calls updateSummary */
+    renderList();
+    renderDashboard();
+    syncStrideInput();
+    if (!els.traceResult.hidden) updateTraceResult();
+
+    toast('Units: ' + UNITS[key].short, 'ok');
+  }
+
+  /* ============================================================
+     SHEET RENDERING + PRINTING
+     ============================================================ */
+  function sheetRoomHTML(room) {
+    var i = room.inputs || {};
+    var list = [];
+
+    if (room.shape === 'rect') {
+      list.push(['Length', fmtLen(i.length)]);
+      list.push(['Width', fmtLen(i.width)]);
+      if (i.diagonal > 0) list.push(['Measured diagonal', fmtLen(i.diagonal)]);
+      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' :
+                 (room.status === 'warn' ? 'Out of square' : '—')]);
+    } else if (room.shape === 'circle') {
+      list.push(['Diameter', fmtLen(i.diameter)]);
+      list.push(['Radius', fmtLen(i.diameter / 2)]);
+      list.push(['Circumference', fmtLen(room.perimeter)]);
+      list.push(['Formula', 'π × r²']);
+    } else {
+      list.push(['Side A', fmtLen(i.a)]);
+      list.push(['Side B', fmtLen(i.b)]);
+      list.push(['Side C', fmtLen(i.c)]);
+      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' : 'Heron\'s formula']);
+    }
+
+    var rows = list.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+
+    return '<article class="sheet-room">' +
+      '<div class="sheet-diagram">' + diagramSVG(room) + '</div>' +
+      '<div class="sheet-meta">' +
+        '<div><span>Area</span><strong>' + esc(fmtArea(room.area)) + '</strong></div>' +
+        '<div><span>Perimeter</span><strong>' + esc(fmtLen(room.perimeter)) + '</strong></div>' +
+        '<div><span>Shape</span><strong>' + esc(SHAPES[room.shape].label) + '</strong></div>' +
+      '</div>' +
+      '<dl class="sheet-rows">' + rows + '</dl>' +
+      '<div class="sheet-foot">Measured ' +
+        esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div>' +
+    '</article>';
+  }
+
+  function buildReport(rooms) {
+    var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+
+    var head = '<div class="sheet-doc-head">' +
+      '<div><strong>DataHub</strong><span>Property valuation report</span></div>' +
+      '<div class="sheet-doc-meta">' +
+        esc(new Date().toLocaleString()) + '<br>' +
+        rooms.length + ' room' + (rooms.length === 1 ? '' : 's') + ' · ' +
+        esc(fmtArea(total)) + ' total' +
+      '</div>' +
+    '</div>';
+
+    return head + rooms.map(sheetRoomHTML).join('');
+  }
+
+  function openSheet(id) {
+    var room = state.rooms.find(function (r) { return r.id === id; });
+    if (!room) return;
+    els.modalBody.innerHTML = sheetRoomHTML(room);
+    els.modal.hidden = false;
+    els.modal.dataset.roomId = id;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSheet() {
+    els.modal.hidden = true;
+    document.body.style.overflow = '';
+    delete els.modal.dataset.roomId;
+  }
+
+  function doPrint(html) {
+    els.printRoot.innerHTML = html;
+    setTimeout(function () { window.print(); }, 80);
+  }
+
+  function printAll() {
+    if (!state.rooms.length) {
+      toast('Inventory is empty — add a room first', 'warn');
+      return;
+    }
+    doPrint(buildReport(state.rooms));
+  }
+
+  function printCurrent() {
+    var id = els.modal.dataset.roomId;
+    var room = state.rooms.find(function (r) { return r.id === id; });
+    if (!room) return;
+    doPrint(buildReport([room]));
   }
 
   /* ============================================================
@@ -1623,7 +2093,7 @@
 
     state.draft[room.shape] = {};
     Object.keys(room.inputs || {}).forEach(function (k) {
-      state.draft[room.shape][k] = room.inputs[k];
+      state.draft[room.shape][k] = room.inputs[k];   /* metres */
     });
 
     setShape(room.shape);
@@ -1647,7 +2117,7 @@
       return;
     }
 
-    var values = readValues();
+    var values = readValues();       /* metres */
     var typed = els.name.value.trim();
     var name = typed || (SHAPES[state.shape].label + ' ' + (state.rooms.length + 1));
     var now = new Date().toISOString();
@@ -1721,11 +2191,12 @@
       app: 'DataHub',
       type: 'property-inventory',
       generatedAt: new Date().toISOString(),
-      unit: 'metre',
+      baseUnit: 'metre',
+      displayUnit: state.unit,
       totals: {
         rooms: state.rooms.length,
-        totalArea: round(total),
-        totalAreaFt2: round(total * FT2)
+        totalAreaM2: round(total),
+        totalAreaFt2: round(total * 10.7639104167)
       },
       rooms: state.rooms
     };
@@ -1751,7 +2222,7 @@
         r.name,
         SHAPES[r.shape].label,
         r.area.toFixed(2),
-        (r.area * FT2).toFixed(2),
+        (r.area * 10.7639104167).toFixed(2),
         (r.perimeter || 0).toFixed(2),
         dimsText(r),
         statusText(r),
@@ -1762,7 +2233,8 @@
     var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
     lines.push('');
     lines.push([csvCell('TOTAL'), csvCell(state.rooms.length + ' rooms'),
-                csvCell(total.toFixed(2)), csvCell((total * FT2).toFixed(2))].join(','));
+                csvCell(total.toFixed(2)),
+                csvCell((total * 10.7639104167).toFixed(2))].join(','));
 
     download(
       '\uFEFF' + lines.join('\r\n'),
@@ -1780,7 +2252,7 @@
         '<td>' + esc(r.name) + '</td>' +
         '<td>' + esc(SHAPES[r.shape].label) + '</td>' +
         '<td class="num">' + r.area.toFixed(2) + '</td>' +
-        '<td class="num">' + (r.area * FT2).toFixed(2) + '</td>' +
+        '<td class="num">' + (r.area * 10.7639104167).toFixed(2) + '</td>' +
         '<td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
         '<td>' + esc(dimsText(r)) + '</td>' +
         '<td>' + esc(statusText(r)) + '</td>' +
@@ -1809,7 +2281,8 @@
       '<table>' +
         '<tr><td colspan="8" class="title">DataHub — Property Inventory</td></tr>' +
         '<tr><td colspan="8" class="meta">Generated ' +
-            esc(new Date().toLocaleString()) + ' · all measurements in metres</td></tr>' +
+            esc(new Date().toLocaleString()) +
+            ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
         '<tr>' +
           '<th>Room</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th>' +
           '<th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th>' +
@@ -1818,7 +2291,7 @@
         '<tr class="tfoot">' +
           '<td colspan="2">TOTAL — ' + state.rooms.length + ' rooms</td>' +
           '<td class="num">' + total.toFixed(2) + '</td>' +
-          '<td class="num">' + (total * FT2).toFixed(2) + '</td>' +
+          '<td class="num">' + (total * 10.7639104167).toFixed(2) + '</td>' +
           '<td colspan="4"></td>' +
         '</tr>' +
       '</table></body></html>';
@@ -1860,6 +2333,7 @@
     els.empty         = $('#emptyState');
     els.invCount      = $('#invCount');
     els.totalArea     = $('#totalArea');
+    els.totalAreaUnit = $('#totalAreaUnit');
     els.totalAreaFt   = $('#totalAreaFt');
     els.roomCount     = $('#roomCount');
     els.largestRoom   = $('#largestRoom');
@@ -1884,8 +2358,23 @@
     els.tTime         = $('#tTime');
     els.tHead         = $('#tHead');
     els.strideInput   = $('#strideInput');
+    els.strideUnit    = $('#strideUnit');
+    els.unitToggle    = $('#unitToggle');
+
+    els.modal         = $('#sheetModal');
+    els.modalBody     = $('#modalBody');
+    els.modalPrint    = $('#modalPrint');
+    els.modalClose    = $('#modalClose');
+    els.printRoot     = $('#printRoot');
 
     load();
+
+    /* unit switch */
+    els.unitToggle.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-unit]');
+      if (!btn) return;
+      setUnit(btn.dataset.unit);
+    });
 
     /* mode toggle */
     els.modeToggle.addEventListener('click', function (e) {
@@ -1902,6 +2391,9 @@
       toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
     });
 
+    /* name updates the live diagram */
+    els.name.addEventListener('input', updateSummary);
+
     /* sensors */
     els.enableSensors.addEventListener('click', requestSensorPermission);
     els.startTrace.addEventListener('click', startTrace);
@@ -1909,8 +2401,11 @@
     els.markPoint.addEventListener('click', markPoint);
 
     els.strideInput.addEventListener('input', function () {
+      var u = UNITS[state.unit];
       var v = parseFloat(els.strideInput.value);
-      if (isFinite(v) && v >= 0.30 && v <= 1.50) trace.stride = v;
+      if (!isFinite(v) || v <= 0) return;
+      var metres = v / u.factor;
+      if (metres >= 0.30 && metres <= 1.50) trace.stride = metres;
     });
 
     /* commit / update */
@@ -1929,26 +2424,41 @@
       if (!btn) return;
       var li = btn.closest('.room');
       if (!li) return;
-      if (btn.dataset.act === 'edit') startEdit(li.dataset.id);
-      else deleteRoom(li.dataset.id);
+      var id = li.dataset.id;
+      if (btn.dataset.act === 'view') openSheet(id);
+      else if (btn.dataset.act === 'edit') startEdit(id);
+      else deleteRoom(id);
+    });
+
+    /* modal */
+    els.modalClose.addEventListener('click', closeSheet);
+    els.modalPrint.addEventListener('click', printCurrent);
+    els.modal.addEventListener('click', function (e) {
+      if (e.target === els.modal) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !els.modal.hidden) closeSheet();
     });
 
     /* exports */
     $$('[data-export]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var kind = btn.dataset.export;
+        if (kind === 'print') { printAll(); return; }
+
         if (!state.rooms.length) {
           toast('Inventory is empty — add a room first', 'warn');
           return;
         }
-        var kind = btn.dataset.export;
         if (kind === 'json') exportJSON();
         else if (kind === 'csv') exportCSV();
-        else exportExcel();
+        else if (kind === 'xls') exportExcel();
       });
     });
 
     /* first paint */
     setShape('rect');
+    syncStrideInput();
     renderList();
     renderDashboard();
     persist();
