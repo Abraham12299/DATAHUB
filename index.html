@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="DataHub — mobile real estate valuation with phone-trace measuring, live diagrams, unit switching and printable sheets.">
+<meta name="description" content="DataHub — multi-property valuation with phone-trace measuring, live diagrams, unit switching and printable reports.">
 <title>DataHub — Property Valuation</title>
 <style>
   /* ============ TOKENS ============ */
@@ -28,7 +28,6 @@
     --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px -18px rgba(15,23,42,.4);
   }
 
-  /* ============ BASE ============ */
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
@@ -57,13 +56,24 @@
   }
   .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .back-btn{
+    width:36px;height:36px;flex:none;
+    display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--ink);cursor:pointer;
+    margin-right:2px;
+    transition:background .15s,border-color .15s;
+  }
+  .back-btn:hover{background:#f8fafc;border-color:#cbd5e1}
+  .back-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .logo{
     width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
     background:linear-gradient(140deg,#3b82f6,#1d4ed8);
     box-shadow:0 6px 16px -8px rgba(29,78,216,.95);
   }
-  .brand-text h1{font-size:16px;line-height:1.1;letter-spacing:-.01em}
-  .brand-text p{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px}
+  .brand-text{min-width:0}
+  .brand-text h1{font-size:16px;line-height:1.1;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .brand-text p{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .save-pill{
     font-size:11.5px;font-weight:700;color:var(--ok);
     background:var(--ok-soft);border:1px solid #a7f3d0;
@@ -71,24 +81,31 @@
   }
   .save-pill.is-busy{color:var(--brand-dark);background:var(--brand-soft);border-color:#bfdbfe}
 
-  /* ============ LAYOUT ============ */
-  main.wrap{
-    padding-top:16px;padding-bottom:16px;
-    display:grid;gap:14px;
+  /* ============ SCREENS ============ */
+  .screen{padding-top:16px;padding-bottom:16px;display:grid;gap:14px;align-items:start}
+  #screenProperties{
+    max-width:820px;
+    margin-left:auto;margin-right:auto;
+    grid-template-columns:minmax(0,1fr);
+  }
+  #screenProperty{
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"dash" "form" "inv";
-    align-items:start;
   }
+  #screenProperty #intakeCard{grid-area:form}
+  #screenProperty #inventoryCard{grid-area:inv}
+  #screenProperty .dash{grid-area:dash;display:grid;gap:12px}
+
   @media(min-width:1000px){
-    main.wrap{
-      padding-top:22px;padding-bottom:22px;gap:18px;
+    #screenProperty{
       grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       grid-template-areas:"dash dash" "form inv";
+      gap:18px;
     }
+    .screen{padding-top:22px;padding-bottom:22px}
   }
 
   /* ============ DASHBOARD ============ */
-  .dash{grid-area:dash;display:grid;gap:12px}
   .stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -178,8 +195,6 @@
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
     box-shadow:var(--shadow);padding:16px;display:grid;gap:14px;min-width:0;
   }
-  #intakeCard{grid-area:form}
-  #inventoryCard{grid-area:inv}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .card-head h2{font-size:15px;letter-spacing:-.01em}
   .hint{
@@ -188,7 +203,41 @@
   }
   .hint--edit{color:var(--warn);background:var(--warn-soft);border-color:#fcd34d}
 
-  /* ============ SEGMENTED MODE SWITCH ============ */
+  /* ============ PROPERTY CARDS ============ */
+  .property-list{display:grid;gap:10px}
+  .property-card{
+    border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
+    overflow:hidden;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .property-card:hover{border-color:#bfdbfe;box-shadow:0 8px 20px -16px rgba(15,23,42,.75)}
+  .prop-body{
+    padding:14px;display:grid;gap:10px;cursor:pointer;
+    transition:background .15s;
+  }
+  .prop-body:hover{background:#fbfdff}
+  .prop-body:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .prop-head h3{font-size:15px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prop-addr{font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .prop-stats{display:flex;gap:20px;flex-wrap:wrap}
+  .prop-stats > div{display:grid;gap:1px;min-width:0}
+  .prop-stats span{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .prop-stats strong{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .prop-actions{
+    display:flex;gap:7px;justify-content:flex-end;
+    padding:8px 12px;border-top:1px solid var(--line);background:#f8fafc;
+  }
+  .btn-add{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:10px;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;
+    font-size:12.5px;font-weight:700;cursor:pointer;
+    transition:background .15s, box-shadow .15s;
+  }
+  .btn-add:hover{background:var(--brand-dark);box-shadow:0 6px 14px -8px rgba(37,99,235,.9)}
+  .btn-add:active{transform:scale(.97)}
+
+  /* ============ SEGMENTED MODE ============ */
   .segmented{
     display:grid;grid-template-columns:1fr 1fr;gap:4px;
     background:#f1f5f9;border:1px solid var(--line);border-radius:13px;padding:4px;
@@ -291,8 +340,9 @@
     position:absolute;right:13px;top:50%;transform:translateY(-50%);
     font-size:12px;font-weight:700;color:var(--muted);pointer-events:none;
   }
+  .input-wrap.input-wrap--plain input{padding-right:13px}
 
-  /* shape picker */
+  /* shapes */
   .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .shape{
     display:grid;justify-items:center;gap:5px;
@@ -391,6 +441,8 @@
   }
   .icon-btn:hover{background:#eef2ff;color:var(--brand-dark);border-color:#c7d2fe}
   .icon-btn--danger:hover{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
+  .icon-btn--accent{background:var(--brand-soft);color:var(--brand-dark);border-color:#bfdbfe}
+  .icon-btn--accent:hover{background:#dbeafe;border-color:#93c5fd}
 
   .chip{
     font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
@@ -413,9 +465,9 @@
   }
   .empty svg{width:34px;height:34px;stroke:#cbd5e1;fill:none;stroke-width:1.6;stroke-linejoin:round}
   .empty strong{font-size:13.5px;color:#475569}
-  .empty p{font-size:12px;max-width:250px;line-height:1.5}
+  .empty p{font-size:12px;max-width:280px;line-height:1.5}
 
-  /* ============ DIAGRAM (shared by summary + sheets) ============ */
+  /* ============ DIAGRAM ============ */
   .diag{display:block;width:100%;height:auto;font-family:inherit}
   .diag .shape-fill{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5;stroke-linejoin:round}
   .diag .d-line{stroke:#94a3b8;stroke-width:1.2;stroke-linecap:round}
@@ -423,7 +475,7 @@
   .diag .d-area{font-size:12px;font-weight:600;fill:#64748b}
   .diag .d-dim{font-size:12px;font-weight:800;fill:#1d4ed8}
 
-  /* ============ SHEET (modal + print) ============ */
+  /* ============ SHEET ============ */
   .sheet-room{
     border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
     display:grid;gap:12px;margin-bottom:12px;
@@ -468,6 +520,16 @@
   .sheet-doc-meta{
     font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;line-height:1.6;
   }
+  .sheet-cover{
+    display:grid;justify-items:center;gap:6px;
+    padding:48px 20px;text-align:center;
+    border-bottom:3px solid var(--brand);
+    margin-bottom:20px;
+  }
+  .sheet-cover strong{font-size:30px;font-weight:800;color:var(--brand-dark);letter-spacing:-.02em}
+  .sheet-cover span{font-size:15px;font-weight:600;color:var(--muted)}
+  .cover-meta{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600}
+  .sheet-property{margin-bottom:20px}
 
   /* ============ MODAL ============ */
   .modal{
@@ -482,6 +544,7 @@
     background:#fff;border-radius:18px;overflow:hidden;
     box-shadow:0 30px 60px -20px rgba(15,23,42,.6);
   }
+  .modal-inner--sm{max-width:440px}
   .modal-bar{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:12px 14px;border-bottom:1px solid var(--line);background:#f8fafc;
@@ -489,6 +552,19 @@
   .modal-bar strong{font-size:14px;letter-spacing:-.01em}
   .modal-actions{display:flex;gap:8px}
   .modal-body{overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
+
+  .move-hint{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+  .move-list{display:grid;gap:8px}
+  .move-target{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;
+    background:#fff;cursor:pointer;text-align:left;
+    font:inherit;font-size:14px;font-weight:600;color:var(--ink);
+    transition:border-color .15s, background .15s;
+  }
+  .move-target:hover{border-color:#bfdbfe;background:#f8fbff}
+  .move-target small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .move-target span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   /* ============ TOAST ============ */
   .toast{
@@ -516,12 +592,13 @@
     html,body{background:#fff !important}
     body > *{display:none !important}
     body > #printRoot{display:block !important}
-    #printRoot{padding:0}
     .sheet-room{
       break-inside:avoid;page-break-inside:avoid;
       box-shadow:none;border-color:#cbd5e1;margin-bottom:14px;
     }
-    .modal{display:none !important}
+    .sheet-cover{break-after:page;page-break-after:always}
+    .sheet-property + .sheet-property{break-before:page;page-break-before:always}
+    .modal,.toast{display:none !important}
     @page{margin:14mm}
   }
 </style>
@@ -531,6 +608,9 @@
 <header class="topbar">
   <div class="wrap topbar-inner">
     <div class="brand">
+      <button class="back-btn" id="backBtn" hidden aria-label="Back to properties">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
       <span class="logo" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -538,43 +618,42 @@
         </svg>
       </span>
       <div class="brand-text">
-        <h1>DataHub</h1>
-        <p>Real estate valuation</p>
+        <h1 id="topTitle">DataHub</h1>
+        <p id="topSub">Real estate valuation</p>
       </div>
     </div>
     <span class="save-pill" id="savePill">Local · saved</span>
   </div>
 </header>
 
-<main class="wrap">
-
-  <!-- ============ DASHBOARD ============ -->
-  <section class="dash" aria-label="Dashboard">
+<!-- ============================================================
+     SCREEN: PROPERTIES LIST (PORTFOLIO)
+     ============================================================ -->
+<main class="screen wrap" id="screenProperties">
+  <section class="dash" aria-label="Portfolio dashboard">
     <div class="stats">
       <article class="stat stat--primary">
-        <span class="stat-label">Total building area</span>
+        <span class="stat-label">Portfolio total</span>
         <div class="stat-value-row">
-          <strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span>
+          <strong id="portfolioArea">0</strong><span class="stat-unit" id="portfolioAreaUnit">m²</span>
         </div>
-        <span class="stat-sub" id="totalAreaFt">0.00 ft²</span>
+        <span class="stat-sub" id="portfolioAreaFt">0.00 ft²</span>
       </article>
-
       <article class="stat">
-        <span class="stat-label">Rooms</span>
-        <div class="stat-value-row"><strong id="roomCount">0</strong></div>
-        <span class="stat-sub">in inventory</span>
+        <span class="stat-label">Properties</span>
+        <div class="stat-value-row"><strong id="propertyCount">0</strong></div>
+        <span class="stat-sub">in portfolio</span>
       </article>
-
       <article class="stat">
-        <span class="stat-label">Largest space</span>
-        <div class="stat-value-row"><strong class="stat-name" id="largestRoom">—</strong></div>
-        <span class="stat-sub" id="largestArea">no data</span>
+        <span class="stat-label">Total rooms</span>
+        <div class="stat-value-row"><strong id="portfolioRooms">0</strong></div>
+        <span class="stat-sub">across all</span>
       </article>
     </div>
 
     <div class="unit-bar">
       <span class="unit-label">Units</span>
-      <div class="unit-btns" id="unitToggle" role="group" aria-label="Measurement units">
+      <div class="unit-btns" role="group" aria-label="Measurement units">
         <button type="button" data-unit="m" aria-pressed="true">m</button>
         <button type="button" data-unit="cm" aria-pressed="false">cm</button>
         <button type="button" data-unit="mm" aria-pressed="false">mm</button>
@@ -584,21 +663,21 @@
     </div>
 
     <div class="export-bar">
-      <span class="export-label">Quick export</span>
+      <span class="export-label">Portfolio export</span>
       <div class="export-btns">
-        <button class="btn-export" type="button" data-export="json">
+        <button class="btn-export" type="button" data-export="json" data-scope="portfolio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
           JSON
         </button>
-        <button class="btn-export" type="button" data-export="csv">
+        <button class="btn-export" type="button" data-export="csv" data-scope="portfolio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>
           CSV
         </button>
-        <button class="btn-export" type="button" data-export="xls">
+        <button class="btn-export" type="button" data-export="xls" data-scope="portfolio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
           Excel
         </button>
-        <button class="btn-export" type="button" data-export="print">
+        <button class="btn-export" type="button" data-export="print" data-scope="portfolio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
           Print
         </button>
@@ -606,7 +685,79 @@
     </div>
   </section>
 
-  <!-- ============ INTAKE FORM ============ -->
+  <section class="card">
+    <div class="card-head">
+      <h2>Properties</h2>
+      <button type="button" class="btn-add" id="newPropBtn">+ New property</button>
+    </div>
+    <ul class="property-list" id="propertyList"></ul>
+    <div class="empty" id="emptyProperties">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/></svg>
+      <strong>No properties yet</strong>
+      <p>Create your first property to start measuring rooms.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     SCREEN: PROPERTY DETAIL
+     ============================================================ -->
+<main class="screen wrap" id="screenProperty" hidden>
+  <section class="dash" aria-label="Property dashboard">
+    <div class="stats">
+      <article class="stat stat--primary">
+        <span class="stat-label">Property area</span>
+        <div class="stat-value-row">
+          <strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span>
+        </div>
+        <span class="stat-sub" id="totalAreaFt">0.00 ft²</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Rooms</span>
+        <div class="stat-value-row"><strong id="roomCount">0</strong></div>
+        <span class="stat-sub">measured</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Largest space</span>
+        <div class="stat-value-row"><strong class="stat-name" id="largestRoom">—</strong></div>
+        <span class="stat-sub" id="largestArea">no data</span>
+      </article>
+    </div>
+
+    <div class="unit-bar">
+      <span class="unit-label">Units</span>
+      <div class="unit-btns" role="group" aria-label="Measurement units">
+        <button type="button" data-unit="m" aria-pressed="true">m</button>
+        <button type="button" data-unit="cm" aria-pressed="false">cm</button>
+        <button type="button" data-unit="mm" aria-pressed="false">mm</button>
+        <button type="button" data-unit="ft" aria-pressed="false">ft</button>
+        <button type="button" data-unit="in" aria-pressed="false">in</button>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <span class="export-label">Property export</span>
+      <div class="export-btns">
+        <button class="btn-export" type="button" data-export="json" data-scope="property">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
+          JSON
+        </button>
+        <button class="btn-export" type="button" data-export="csv" data-scope="property">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>
+          CSV
+        </button>
+        <button class="btn-export" type="button" data-export="xls" data-scope="property">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
+          Excel
+        </button>
+        <button class="btn-export" type="button" data-export="print" data-scope="property">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+          Print
+        </button>
+      </div>
+    </div>
+  </section>
+
   <section class="card" id="intakeCard">
     <div class="card-head">
       <h2>Room intake</h2>
@@ -624,7 +775,6 @@
       </button>
     </div>
 
-    <!-- ---- TRACE PANEL ---- -->
     <div class="trace-panel" id="tracePanel" hidden>
       <div class="trace-head">
         <span class="sensor-dot" id="sensorDot"></span>
@@ -637,7 +787,6 @@
       </p>
 
       <button type="button" class="btn btn-primary" id="enableSensors" hidden>Enable motion sensors</button>
-
       <button type="button" class="btn btn-primary" id="startTrace">Start tracing</button>
 
       <div id="traceActive" hidden>
@@ -668,7 +817,7 @@
     <form id="roomForm" novalidate autocomplete="off">
       <div class="field">
         <label class="field-label" for="roomName">Room name</label>
-        <span class="input-wrap">
+        <span class="input-wrap input-wrap--plain">
           <input type="text" id="roomName" placeholder="e.g. Master bedroom" maxlength="60">
         </span>
       </div>
@@ -693,20 +842,18 @@
 
       <div id="shapeFields" style="display:grid;gap:12px;margin-top:14px"></div>
 
-      <!-- live summary -->
       <div class="summary" id="summaryCard" aria-live="polite" style="margin-top:16px"></div>
 
       <div class="form-actions" style="margin-top:14px">
-        <button type="submit" class="btn btn-primary" id="commitBtn">Add to inventory</button>
+        <button type="submit" class="btn btn-primary" id="commitBtn">Add room</button>
         <button type="button" class="btn btn-ghost" id="cancelEdit" hidden>Cancel</button>
       </div>
     </form>
   </section>
 
-  <!-- ============ INVENTORY ============ -->
   <section class="card" id="inventoryCard">
     <div class="card-head">
-      <h2>Inventory</h2>
+      <h2>Rooms</h2>
       <span class="hint" id="invCount">0</span>
     </div>
 
@@ -715,10 +862,9 @@
     <div class="empty" id="emptyState">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/></svg>
       <strong>No rooms yet</strong>
-      <p>Measure a space, review the live summary, then commit it to your inventory.</p>
+      <p>Measure a space, review the live summary, then commit it to this property.</p>
     </div>
   </section>
-
 </main>
 
 <footer class="wrap footer">DataHub · every measurement is stored locally in this browser</footer>
@@ -737,9 +883,49 @@
   </div>
 </div>
 
-<!-- ============ PRINT ROOT (print-only) ============ -->
-<div id="printRoot" aria-hidden="true"></div>
+<!-- ============ MOVE ROOM MODAL ============ -->
+<div class="modal" id="moveModal" hidden>
+  <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-label="Move room">
+    <div class="modal-bar">
+      <strong>Move room</strong>
+      <button type="button" class="icon-btn" id="moveClose">Close</button>
+    </div>
+    <div class="modal-body">
+      <p class="move-hint">Choose the property to move this room into:</p>
+      <div class="move-list" id="moveList"></div>
+    </div>
+  </div>
+</div>
 
+<!-- ============ PROPERTY FORM MODAL ============ -->
+<div class="modal" id="propFormModal" hidden>
+  <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-labelledby="propFormTitle">
+    <div class="modal-bar">
+      <strong id="propFormTitle">New property</strong>
+      <button type="button" class="icon-btn" id="propFormClose">Close</button>
+    </div>
+    <form class="modal-body" id="propForm" novalidate autocomplete="off">
+      <label class="field">
+        <span class="field-label">Property name</span>
+        <span class="input-wrap input-wrap--plain">
+          <input type="text" id="propName" placeholder="e.g. 12 Oak Street" maxlength="80">
+        </span>
+      </label>
+      <label class="field" style="margin-top:12px">
+        <span class="field-label">Address <em class="opt">optional</em></span>
+        <span class="input-wrap input-wrap--plain">
+          <input type="text" id="propAddress" placeholder="e.g. Bristol, BS1 4QA" maxlength="120">
+        </span>
+      </label>
+      <div class="form-actions" style="margin-top:16px">
+        <button type="submit" class="btn btn-primary" id="propFormSubmit">Create</button>
+        <button type="button" class="btn btn-ghost" id="propFormCancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="printRoot" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -749,7 +935,9 @@
   /* ============================================================
      CONSTANTS
      ============================================================ */
-  var STORAGE_KEY = 'datahub.inventory.v1';
+  var STORAGE_KEY = 'datahub.v2';
+  var V1_KEY = 'datahub.inventory.v1';
+  var FT2 = 10.7639104167;
 
   var UNITS = {
     m:  { short: 'm',  area: 'm²',  factor: 1,            dec: 2, areaDec: 2 },
@@ -770,9 +958,7 @@
     },
     circle: {
       label: 'Circle',
-      fields: [
-        { key: 'diameter', label: 'Diameter', unit: 'len' }
-      ]
+      fields: [{ key: 'diameter', label: 'Diameter', unit: 'len' }]
     },
     triangle: {
       label: 'Triangle',
@@ -785,10 +971,10 @@
   };
 
   /* ============================================================
-     SMALL HELPERS
+     HELPERS
      ============================================================ */
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -834,20 +1020,28 @@
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
 
-  function buzz(pattern) {
-    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+
+  function validRoom(r) {
+    return r && r.id && r.shape && SHAPES[r.shape] && typeof r.area === 'number';
+  }
+
+  function validProperty(p) {
+    return p && p.id && typeof p.name === 'string' && Array.isArray(p.rooms);
   }
 
   /* ============================================================
      STATE
      ============================================================ */
   var state = {
-    rooms: [],
+    properties: [],
+    currentPropertyId: null,
     shape: 'rect',
     mode: 'manual',
     unit: 'm',
-    editingId: null,
-    /* canonical draft values are ALWAYS stored in metres */
+    stride: 0.72,
+    editingRoomId: null,
+    editingPropertyId: null,
     draft: { rect: {}, circle: {}, triangle: {} }
   };
 
@@ -861,43 +1055,35 @@
     var u = UNITS[state.unit];
     return fmtNum(m * u.factor, u.dec) + ' ' + u.short;
   }
-
   function fmtLen3(m) {
     if (!isFinite(m)) return '—';
     var u = UNITS[state.unit];
     return fmtNum(m * u.factor, 3) + ' ' + u.short;
   }
-
   function lenNum(m) {
     if (!isFinite(m)) return '—';
     var u = UNITS[state.unit];
     return fmtNum(m * u.factor, u.dec);
   }
-
   function fmtAreaIn(m2, key) {
     if (!isFinite(m2)) return '—';
     var u = UNITS[key];
     return fmtNum(m2 * u.factor * u.factor, u.areaDec) + ' ' + u.area;
   }
-
-  function fmtArea(m2) {
-    return fmtAreaIn(m2, state.unit);
-  }
-
+  function fmtArea(m2) { return fmtAreaIn(m2, state.unit); }
   function secondaryArea(m2) {
     var imperial = (state.unit === 'ft' || state.unit === 'in');
     return imperial ? fmtAreaIn(m2, 'm') : fmtAreaIn(m2, 'ft');
   }
 
   /* ============================================================
-     GEOMETRY ENGINE
+     GEOMETRY ENGINE (metres / m²)
      ============================================================ */
   function angleOpposite(a, b, c) {
     var cos = (b * b + c * c - a * a) / (2 * b * c);
     cos = Math.max(-1, Math.min(1, cos));
     return Math.acos(cos) * 180 / Math.PI;
   }
-
   function triType(a, b, c) {
     var eq = function (x, y) { return Math.abs(x - y) < 0.005; };
     if (eq(a, b) && eq(b, c)) return 'Equilateral';
@@ -916,136 +1102,83 @@
     return v;
   }
 
-  /**
-   * Core calculation. All inputs and outputs are in metres / m².
-   * Returns { ok, area, perimeter, rows, notes, status }
-   */
   function compute() {
     var shape = state.shape;
     var v = readValues();
-    var rows = [];
-    var notes = [];
+    var rows = [], notes = [];
     var area = NaN, perimeter = NaN, ok = false, status = 'none';
 
-    /* ---------- RECTANGLE ---------- */
     if (shape === 'rect') {
       var L = v.length, W = v.width, D = v.diagonal;
-
       if (L > 0 && W > 0) {
-        area = L * W;
-        perimeter = 2 * (L + W);
-        ok = true;
-        status = 'ok';
-
+        area = L * W; perimeter = 2 * (L + W);
+        ok = true; status = 'ok';
         var diag = Math.hypot(L, W);
         rows.push(['Perimeter', fmtLen(perimeter)]);
         rows.push(['Pythagoras diagonal √(L²+W²)', fmtLen(diag)]);
-
         if (D > 0) {
           var diff = Math.abs(D - diag);
           var tol = Math.max(0.02, diag * 0.01);
           rows.push(['Measured diagonal', fmtLen(D)]);
-
           if (diff <= tol) {
-            notes.push({
-              t: 'ok',
-              text: 'Right angle verified — measured diagonal ' + fmtLen(D) +
-                    ' matches √(L²+W²) = ' + fmtLen(diag) + ' (Δ ' + fmtLen3(diff) + ').'
-            });
+            notes.push({ t: 'ok', text: 'Right angle verified — measured diagonal ' + fmtLen(D) +
+              ' matches √(L²+W²) = ' + fmtLen(diag) + ' (Δ ' + fmtLen3(diff) + ').' });
           } else {
             status = 'warn';
-            notes.push({
-              t: 'warn',
-              text: 'Corner out of square — the measured diagonal differs by ' + fmtLen(diff) +
-                    ' (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.'
-            });
+            notes.push({ t: 'warn', text: 'Corner out of square — measured diagonal differs by ' +
+              fmtLen(diff) + ' (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.' });
           }
         } else {
-          notes.push({
-            t: 'info',
-            text: 'Optional: enter a measured diagonal to verify the 90° corners using Pythagoras.'
-          });
+          notes.push({ t: 'info', text: 'Optional: enter a measured diagonal to verify the 90° corners using Pythagoras.' });
         }
       } else {
         notes.push({ t: 'muted', text: 'Enter length and width to calculate the area.' });
       }
-    }
-
-    /* ---------- CIRCLE ---------- */
-    else if (shape === 'circle') {
+    } else if (shape === 'circle') {
       var dia = v.diameter;
-
       if (dia > 0) {
         var r = dia / 2;
-        area = Math.PI * r * r;
-        perimeter = Math.PI * dia;
-        ok = true;
-        status = 'ok';
-
+        area = Math.PI * r * r; perimeter = Math.PI * dia;
+        ok = true; status = 'ok';
         rows.push(['Radius (⌀ ÷ 2)', fmtLen(r)]);
         rows.push(['Circumference π·⌀', fmtLen(perimeter)]);
-        notes.push({
-          t: 'info',
-          text: 'Area derived from diameter: π × (' + fmtLen(dia) + ' ÷ 2)² = ' + fmtArea(area) + '.'
-        });
+        notes.push({ t: 'info', text: 'Area derived from diameter: π × (' + fmtLen(dia) + ' ÷ 2)² = ' + fmtArea(area) + '.' });
       } else {
         notes.push({ t: 'muted', text: 'Enter the diameter to derive the circular area.' });
       }
-    }
-
-    /* ---------- TRIANGLE (triangulation) ---------- */
-    else {
+    } else {
       var a = v.a, b = v.b, c = v.c;
-
       if (a > 0 && b > 0 && c > 0) {
         if (a + b > c && a + c > b && b + c > a) {
           var s = (a + b + c) / 2;
           area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
           perimeter = a + b + c;
-          ok = true;
-          status = 'ok';
-
+          ok = true; status = 'ok';
           var sorted = [a, b, c].sort(function (x, y) { return x - y; });
           var x = sorted[0], y = sorted[1], z = sorted[2];
           var hyp = Math.hypot(x, y);
           var d2 = Math.abs(z - hyp);
           var tol2 = Math.max(0.02, z * 0.01);
-
           rows.push(['Semi-perimeter s', fmtLen(s)]);
           rows.push(['Perimeter', fmtLen(perimeter)]);
-          rows.push([
-            'Angles α / β / γ',
+          rows.push(['Angles α / β / γ',
             angleOpposite(a, b, c).toFixed(1) + '° / ' +
             angleOpposite(b, c, a).toFixed(1) + '° / ' +
-            angleOpposite(c, a, b).toFixed(1) + '°'
-          ]);
+            angleOpposite(c, a, b).toFixed(1) + '°']);
           rows.push(['Triangle type', triType(a, b, c)]);
-
           if (d2 <= tol2) {
-            notes.push({
-              t: 'ok',
-              text: 'Right angle verified — ' + fmtLen(x) + '² + ' + fmtLen(y) + '² = ' + fmtLen(z) +
-                    '² (Pythagoras). Area = ½ × ' + fmtLen(x) + ' × ' + fmtLen(y) + ' = ' + fmtArea(area) + '.'
-            });
+            notes.push({ t: 'ok', text: 'Right angle verified — ' + fmtLen(x) + '² + ' + fmtLen(y) +
+              '² = ' + fmtLen(z) + '² (Pythagoras).' });
           } else {
             status = 'warn';
-            notes.push({
-              t: 'warn',
-              text: 'No right angle — longest side ' + fmtLen(z) + ' vs ' + fmtLen(hyp) +
-                    ' expected for a square corner. Area triangulated with Heron\'s formula.'
-            });
+            notes.push({ t: 'warn', text: 'No right angle — longest side ' + fmtLen(z) + ' vs ' +
+              fmtLen(hyp) + ' expected. Area triangulated with Heron\'s formula.' });
           }
         } else {
-          notes.push({
-            t: 'err',
-            text: 'These sides cannot form a triangle — the triangle inequality fails (a + b must exceed c).'
-          });
+          notes.push({ t: 'err', text: 'These sides cannot form a triangle — the triangle inequality fails (a + b must exceed c).' });
         }
       } else {
-        notes.push({
-          t: 'muted',
-          text: 'Enter all three side lengths to triangulate the space.'
-        });
+        notes.push({ t: 'muted', text: 'Enter all three side lengths to triangulate the space.' });
       }
     }
 
@@ -1053,18 +1186,16 @@
   }
 
   /* ============================================================
-     DIAGRAM BUILDER  (SVG, unit-aware)
+     DIAGRAM BUILDER (SVG)
      ============================================================ */
   function clipText(str, n) {
     str = String(str == null ? '' : str);
     return str.length > n ? str.slice(0, n - 1) + '…' : str;
   }
-
   function svgText(x, y, str, cls, anchor, extra) {
     return '<text x="' + x + '" y="' + y + '" class="' + cls + '" text-anchor="' +
       (anchor || 'middle') + '"' + (extra || '') + '>' + esc(str) + '</text>';
   }
-
   function placeholderSVG(name) {
     return '<svg class="diag" viewBox="0 0 420 300" role="img" aria-label="Empty room diagram">' +
       '<rect x="76" y="64" width="268" height="172" rx="12" fill="none" ' +
@@ -1084,7 +1215,6 @@
     var area = room.area, perimeter = room.perimeter;
     var body = '';
 
-    /* ---------- RECTANGLE ---------- */
     if (room.shape === 'rect') {
       var L = inputs.length, Wd = inputs.width;
       if (!(L > 0 && Wd > 0)) return placeholderSVG(name);
@@ -1096,11 +1226,9 @@
 
       body += '<rect class="shape-fill" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
               '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="6"/>';
-
       body += svgText(cx, cy + (rh >= 76 ? -4 : 6), name, 'd-name');
       if (rh >= 76) body += svgText(cx, cy + 20, fmtArea(area), 'd-area');
 
-      /* length dimension line above the top edge */
       var ly = y - 28;
       body += '<line class="d-line" x1="' + x.toFixed(1) + '" y1="' + ly.toFixed(1) +
               '" x2="' + (x + rw).toFixed(1) + '" y2="' + ly.toFixed(1) + '"/>';
@@ -1110,7 +1238,6 @@
               '" x2="' + (x + rw).toFixed(1) + '" y2="' + (ly + 5).toFixed(1) + '"/>';
       body += svgText(cx, ly - 9, fmtLen(L), 'd-dim');
 
-      /* width dimension line on the left */
       var lx = x - 28;
       body += '<line class="d-line" x1="' + lx.toFixed(1) + '" y1="' + y.toFixed(1) +
               '" x2="' + lx.toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
@@ -1120,10 +1247,7 @@
               '" x2="' + (lx + 5).toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
       body += svgText(lx - 9, y + rh / 2, fmtLen(Wd), 'd-dim', 'middle',
         ' transform="rotate(-90 ' + (lx - 9).toFixed(1) + ' ' + (y + rh / 2).toFixed(1) + ')"');
-    }
-
-    /* ---------- CIRCLE ---------- */
-    else if (room.shape === 'circle') {
+    } else if (room.shape === 'circle') {
       var d = inputs.diameter;
       if (!(d > 0)) return placeholderSVG(name);
 
@@ -1139,10 +1263,7 @@
       if (isFinite(perimeter)) {
         body += svgText(cx2, cy2 + R + 28, 'circumference ' + fmtLen(perimeter), 'd-area');
       }
-    }
-
-    /* ---------- TRIANGLE ---------- */
-    else {
+    } else {
       var a = inputs.a, b = inputs.b, c = inputs.c;
       var valid = a > 0 && b > 0 && c > 0 && a + b > c && a + c > b && b + c > a;
       if (!valid) return placeholderSVG(name);
@@ -1158,7 +1279,6 @@
 
       var s3 = Math.min(innerW / bw, innerH / bh);
       var ox = (W - bw * s3) / 2, oy = (H - bh * s3) / 2;
-
       function TX(v) { return ox + (v - minX) * s3; }
       function TY(v) { return oy + (maxY - v) * s3; }
 
@@ -1182,10 +1302,9 @@
         return svgText(tx.toFixed(1), (ty + 4).toFixed(1), text, 'd-dim');
       }
 
-      body += sideLabel(B, C, fmtLen(a));   /* |BC| = a */
-      body += sideLabel(C, A, fmtLen(b));   /* |CA| = b */
-      body += sideLabel(A, B, fmtLen(c));   /* |AB| = c */
-
+      body += sideLabel(B, C, fmtLen(a));
+      body += sideLabel(C, A, fmtLen(b));
+      body += sideLabel(A, B, fmtLen(c));
       body += svgText(G.x.toFixed(1), (G.y - 4).toFixed(1), name, 'd-name');
       body += svgText(G.x.toFixed(1), (G.y + 18).toFixed(1), fmtArea(area), 'd-area');
     }
@@ -1195,7 +1314,18 @@
   }
 
   /* ============================================================
-     FORM RENDERING  (draft stored in metres, displayed in unit)
+     CURRENT PROPERTY HELPERS
+     ============================================================ */
+  function currentProperty() {
+    return state.properties.find(function (p) { return p.id === state.currentPropertyId; }) || null;
+  }
+  function currentRooms() {
+    var p = currentProperty();
+    return (p && p.rooms) || [];
+  }
+
+  /* ============================================================
+     FORM RENDERING
      ============================================================ */
   function renderFields() {
     var cfg = SHAPES[state.shape];
@@ -1242,9 +1372,7 @@
     var inp = els.fields.querySelector('input[data-key="' + key + '"]');
     if (inp) {
       var u = UNITS[state.unit];
-      inp.value = isFinite(metres)
-        ? trimZeros((metres * u.factor).toFixed(u.dec))
-        : '';
+      inp.value = isFinite(metres) ? trimZeros((metres * u.factor).toFixed(u.dec)) : '';
     }
   }
 
@@ -1262,7 +1390,7 @@
   }
 
   /* ============================================================
-     LIVE SUMMARY  (with diagram)
+     LIVE SUMMARY
      ============================================================ */
   function updateSummary() {
     renderSummary(compute());
@@ -1299,19 +1427,132 @@
         return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
       }).join('') + '</dl>';
     }
-
     if (res.notes.length) {
       html += '<ul class="notes">' + res.notes.map(function (n) {
         return '<li class="note note--' + n.t + '">' + esc(n.text) + '</li>';
       }).join('') + '</ul>';
     }
-
     els.summary.innerHTML = html;
   }
 
   /* ============================================================
-     INVENTORY
+     RENDER: PROPERTIES LIST (PORTFOLIO)
      ============================================================ */
+  function renderPropertiesList() {
+    var u = UNITS[state.unit];
+    var totalArea = 0, totalRooms = 0;
+    state.properties.forEach(function (p) {
+      (p.rooms || []).forEach(function (r) {
+        totalArea += r.area;
+        totalRooms++;
+      });
+    });
+
+    els.portfolioArea.textContent = fmtNum(totalArea * u.factor * u.factor, u.areaDec);
+    els.portfolioAreaUnit.textContent = u.area;
+    els.portfolioAreaFt.textContent = secondaryArea(totalArea);
+    els.propertyCount.textContent = state.properties.length;
+    els.portfolioRooms.textContent = totalRooms;
+
+    if (!state.properties.length) {
+      els.propertyList.innerHTML = '';
+      els.emptyProperties.hidden = false;
+      return;
+    }
+    els.emptyProperties.hidden = true;
+
+    els.propertyList.innerHTML = state.properties.map(function (p) {
+      var rooms = p.rooms || [];
+      var area = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+
+      return '<li class="property-card" data-id="' + p.id + '">' +
+        '<div class="prop-body" role="button" tabindex="0">' +
+          '<div class="prop-head">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<p class="prop-addr">' + esc(p.address || 'No address') + '</p>' +
+          '</div>' +
+          '<div class="prop-stats">' +
+            '<div><span>Rooms</span><strong>' + rooms.length + '</strong></div>' +
+            '<div><span>Area</span><strong>' + fmtNum(area * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="prop-actions">' +
+          '<button type="button" class="icon-btn" data-act="edit">Edit</button>' +
+          '<button type="button" class="icon-btn icon-btn--danger" data-act="delete">Delete</button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+  }
+
+  /* ============================================================
+     RENDER: PROPERTY DETAIL
+     ============================================================ */
+  function renderPropertyDetail() {
+    var p = currentProperty();
+    if (!p) { showScreen('properties'); return; }
+
+    var u = UNITS[state.unit];
+    var rooms = p.rooms || [];
+    var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+
+    els.totalArea.textContent = fmtNum(total * u.factor * u.factor, u.areaDec);
+    els.totalAreaUnit.textContent = u.area;
+    els.totalAreaFt.textContent = secondaryArea(total);
+    els.roomCount.textContent = rooms.length;
+
+    if (rooms.length) {
+      var big = rooms.reduce(function (a, b) { return b.area > a.area ? b : a; });
+      els.largestRoom.textContent = big.name;
+      els.largestRoom.title = big.name;
+      els.largestArea.textContent = fmtArea(big.area) + ' · ' + SHAPES[big.shape].label;
+    } else {
+      els.largestRoom.textContent = '—';
+      els.largestRoom.title = '';
+      els.largestArea.textContent = 'no data';
+    }
+
+    renderInventoryList();
+  }
+
+  function renderInventoryList() {
+    var rooms = currentRooms();
+    els.invCount.textContent = rooms.length;
+
+    if (!rooms.length) {
+      els.list.innerHTML = '';
+      els.empty.hidden = false;
+      return;
+    }
+    els.empty.hidden = true;
+
+    els.list.innerHTML = rooms.map(function (r) {
+      var shape = SHAPES[r.shape];
+      var flag = r.status === 'warn'
+        ? '<span class="flag" title="Not square">!</span>' : '';
+
+      return '<li class="room" data-id="' + r.id + '">' +
+        '<div class="room-info">' +
+          '<div class="room-title">' +
+            '<h3>' + esc(r.name) + '</h3>' +
+            '<span class="chip chip--' + r.shape + '">' + shape.label + '</span>' +
+            flag +
+          '</div>' +
+          '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
+        '</div>' +
+        '<div class="room-area">' +
+          '<strong>' + fmtNum(r.area * UNITS[state.unit].factor * UNITS[state.unit].factor, UNITS[state.unit].areaDec) + '</strong>' +
+          '<span>' + UNITS[state.unit].area + '</span>' +
+        '</div>' +
+        '<div class="room-actions">' +
+          '<button type="button" class="icon-btn" data-act="view">View</button>' +
+          '<button type="button" class="icon-btn" data-act="edit">Edit</button>' +
+          '<button type="button" class="icon-btn" data-act="move">Move</button>' +
+          '<button type="button" class="icon-btn icon-btn--danger" data-act="delete">Delete</button>' +
+        '</div>' +
+      '</li>';
+    }).join('');
+  }
+
   function dimsText(room) {
     var i = room.inputs || {};
     if (room.shape === 'rect') {
@@ -1326,86 +1567,108 @@
   }
 
   function statusText(room) {
-    if (room.status === 'ok')   return 'Right angle verified';
+    if (room.status === 'ok') return 'Right angle verified';
     if (room.status === 'warn') return 'Not square / triangulated';
     return '—';
   }
 
-  function renderList() {
-    els.invCount.textContent = state.rooms.length;
-
-    if (!state.rooms.length) {
-      els.list.innerHTML = '';
-      els.empty.hidden = false;
-      return;
+  /* ============================================================
+     NAVIGATION
+     ============================================================ */
+  function showScreen(name) {
+    if (name === 'properties') {
+      els.screenProperties.hidden = false;
+      els.screenProperty.hidden = true;
+      els.backBtn.hidden = true;
+      els.topTitle.textContent = 'DataHub';
+      els.topSub.textContent = 'Real estate valuation';
+    } else if (name === 'property') {
+      var p = currentProperty();
+      if (!p) return showScreen('properties');
+      els.screenProperties.hidden = true;
+      els.screenProperty.hidden = false;
+      els.backBtn.hidden = false;
+      els.topTitle.textContent = p.name;
+      els.topSub.textContent = p.address || 'Property survey';
     }
-    els.empty.hidden = true;
-
-    els.list.innerHTML = state.rooms.map(function (r) {
-      var shape = SHAPES[r.shape];
-      var flag = r.status === 'warn'
-        ? '<span class="flag" title="Not square">!</span>'
-        : '';
-
-      return '<li class="room" data-id="' + r.id + '">' +
-        '<div class="room-info">' +
-          '<div class="room-title">' +
-            '<h3>' + esc(r.name) + '</h3>' +
-            '<span class="chip chip--' + r.shape + '">' + shape.label + '</span>' +
-            flag +
-          '</div>' +
-          '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
-        '</div>' +
-        '<div class="room-area"><strong>' + fmtNum(r.area * UNITS[state.unit].factor * UNITS[state.unit].factor, UNITS[state.unit].areaDec) +
-          '</strong><span>' + UNITS[state.unit].area + '</span></div>' +
-        '<div class="room-actions">' +
-          '<button class="icon-btn" type="button" data-act="view">View</button>' +
-          '<button class="icon-btn" type="button" data-act="edit">Edit</button>' +
-          '<button class="icon-btn icon-btn--danger" type="button" data-act="delete">Delete</button>' +
-        '</div>' +
-      '</li>';
-    }).join('');
+    window.scrollTo(0, 0);
   }
 
-  function renderDashboard() {
-    var total = state.rooms.reduce(function (sum, r) { return sum + r.area; }, 0);
+  function openProperty(id) {
+    var p = state.properties.find(function (pr) { return pr.id === id; });
+    if (!p) return;
+    state.currentPropertyId = id;
+    exitEditMode();
+    resetForm();
+    renderPropertyDetail();
+    syncUnitButtons();
+    showScreen('property');
+  }
 
-    els.totalArea.textContent = fmtNum(total * UNITS[state.unit].factor * UNITS[state.unit].factor,
-                                       UNITS[state.unit].areaDec);
-    els.totalAreaUnit.textContent = UNITS[state.unit].area;
-    els.totalAreaFt.textContent = secondaryArea(total);
-    els.roomCount.textContent = state.rooms.length;
-
-    if (state.rooms.length) {
-      var big = state.rooms.reduce(function (a, b) { return b.area > a.area ? b : a; });
-      els.largestRoom.textContent = big.name;
-      els.largestRoom.title = big.name;
-      els.largestArea.textContent = fmtArea(big.area) + ' · ' + SHAPES[big.shape].label;
-    } else {
-      els.largestRoom.textContent = '—';
-      els.largestRoom.title = '';
-      els.largestArea.textContent = 'no data';
-    }
+  function goBack() {
+    state.currentPropertyId = null;
+    showScreen('properties');
+    renderPropertiesList();
   }
 
   /* ============================================================
-     PERSISTENCE
+     PERSISTENCE + MIGRATION
      ============================================================ */
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      state.rooms = Array.isArray(parsed)
-        ? parsed.filter(function (r) { return r && r.id && r.shape && SHAPES[r.shape]; })
-        : [];
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.properties)) {
+          state.properties = parsed.properties
+            .filter(validProperty)
+            .map(function (p) {
+              p.rooms = (p.rooms || []).filter(validRoom);
+              return p;
+            });
+          state.unit = UNITS[parsed.unit] ? parsed.unit : 'm';
+          state.stride = typeof parsed.stride === 'number' ? parsed.stride : 0.72;
+          return;
+        }
+      }
+      tryMigrateV1();
     } catch (err) {
-      state.rooms = [];
+      state.properties = [];
     }
+  }
+
+  function tryMigrateV1() {
+    try {
+      var raw = localStorage.getItem(V1_KEY);
+      if (!raw) return;
+      var rooms = JSON.parse(raw);
+      if (!Array.isArray(rooms) || !rooms.length) return;
+      var cleaned = rooms.filter(validRoom);
+      if (!cleaned.length) return;
+
+      var now = new Date().toISOString();
+      state.properties = [{
+        id: uid(),
+        name: 'Imported survey',
+        address: '',
+        createdAt: now,
+        updatedAt: now,
+        rooms: cleaned
+      }];
+      persist();
+      setTimeout(function () {
+        toast('Imported ' + cleaned.length + ' room' + (cleaned.length === 1 ? '' : 's') + ' from previous version', 'ok');
+      }, 300);
+    } catch (e) {}
   }
 
   function persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.rooms));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        properties: state.properties,
+        unit: state.unit,
+        stride: state.stride
+      }));
       els.savePill.textContent = 'Local · saved';
       els.savePill.classList.remove('is-busy');
     } catch (err) {
@@ -1415,29 +1678,266 @@
   }
 
   /* ============================================================
-     TRACE ENGINE  —  dead-reckoning from phone motion sensors
+     PROPERTY CRUD
      ============================================================ */
-  var STEP_THRESHOLD = 1.15;     // m/s²  (linear accel magnitude)
-  var STEP_REFRACTORY = 300;     // ms between steps
-  var STEP_RELEASE    = 0.60;    // fraction of threshold to re-arm
+  function openPropertyForm(id) {
+    state.editingPropertyId = id || null;
+    var p = id ? state.properties.find(function (pr) { return pr.id === id; }) : null;
+    els.propFormTitle.textContent = p ? 'Edit property' : 'New property';
+    els.propFormSubmit.textContent = p ? 'Save' : 'Create';
+    els.propName.value = p ? p.name : '';
+    els.propAddress.value = p ? (p.address || '') : '';
+    els.propFormModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { els.propName.focus(); }, 80);
+  }
+
+  function closePropertyForm() {
+    els.propFormModal.hidden = true;
+    document.body.style.overflow = '';
+    state.editingPropertyId = null;
+  }
+
+  function submitPropertyForm(e) {
+    e.preventDefault();
+    var name = els.propName.value.trim();
+    var address = els.propAddress.value.trim();
+    if (!name) {
+      toast('Property name is required', 'warn');
+      els.propName.focus();
+      return;
+    }
+    var now = new Date().toISOString();
+
+    if (state.editingPropertyId) {
+      var p = state.properties.find(function (pr) { return pr.id === state.editingPropertyId; });
+      if (p) {
+        p.name = name;
+        p.address = address;
+        p.updatedAt = now;
+      }
+      closePropertyForm();
+      persist();
+      renderPropertiesList();
+      if (currentProperty()) {
+        els.topTitle.textContent = name;
+        els.topSub.textContent = address || 'Property survey';
+      }
+      toast('Property updated', 'ok');
+    } else {
+      var newP = {
+        id: uid(),
+        name: name,
+        address: address,
+        createdAt: now,
+        updatedAt: now,
+        rooms: []
+      };
+      state.properties.unshift(newP);
+      closePropertyForm();
+      persist();
+      renderPropertiesList();
+      toast('Property created', 'ok');
+      openProperty(newP.id);
+    }
+  }
+
+  function deleteProperty(id) {
+    var p = state.properties.find(function (pr) { return pr.id === id; });
+    if (!p) return;
+    var count = (p.rooms || []).length;
+    var msg = count
+      ? 'Delete "' + p.name + '" and its ' + count + ' room' + (count === 1 ? '' : 's') + '? This can\'t be undone.'
+      : 'Delete "' + p.name + '"?';
+    if (!window.confirm(msg)) return;
+
+    state.properties = state.properties.filter(function (pr) { return pr.id !== id; });
+    if (state.currentPropertyId === id) {
+      state.currentPropertyId = null;
+      showScreen('properties');
+    }
+    persist();
+    renderPropertiesList();
+    toast('Property deleted', 'ok');
+  }
+
+  /* ============================================================
+     MOVE ROOM BETWEEN PROPERTIES
+     ============================================================ */
+  function openMoveRoom(roomId) {
+    var from = currentProperty();
+    if (!from) return;
+    var room = (from.rooms || []).find(function (r) { return r.id === roomId; });
+    if (!room) return;
+
+    var others = state.properties.filter(function (p) { return p.id !== from.id; });
+    if (!others.length) {
+      toast('Create another property first', 'warn');
+      return;
+    }
+
+    els.moveList.innerHTML = others.map(function (p) {
+      var count = (p.rooms || []).length;
+      return '<button type="button" class="move-target" data-pid="' + p.id + '">' +
+        '<span>' + esc(p.name) + '</span>' +
+        '<small>' + count + ' room' + (count === 1 ? '' : 's') + '</small>' +
+      '</button>';
+    }).join('');
+
+    els.moveModal.hidden = false;
+    els.moveModal.dataset.roomId = roomId;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMoveModal() {
+    els.moveModal.hidden = true;
+    document.body.style.overflow = '';
+    delete els.moveModal.dataset.roomId;
+  }
+
+  function executeMove(targetPid) {
+    var roomId = els.moveModal.dataset.roomId;
+    var from = currentProperty();
+    var to = state.properties.find(function (p) { return p.id === targetPid; });
+    if (!from || !to || !roomId) return;
+
+    var idx = (from.rooms || []).findIndex(function (r) { return r.id === roomId; });
+    if (idx === -1) return;
+
+    var room = from.rooms.splice(idx, 1)[0];
+    to.rooms = to.rooms || [];
+    to.rooms.push(room);
+
+    var now = new Date().toISOString();
+    from.updatedAt = now;
+    to.updatedAt = now;
+
+    persist();
+    closeMoveModal();
+    renderPropertyDetail();
+    toast('Moved "' + room.name + '" to ' + to.name, 'ok');
+  }
+
+  /* ============================================================
+     EDIT ROOM / COMMIT
+     ============================================================ */
+  function resetForm() {
+    els.name.value = '';
+    state.draft[state.shape] = {};
+    renderFields();
+    resetTraceState();
+  }
+
+  function exitEditMode() {
+    state.editingRoomId = null;
+    els.commitBtn.textContent = 'Add room';
+    els.cancelBtn.hidden = true;
+    els.modeHint.textContent = 'New room';
+    els.modeHint.classList.remove('hint--edit');
+  }
+
+  function startEditRoom(id) {
+    var room = currentRooms().find(function (r) { return r.id === id; });
+    if (!room) return;
+
+    state.editingRoomId = id;
+    els.name.value = room.name;
+
+    state.draft[room.shape] = {};
+    Object.keys(room.inputs || {}).forEach(function (k) {
+      state.draft[room.shape][k] = room.inputs[k];
+    });
+
+    setShape(room.shape);
+    setMode('manual');
+
+    els.commitBtn.textContent = 'Update room';
+    els.cancelBtn.hidden = false;
+    els.modeHint.textContent = 'Editing';
+    els.modeHint.classList.add('hint--edit');
+
+    document.getElementById('intakeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () { els.name.focus({ preventScroll: true }); }, 320);
+  }
+
+  function commitRoom(event) {
+    event.preventDefault();
+
+    var prop = currentProperty();
+    if (!prop) { toast('Open a property first', 'warn'); return; }
+
+    var res = compute();
+    if (!res.ok) { toast('Finish the measurements first', 'warn'); return; }
+
+    var values = readValues();
+    var typed = els.name.value.trim();
+    var name = typed || (SHAPES[state.shape].label + ' ' + ((prop.rooms || []).length + 1));
+    var now = new Date().toISOString();
+
+    var payload = {
+      name: name,
+      shape: state.shape,
+      inputs: values,
+      area: round(res.area),
+      perimeter: round(res.perimeter),
+      status: res.status,
+      notes: res.notes.map(function (n) { return n.text; }),
+      updatedAt: now
+    };
+
+    if (state.editingRoomId) {
+      var target = (prop.rooms || []).find(function (r) { return r.id === state.editingRoomId; });
+      if (target) Object.assign(target, payload);
+      exitEditMode();
+      resetForm();
+      toast('Room updated', 'ok');
+    } else {
+      payload.id = uid();
+      payload.createdAt = now;
+      prop.rooms = prop.rooms || [];
+      prop.rooms.unshift(payload);
+      resetForm();
+      toast('Room added', 'ok');
+    }
+
+    prop.updatedAt = now;
+    persist();
+    renderPropertyDetail();
+  }
+
+  function deleteRoom(id) {
+    var prop = currentProperty();
+    if (!prop) return;
+    var room = (prop.rooms || []).find(function (r) { return r.id === id; });
+    if (!room) return;
+    if (!window.confirm('Delete "' + room.name + '"?')) return;
+
+    prop.rooms = prop.rooms.filter(function (r) { return r.id !== id; });
+    prop.updatedAt = new Date().toISOString();
+
+    if (state.editingRoomId === id) {
+      exitEditMode();
+      resetForm();
+    }
+    persist();
+    renderPropertyDetail();
+    toast('Room deleted', 'ok');
+  }
+
+  /* ============================================================
+     TRACE ENGINE (unchanged mechanics)
+     ============================================================ */
+  var STEP_THRESHOLD = 1.15;
+  var STEP_REFRACTORY = 300;
+  var STEP_RELEASE = 0.60;
 
   var trace = {
-    active: false,
-    sensorOk: false,
-    steps: 0,
-    x: 0, y: 0,
-    pathLength: 0,
-    heading: 0,
-    headingKnown: false,
-    points: [],
-    samples: [],
-    startTime: 0,
-    stride: 0.72,                 // ALWAYS metres
-    wakeLock: null,
-    lastStepAt: 0,
-    lp: { x: 0, y: 0, z: 0 },
-    armed: true,
-    clock: null
+    active: false, sensorOk: false,
+    steps: 0, x: 0, y: 0, pathLength: 0,
+    heading: 0, headingKnown: false,
+    points: [], samples: [], startTime: 0,
+    wakeLock: null, lastStepAt: 0,
+    lp: { x: 0, y: 0, z: 0 }, armed: true, clock: null
   };
 
   function setSensorStatus(kind, text) {
@@ -1459,7 +1959,6 @@
       els.startTrace.disabled = true;
       return;
     }
-
     var needsPermission =
       (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') ||
       (hasOrient && typeof DeviceOrientationEvent.requestPermission === 'function');
@@ -1490,20 +1989,17 @@
       return;
     }
     Promise.all(jobs).then(function (results) {
-      var granted = results.every(function (r) { return r === 'granted'; });
-      if (granted) {
+      if (results.every(function (r) { return r === 'granted'; })) {
         trace.sensorOk = true;
         setSensorStatus('ok', 'Sensors ready');
         els.enableSensors.hidden = true;
         els.startTrace.hidden = false;
         toast('Motion sensors enabled', 'ok');
       } else {
-        setSensorStatus('err', 'Permission denied — use manual entry');
+        setSensorStatus('err', 'Permission denied');
         toast('Permission denied', 'err');
       }
-    }).catch(function () {
-      setSensorStatus('err', 'Permission denied — use manual entry');
-    });
+    }).catch(function () { setSensorStatus('err', 'Permission denied'); });
   }
 
   function handleMotion(ev) {
@@ -1520,7 +2016,6 @@
     var ly = a.y - trace.lp.y;
     var lz = a.z - trace.lp.z;
     var mag = Math.sqrt(lx * lx + ly * ly + lz * lz);
-
     var now = performance.now();
 
     if (mag > STEP_THRESHOLD) {
@@ -1537,30 +2032,22 @@
   function handleOrient(ev) {
     if (!trace.active) return;
     var h = null;
-    if (typeof ev.webkitCompassHeading === 'number') {
-      h = ev.webkitCompassHeading;
-    } else if (typeof ev.alpha === 'number') {
-      h = ev.alpha;
-    }
+    if (typeof ev.webkitCompassHeading === 'number') h = ev.webkitCompassHeading;
+    else if (typeof ev.alpha === 'number') h = ev.alpha;
     if (h == null || !isFinite(h)) return;
 
     h = ((h % 360) + 360) % 360;
-    if (!trace.headingKnown) {
-      trace.heading = h;
-      trace.headingKnown = true;
-      return;
-    }
+    if (!trace.headingKnown) { trace.heading = h; trace.headingKnown = true; return; }
     var delta = ((h - trace.heading + 540) % 360) - 180;
     trace.heading = ((trace.heading + delta * 0.25) % 360 + 360) % 360;
   }
 
   function registerStep() {
     trace.steps++;
-    trace.pathLength += trace.stride;
-
+    trace.pathLength += state.stride;
     var rad = trace.heading * Math.PI / 180;
-    trace.x += trace.stride * Math.sin(rad);
-    trace.y += trace.stride * Math.cos(rad);
+    trace.x += state.stride * Math.sin(rad);
+    trace.y += state.stride * Math.cos(rad);
 
     if (state.shape === 'circle') {
       var last = trace.samples[trace.samples.length - 1];
@@ -1569,7 +2056,6 @@
       }
       updateTraceResult();
     }
-
     renderTraceLive();
   }
 
@@ -1599,67 +2085,45 @@
   }
 
   function pointLabel(i) {
-    if (state.shape === 'rect') {
-      return ['Start corner', 'End of length', 'End of width'][i] || ('Point ' + (i + 1));
-    }
-    if (state.shape === 'triangle') {
-      return ['Corner 1', 'Corner 2', 'Corner 3'][i] || ('Point ' + (i + 1));
-    }
+    if (state.shape === 'rect') return ['Start corner', 'End of length', 'End of width'][i] || ('Point ' + (i + 1));
+    if (state.shape === 'triangle') return ['Corner 1', 'Corner 2', 'Corner 3'][i] || ('Point ' + (i + 1));
     return 'Point ' + (i + 1);
   }
 
   function updateTraceHint() {
     if (!els.traceHint) return;
     if (state.shape === 'circle') {
-      els.traceHint.innerHTML =
-        'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
+      els.traceHint.innerHTML = 'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
     } else if (state.shape === 'triangle') {
-      els.traceHint.innerHTML =
-        'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
+      els.traceHint.innerHTML = 'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
     } else {
-      els.traceHint.innerHTML =
-        'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
+      els.traceHint.innerHTML = 'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
     }
   }
 
   function resetTraceState() {
-    trace.steps = 0;
-    trace.x = 0; trace.y = 0;
-    trace.pathLength = 0;
-    trace.heading = 0;
-    trace.headingKnown = false;
-    trace.points = [];
-    trace.samples = [];
+    trace.steps = 0; trace.x = 0; trace.y = 0; trace.pathLength = 0;
+    trace.heading = 0; trace.headingKnown = false;
+    trace.points = []; trace.samples = [];
     trace.lp = { x: 0, y: 0, z: 0 };
-    trace.armed = true;
-    trace.lastStepAt = 0;
+    trace.armed = true; trace.lastStepAt = 0;
     if (els.traceResult) els.traceResult.hidden = true;
   }
 
   function acquireWakeLock() {
     try {
       if ('wakeLock' in navigator) {
-        navigator.wakeLock.request('screen').then(function (lock) {
-          trace.wakeLock = lock;
-        }).catch(function () {});
+        navigator.wakeLock.request('screen').then(function (lock) { trace.wakeLock = lock; }).catch(function () {});
       }
     } catch (e) {}
   }
-
   function releaseWakeLock() {
-    if (trace.wakeLock) {
-      try { trace.wakeLock.release(); } catch (e) {}
-      trace.wakeLock = null;
-    }
+    if (trace.wakeLock) { try { trace.wakeLock.release(); } catch (e) {} trace.wakeLock = null; }
   }
 
   function startTrace() {
-    if (!trace.sensorOk) {
-      requestSensorPermission();
-      return;
-    }
+    if (!trace.sensorOk) { requestSensorPermission(); return; }
     resetTraceState();
-
     trace.active = true;
     trace.startTime = performance.now();
     trace.points.push({ x: 0, y: 0 });
@@ -1667,7 +2131,6 @@
     window.addEventListener('devicemotion', handleMotion, { passive: true });
     window.addEventListener('deviceorientation', handleOrient, { passive: true });
     window.addEventListener('deviceorientationabsolute', handleOrient, { passive: true });
-
     acquireWakeLock();
 
     els.startTrace.hidden = true;
@@ -1697,48 +2160,32 @@
   function stopTrace(silent) {
     if (!trace.active) return;
     trace.active = false;
-
     window.removeEventListener('devicemotion', handleMotion);
     window.removeEventListener('deviceorientation', handleOrient);
     window.removeEventListener('deviceorientationabsolute', handleOrient);
-
-    clearInterval(trace.clock);
-    trace.clock = null;
+    clearInterval(trace.clock); trace.clock = null;
     releaseWakeLock();
-
     els.startTrace.hidden = false;
     els.traceActive.hidden = true;
-
     updateTraceResult();
-    if (!silent) {
-      buzz([20, 60, 20]);
-      toast('Trace stopped — review the measurements', 'ok');
-    }
+    if (!silent) { buzz([20, 60, 20]); toast('Trace stopped — review measurements', 'ok'); }
   }
 
-  /* ---- circle fitting (Kåsa least squares) ---- */
   function fitCircle(pts) {
     var n = pts.length;
     if (n < 3) return null;
-
     var mx = 0, my = 0;
     pts.forEach(function (p) { mx += p.x; my += p.y; });
     mx /= n; my /= n;
 
     var Suu = 0, Svv = 0, Suv = 0, Su = 0, Sv = 0;
     var Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
-
     pts.forEach(function (p) {
       var u = p.x - mx, v = p.y - my;
-      Suu += u * u;
-      Svv += v * v;
-      Suv += u * v;
-      Su += u;
-      Sv += v;
-      Suuu += u * u * u;
-      Svvv += v * v * v;
-      Suvv += u * v * v;
-      Svuu += v * u * u;
+      Suu += u * u; Svv += v * v; Suv += u * v;
+      Su += u; Sv += v;
+      Suuu += u * u * u; Svvv += v * v * v;
+      Suvv += u * v * v; Svuu += v * u * u;
     });
 
     var A = [
@@ -1754,10 +2201,8 @@
       }
       if (Math.abs(A[piv][col]) < 1e-9) return null;
       var tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
-
       var pv = A[col][col];
       for (var c2 = col; c2 < 4; c2++) A[col][c2] /= pv;
-
       for (var rr = 0; rr < 3; rr++) {
         if (rr === col) continue;
         var f = A[rr][col];
@@ -1783,7 +2228,6 @@
     return { cx: cx, cy: cy, radius: radius, rms: rms };
   }
 
-  /* ---- trace → shape values ---- */
   function updateTraceResult() {
     if (!els.traceResult) return;
     var res = null;
@@ -1792,86 +2236,65 @@
     else if (state.shape === 'triangle') res = triTraceResult();
     else res = circleTraceResult();
 
-    if (!res) {
-      els.traceResult.hidden = true;
-      return;
-    }
-
+    if (!res) { els.traceResult.hidden = true; return; }
     els.traceResult.hidden = false;
     els.traceResult.innerHTML = res.html;
-
-    Object.keys(res.values).forEach(function (k) {
-      setFieldValue(k, res.values[k]);
-    });
+    Object.keys(res.values).forEach(function (k) { setFieldValue(k, res.values[k]); });
     updateSummary();
   }
 
   function rectTraceResult() {
     var p = trace.points;
     if (p.length < 3) return null;
-
     var L = dist2d(p[0], p[1]);
     var W = dist2d(p[1], p[2]);
     var D = dist2d(p[0], p[2]);
     var hyp = Math.hypot(L, W);
     var diff = Math.abs(D - hyp);
     var tol = Math.max(0.08, hyp * 0.04);
-
     var verdict, vclass;
     if (diff <= tol) {
-      verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) +
-                ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').';
+      verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) + ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').';
       vclass = 'ok';
     } else {
-      verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' +
-                fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + '). Sensor drift, or the room is not square.';
+      verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + '). Sensor drift, or the room is not square.';
       vclass = 'warn';
     }
-
     var html = '<div class="tr-head">Traced measurements</div>' +
       '<div class="tr-row"><dt>Length (start → point 2)</dt><dd>' + fmtLen(L) + '</dd></div>' +
       '<div class="tr-row"><dt>Width (point 2 → point 3)</dt><dd>' + fmtLen(W) + '</dd></div>' +
       '<div class="tr-row"><dt>Traced diagonal</dt><dd>' + fmtLen(D) + '</dd></div>' +
       '<div class="tr-row"><dt>Area</dt><dd>' + fmtArea(L * W) + '</dd></div>' +
       '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
-
     return { html: html, values: { length: L, width: W } };
   }
 
   function triTraceResult() {
     var p = trace.points;
     if (p.length < 3) return null;
-
     var a = dist2d(p[0], p[1]);
     var b = dist2d(p[1], p[2]);
     var c = dist2d(p[2], p[0]);
-
     var s = (a + b + c) / 2;
     var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
-
     var sorted = [a, b, c].sort(function (x, y) { return x - y; });
     var hyp = Math.hypot(sorted[0], sorted[1]);
     var diff = Math.abs(sorted[2] - hyp);
     var tol = Math.max(0.08, sorted[2] * 0.04);
-
     var verdict, vclass;
     if (diff <= tol) {
-      verdict = '✓ Right angle verified — ' + fmtLen(sorted[0]) + '² + ' + fmtLen(sorted[1]) +
-                '² = ' + fmtLen(sorted[2]) + '² (Pythagoras).';
+      verdict = '✓ Right angle verified — ' + fmtLen(sorted[0]) + '² + ' + fmtLen(sorted[1]) + '² = ' + fmtLen(sorted[2]) + '² (Pythagoras).';
       vclass = 'ok';
     } else {
-      verdict = 'ⓘ No right angle — longest side ' + fmtLen(sorted[2]) + ' vs ' +
-                fmtLen(hyp) + ' expected. Area via Heron\'s formula.';
+      verdict = 'ⓘ No right angle — longest side ' + fmtLen(sorted[2]) + ' vs ' + fmtLen(hyp) + ' expected. Area via Heron\'s formula.';
       vclass = 'info';
     }
-
     var html = '<div class="tr-head">Traced triangulation</div>' +
       '<div class="tr-row"><dt>Side A</dt><dd>' + fmtLen(a) + '</dd></div>' +
       '<div class="tr-row"><dt>Side B</dt><dd>' + fmtLen(b) + '</dd></div>' +
       '<div class="tr-row"><dt>Side C (auto)</dt><dd>' + fmtLen(c) + '</dd></div>' +
       '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmtArea(area) + '</dd></div>' +
       '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
-
     return { html: html, values: { a: a, b: b, c: c } };
   }
 
@@ -1879,32 +2302,26 @@
     var pts = trace.samples;
     if (pts.length < 4) {
       els.traceResult.hidden = false;
-      els.traceResult.innerHTML =
-        '<div class="tr-head">Tracing…</div>' +
+      els.traceResult.innerHTML = '<div class="tr-head">Tracing…</div>' +
         '<div class="tr-row"><dt>Samples captured</dt><dd>' + pts.length + '</dd></div>' +
         '<div class="tr-verdict tr-verdict--info">Keep walking around the room — at least 6 samples are needed to fit the circle.</div>';
       return null;
     }
-
     var fit = fitCircle(pts);
     var diameter, html;
-
     if (fit && fit.radius > 0.15 && fit.radius < 60) {
       diameter = fit.radius * 2;
-
       var quality = fit.rms < 0.25 ? 'ok' : 'warn';
-      var qualityText = fit.rms < 0.25
+      var qText = fit.rms < 0.25
         ? '✓ Good fit — path deviates by ' + fmtLen3(fit.rms) + ' on average.'
-        : '⚠ Loose fit — path deviates by ' + fmtLen3(fit.rms) +
-          ' on average. Walk more steadily, or re-trace.';
-
+        : '⚠ Loose fit — path deviates by ' + fmtLen3(fit.rms) + ' on average. Walk more steadily, or re-trace.';
       html = '<div class="tr-head">Traced circle</div>' +
         '<div class="tr-row"><dt>Method</dt><dd>Least-squares fit</dd></div>' +
         '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
         '<div class="tr-row"><dt>Fitted radius</dt><dd>' + fmtLen(fit.radius) + '</dd></div>' +
         '<div class="tr-row"><dt>Diameter (2r)</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
         '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmtArea(Math.PI * fit.radius * fit.radius) + '</dd></div>' +
-        '<div class="tr-verdict tr-verdict--' + quality + '">' + qualityText + '</div>';
+        '<div class="tr-verdict tr-verdict--' + quality + '">' + qText + '</div>';
     } else {
       var maxD = 0;
       for (var i = 0; i < pts.length; i++) {
@@ -1917,11 +2334,9 @@
       diameter = maxD;
       html = '<div class="tr-head">Traced circle</div>' +
         '<div class="tr-row"><dt>Method</dt><dd>Widest traced span</dd></div>' +
-        '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
         '<div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
-        '<div class="tr-verdict tr-verdict--warn">Circle fit failed — using the widest span of your path instead. Re-trace for a better fit.</div>';
+        '<div class="tr-verdict tr-verdict--warn">Circle fit failed — using widest span of your path. Re-trace for better fit.</div>';
     }
-
     return { html: html, values: { diameter: diameter } };
   }
 
@@ -1931,26 +2346,29 @@
   function setMode(mode) {
     if (mode === state.mode) return;
     if (mode === 'manual' && trace.active) stopTrace(true);
-
     state.mode = mode;
-
     $$('#modeToggle button').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.dataset.mode === mode));
     });
-
     var tracing = (mode === 'trace');
     els.tracePanel.hidden = !tracing;
     els.fields.hidden = tracing;
-
     if (tracing) {
       updateTraceHint();
       if (!trace.sensorOk) initTrace();
     }
   }
 
+  function syncUnitButtons() {
+    $$('.unit-btns button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit));
+    });
+  }
+
   function syncStrideInput() {
+    if (!els.strideInput) return;
     var u = UNITS[state.unit];
-    els.strideInput.value = trimZeros((trace.stride * u.factor).toFixed(u.dec));
+    els.strideInput.value = trimZeros((state.stride * u.factor).toFixed(u.dec));
     els.strideInput.min = (0.30 * u.factor).toFixed(2);
     els.strideInput.max = (1.50 * u.factor).toFixed(2);
     els.strideInput.step = (0.01 * u.factor).toFixed(4);
@@ -1960,22 +2378,20 @@
   function setUnit(key) {
     if (!UNITS[key] || key === state.unit) return;
     state.unit = key;
-
-    $$('#unitToggle button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.unit === key));
-    });
-
-    renderFields();        /* re-renders inputs + calls updateSummary */
-    renderList();
-    renderDashboard();
+    persist();
+    syncUnitButtons();
     syncStrideInput();
-    if (!els.traceResult.hidden) updateTraceResult();
-
+    if (!els.screenProperties.hidden) renderPropertiesList();
+    if (!els.screenProperty.hidden) {
+      renderPropertyDetail();
+      renderFields();
+      if (!els.traceResult.hidden) updateTraceResult();
+    }
     toast('Units: ' + UNITS[key].short, 'ok');
   }
 
   /* ============================================================
-     SHEET RENDERING + PRINTING
+     ROOM SHEET RENDERING
      ============================================================ */
   function sheetRoomHTML(room) {
     var i = room.inputs || {};
@@ -1986,7 +2402,7 @@
       list.push(['Width', fmtLen(i.width)]);
       if (i.diagonal > 0) list.push(['Measured diagonal', fmtLen(i.diagonal)]);
       list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' :
-                 (room.status === 'warn' ? 'Out of square' : '—')]);
+        (room.status === 'warn' ? 'Out of square' : '—')]);
     } else if (room.shape === 'circle') {
       list.push(['Diameter', fmtLen(i.diameter)]);
       list.push(['Radius', fmtLen(i.diameter / 2)]);
@@ -2011,35 +2427,59 @@
         '<div><span>Shape</span><strong>' + esc(SHAPES[room.shape].label) + '</strong></div>' +
       '</div>' +
       '<dl class="sheet-rows">' + rows + '</dl>' +
-      '<div class="sheet-foot">Measured ' +
-        esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div>' +
+      '<div class="sheet-foot">Measured ' + esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div>' +
     '</article>';
   }
 
-  function buildReport(rooms) {
+  function buildPropertyReport(p) {
+    var rooms = p.rooms || [];
     var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
-
     var head = '<div class="sheet-doc-head">' +
-      '<div><strong>DataHub</strong><span>Property valuation report</span></div>' +
+      '<div>' +
+        '<strong>' + esc(p.name) + '</strong>' +
+        '<span>' + esc(p.address || 'Property survey') + '</span>' +
+      '</div>' +
       '<div class="sheet-doc-meta">' +
         esc(new Date().toLocaleString()) + '<br>' +
         rooms.length + ' room' + (rooms.length === 1 ? '' : 's') + ' · ' +
         esc(fmtArea(total)) + ' total' +
       '</div>' +
     '</div>';
-
     return head + rooms.map(sheetRoomHTML).join('');
   }
 
-  function openSheet(id) {
-    var room = state.rooms.find(function (r) { return r.id === id; });
+  function buildPortfolioReport(props) {
+    var grandTotal = 0, grandRooms = 0;
+    props.forEach(function (p) {
+      (p.rooms || []).forEach(function (r) { grandTotal += r.area; grandRooms++; });
+    });
+
+    var cover = '<div class="sheet-cover">' +
+      '<strong>DataHub</strong>' +
+      '<span>Portfolio report</span>' +
+      '<div class="cover-meta">' +
+        props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + ' · ' +
+        grandRooms + ' room' + (grandRooms === 1 ? '' : 's') + ' · ' +
+        esc(fmtArea(grandTotal)) + ' total' +
+      '</div>' +
+    '</div>';
+
+    return cover + props.map(function (p) {
+      return '<div class="sheet-property">' + buildPropertyReport(p) + '</div>';
+    }).join('');
+  }
+
+  /* ============================================================
+     ROOM SHEET MODAL
+     ============================================================ */
+  function openSheet(roomId) {
+    var room = currentRooms().find(function (r) { return r.id === roomId; });
     if (!room) return;
     els.modalBody.innerHTML = sheetRoomHTML(room);
     els.modal.hidden = false;
-    els.modal.dataset.roomId = id;
+    els.modal.dataset.roomId = roomId;
     document.body.style.overflow = 'hidden';
   }
-
   function closeSheet() {
     els.modal.hidden = true;
     document.body.style.overflow = '';
@@ -2050,124 +2490,16 @@
     els.printRoot.innerHTML = html;
     setTimeout(function () { window.print(); }, 80);
   }
-
-  function printAll() {
-    if (!state.rooms.length) {
-      toast('Inventory is empty — add a room first', 'warn');
-      return;
-    }
-    doPrint(buildReport(state.rooms));
-  }
-
   function printCurrent() {
     var id = els.modal.dataset.roomId;
-    var room = state.rooms.find(function (r) { return r.id === id; });
+    var room = currentRooms().find(function (r) { return r.id === id; });
     if (!room) return;
-    doPrint(buildReport([room]));
-  }
-
-  /* ============================================================
-     EDIT / COMMIT FLOW
-     ============================================================ */
-  function resetForm() {
-    els.name.value = '';
-    state.draft[state.shape] = {};
-    renderFields();
-    resetTraceState();
-  }
-
-  function exitEditMode() {
-    state.editingId = null;
-    els.commitBtn.textContent = 'Add to inventory';
-    els.cancelBtn.hidden = true;
-    els.modeHint.textContent = 'New room';
-    els.modeHint.classList.remove('hint--edit');
-  }
-
-  function startEdit(id) {
-    var room = state.rooms.find(function (r) { return r.id === id; });
-    if (!room) return;
-
-    state.editingId = id;
-    els.name.value = room.name;
-
-    state.draft[room.shape] = {};
-    Object.keys(room.inputs || {}).forEach(function (k) {
-      state.draft[room.shape][k] = room.inputs[k];   /* metres */
-    });
-
-    setShape(room.shape);
-    setMode('manual');
-
-    els.commitBtn.textContent = 'Update room';
-    els.cancelBtn.hidden = false;
-    els.modeHint.textContent = 'Editing';
-    els.modeHint.classList.add('hint--edit');
-
-    document.getElementById('intakeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () { els.name.focus({ preventScroll: true }); }, 320);
-  }
-
-  function commitRoom(event) {
-    event.preventDefault();
-
-    var res = compute();
-    if (!res.ok) {
-      toast('Finish the measurements first', 'warn');
-      return;
-    }
-
-    var values = readValues();       /* metres */
-    var typed = els.name.value.trim();
-    var name = typed || (SHAPES[state.shape].label + ' ' + (state.rooms.length + 1));
-    var now = new Date().toISOString();
-
-    var payload = {
-      name: name,
-      shape: state.shape,
-      inputs: values,
-      area: round(res.area),
-      perimeter: round(res.perimeter),
-      status: res.status,
-      notes: res.notes.map(function (n) { return n.text; }),
-      updatedAt: now
-    };
-
-    if (state.editingId) {
-      var target = state.rooms.find(function (r) { return r.id === state.editingId; });
-      if (target) Object.assign(target, payload);
-      exitEditMode();
-      resetForm();
-      toast('Room updated', 'ok');
-    } else {
-      payload.id = uid();
-      payload.createdAt = now;
-      state.rooms.unshift(payload);
-      resetForm();
-      toast('Added to inventory', 'ok');
-    }
-
-    persist();
-    renderList();
-    renderDashboard();
-  }
-
-  function deleteRoom(id) {
-    var room = state.rooms.find(function (r) { return r.id === id; });
-    if (!room) return;
-    if (!window.confirm('Delete "' + room.name + '" from the inventory?')) return;
-
-    state.rooms = state.rooms.filter(function (r) { return r.id !== id; });
-
-    if (state.editingId === id) {
-      exitEditMode();
-      resetForm();
-    }
-
-    persist();
-    renderList();
-    renderDashboard();
-    toast('Room deleted', 'ok');
+    var prop = currentProperty();
+    doPrint(buildPropertyReport({
+      name: prop.name,
+      address: prop.address,
+      rooms: [room]
+    }));
   }
 
   /* ============================================================
@@ -2177,93 +2509,117 @@
     var blob = new Blob([content], { type: mime });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-  }
-
-  function exportJSON() {
-    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
-    var payload = {
-      app: 'DataHub',
-      type: 'property-inventory',
-      generatedAt: new Date().toISOString(),
-      baseUnit: 'metre',
-      displayUnit: state.unit,
-      totals: {
-        rooms: state.rooms.length,
-        totalAreaM2: round(total),
-        totalAreaFt2: round(total * 10.7639104167)
-      },
-      rooms: state.rooms
-    };
-    download(
-      JSON.stringify(payload, null, 2),
-      'datahub-inventory-' + stamp() + '.json',
-      'application/json;charset=utf-8'
-    );
-    toast('JSON exported', 'ok');
   }
 
   function csvCell(v) {
     return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   }
 
-  function exportCSV() {
-    var head = ['Room', 'Shape', 'Area (m2)', 'Area (ft2)', 'Perimeter (m)',
-                'Dimensions', 'Right angle', 'Updated'];
-    var lines = [head.map(csvCell).join(',')];
+  function scopeProperties(scope) {
+    if (scope === 'portfolio') return state.properties;
+    var p = currentProperty();
+    return p ? [p] : [];
+  }
 
-    state.rooms.forEach(function (r) {
-      lines.push([
-        r.name,
-        SHAPES[r.shape].label,
-        r.area.toFixed(2),
-        (r.area * 10.7639104167).toFixed(2),
-        (r.perimeter || 0).toFixed(2),
-        dimsText(r),
-        statusText(r),
-        new Date(r.updatedAt).toLocaleString()
-      ].map(csvCell).join(','));
+  function exportJSON(scope) {
+    var props = scopeProperties(scope);
+    var total = 0, rooms = 0;
+    props.forEach(function (p) {
+      (p.rooms || []).forEach(function (r) { total += r.area; rooms++; });
+    });
+    var payload = {
+      app: 'DataHub',
+      type: scope === 'portfolio' ? 'portfolio-inventory' : 'property-inventory',
+      generatedAt: new Date().toISOString(),
+      baseUnit: 'metre',
+      displayUnit: state.unit,
+      totals: {
+        properties: props.length,
+        rooms: rooms,
+        totalAreaM2: round(total),
+        totalAreaFt2: round(total * FT2)
+      },
+      properties: props
+    };
+    download(JSON.stringify(payload, null, 2),
+      'datahub-' + scope + '-' + stamp() + '.json',
+      'application/json;charset=utf-8');
+    toast('JSON exported', 'ok');
+  }
+
+  function exportCSV(scope) {
+    var props = scopeProperties(scope);
+    var head = ['Property', 'Room', 'Shape', 'Area (m2)', 'Area (ft2)',
+                'Perimeter (m)', 'Dimensions', 'Right angle', 'Updated'];
+    var lines = [head.map(csvCell).join(',')];
+    var grandTotal = 0;
+
+    props.forEach(function (p) {
+      var propTotal = 0;
+      (p.rooms || []).forEach(function (r) {
+        lines.push([
+          p.name, r.name, SHAPES[r.shape].label,
+          r.area.toFixed(2), (r.area * FT2).toFixed(2),
+          (r.perimeter || 0).toFixed(2),
+          dimsText(r), statusText(r),
+          new Date(r.updatedAt).toLocaleString()
+        ].map(csvCell).join(','));
+        propTotal += r.area;
+      });
+      lines.push([csvCell(''), csvCell('SUBTOTAL — ' + p.name),
+        csvCell(''), csvCell(propTotal.toFixed(2)),
+        csvCell((propTotal * FT2).toFixed(2)), csvCell(''), csvCell(''), csvCell(''), csvCell('')].join(','));
+      grandTotal += propTotal;
     });
 
-    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
     lines.push('');
-    lines.push([csvCell('TOTAL'), csvCell(state.rooms.length + ' rooms'),
-                csvCell(total.toFixed(2)),
-                csvCell((total * 10.7639104167).toFixed(2))].join(','));
+    lines.push([csvCell('GRAND TOTAL'),
+      csvCell(props.reduce(function (n, p) { return n + (p.rooms || []).length; }, 0) + ' rooms'),
+      csvCell(''), csvCell(grandTotal.toFixed(2)),
+      csvCell((grandTotal * FT2).toFixed(2))].join(','));
 
-    download(
-      '\uFEFF' + lines.join('\r\n'),
-      'datahub-inventory-' + stamp() + '.csv',
-      'text/csv;charset=utf-8'
-    );
+    download('\uFEFF' + lines.join('\r\n'),
+      'datahub-' + scope + '-' + stamp() + '.csv',
+      'text/csv;charset=utf-8');
     toast('CSV exported', 'ok');
   }
 
-  function exportExcel() {
-    var total = state.rooms.reduce(function (s, r) { return s + r.area; }, 0);
+  function exportExcel(scope) {
+    var props = scopeProperties(scope);
+    var grandTotal = 0;
 
-    var rows = state.rooms.map(function (r) {
-      return '<tr>' +
-        '<td>' + esc(r.name) + '</td>' +
-        '<td>' + esc(SHAPES[r.shape].label) + '</td>' +
-        '<td class="num">' + r.area.toFixed(2) + '</td>' +
-        '<td class="num">' + (r.area * 10.7639104167).toFixed(2) + '</td>' +
-        '<td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
-        '<td>' + esc(dimsText(r)) + '</td>' +
-        '<td>' + esc(statusText(r)) + '</td>' +
-        '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td>' +
+    var rows = '';
+    props.forEach(function (p) {
+      var propTotal = 0;
+      (p.rooms || []).forEach(function (r) {
+        rows += '<tr>' +
+          '<td>' + esc(p.name) + '</td>' +
+          '<td>' + esc(r.name) + '</td>' +
+          '<td>' + esc(SHAPES[r.shape].label) + '</td>' +
+          '<td class="num">' + r.area.toFixed(2) + '</td>' +
+          '<td class="num">' + (r.area * FT2).toFixed(2) + '</td>' +
+          '<td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
+          '<td>' + esc(dimsText(r)) + '</td>' +
+          '<td>' + esc(statusText(r)) + '</td>' +
+          '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td>' +
+        '</tr>';
+        propTotal += r.area;
+      });
+      grandTotal += propTotal;
+      rows += '<tr class="subtotal">' +
+        '<td colspan="3">Subtotal — ' + esc(p.name) + '</td>' +
+        '<td class="num">' + propTotal.toFixed(2) + '</td>' +
+        '<td class="num">' + (propTotal * FT2).toFixed(2) + '</td>' +
+        '<td colspan="4"></td>' +
       '</tr>';
-    }).join('');
+    });
 
     var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
       'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
-      'xmlns="http://www.w3.org/TR/REC-html40">' +
-      '<head><meta charset="utf-8">' +
+      'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
       '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
       '<x:Name>DataHub Inventory</x:Name>' +
       '<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
@@ -2276,51 +2632,96 @@
         '.num{mso-number-format:"0\\.00";text-align:right}' +
         '.title{font-size:16pt;font-weight:700;color:#1d4ed8;border:none;padding:4px 0}' +
         '.meta{font-size:9pt;color:#64748b;border:none;padding:0 0 10px 0}' +
+        '.subtotal td{background:#f1f5f9;font-weight:600}' +
         '.tfoot td{font-weight:700;background:#eff6ff;border-top:2px solid #1d4ed8}' +
-      '</style></head><body>' +
-      '<table>' +
-        '<tr><td colspan="8" class="title">DataHub — Property Inventory</td></tr>' +
-        '<tr><td colspan="8" class="meta">Generated ' +
-            esc(new Date().toLocaleString()) +
-            ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
+      '</style></head><body><table>' +
+        '<tr><td colspan="9" class="title">DataHub — ' +
+          (scope === 'portfolio' ? 'Portfolio Inventory' : 'Property Inventory') + '</td></tr>' +
+        '<tr><td colspan="9" class="meta">Generated ' + esc(new Date().toLocaleString()) +
+          ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
         '<tr>' +
-          '<th>Room</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th>' +
+          '<th>Property</th><th>Room</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th>' +
           '<th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th>' +
-        '</tr>' +
-        rows +
+        '</tr>' + rows +
         '<tr class="tfoot">' +
-          '<td colspan="2">TOTAL — ' + state.rooms.length + ' rooms</td>' +
-          '<td class="num">' + total.toFixed(2) + '</td>' +
-          '<td class="num">' + (total * 10.7639104167).toFixed(2) + '</td>' +
+          '<td colspan="3">GRAND TOTAL — ' + props.length + ' propert' +
+            (props.length === 1 ? 'y' : 'ies') + '</td>' +
+          '<td class="num">' + grandTotal.toFixed(2) + '</td>' +
+          '<td class="num">' + (grandTotal * FT2).toFixed(2) + '</td>' +
           '<td colspan="4"></td>' +
         '</tr>' +
       '</table></body></html>';
 
-    download(
-      html,
-      'datahub-inventory-' + stamp() + '.xls',
-      'application/vnd.ms-excel;charset=utf-8'
-    );
+    download(html, 'datahub-' + scope + '-' + stamp() + '.xls',
+      'application/vnd.ms-excel;charset=utf-8');
     toast('Excel sheet exported', 'ok');
+  }
+
+  function handleExport(scope, kind) {
+    if (scope === 'property') {
+      var p = currentProperty();
+      if (!p) return;
+      if (!(p.rooms || []).length) {
+        toast('This property has no rooms yet', 'warn');
+        return;
+      }
+      if (kind === 'print') { doPrint(buildPropertyReport(p)); return; }
+      if (kind === 'json') return exportJSON('property');
+      if (kind === 'csv') return exportCSV('property');
+      if (kind === 'xls') return exportExcel('property');
+    } else {
+      if (!state.properties.length) {
+        toast('No properties yet', 'warn');
+        return;
+      }
+      var hasRooms = state.properties.some(function (p) { return (p.rooms || []).length; });
+      if (!hasRooms) {
+        toast('No rooms measured yet', 'warn');
+        return;
+      }
+      if (kind === 'print') { doPrint(buildPortfolioReport(state.properties)); return; }
+      if (kind === 'json') return exportJSON('portfolio');
+      if (kind === 'csv') return exportCSV('portfolio');
+      if (kind === 'xls') return exportExcel('portfolio');
+    }
   }
 
   /* ============================================================
      TOAST
      ============================================================ */
   var toastTimer = null;
-  function toast(message, type) {
-    els.toast.textContent = message;
+  function toast(msg, type) {
+    els.toast.textContent = msg;
     els.toast.className = 'toast show toast--' + (type || 'ok');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      els.toast.className = 'toast';
-    }, 2600);
+    toastTimer = setTimeout(function () { els.toast.className = 'toast'; }, 2600);
   }
 
   /* ============================================================
      BOOT
      ============================================================ */
   function init() {
+    /* screens */
+    els.screenProperties = $('#screenProperties');
+    els.screenProperty   = $('#screenProperty');
+
+    /* top bar */
+    els.backBtn    = $('#backBtn');
+    els.topTitle   = $('#topTitle');
+    els.topSub     = $('#topSub');
+    els.savePill   = $('#savePill');
+
+    /* properties screen */
+    els.portfolioArea     = $('#portfolioArea');
+    els.portfolioAreaUnit = $('#portfolioAreaUnit');
+    els.portfolioAreaFt   = $('#portfolioAreaFt');
+    els.propertyCount     = $('#propertyCount');
+    els.portfolioRooms    = $('#portfolioRooms');
+    els.propertyList      = $('#propertyList');
+    els.emptyProperties   = $('#emptyProperties');
+    els.newPropBtn        = $('#newPropBtn');
+
+    /* property screen */
     els.shapePicker   = $('#shapePicker');
     els.fields        = $('#shapeFields');
     els.summary       = $('#summaryCard');
@@ -2338,9 +2739,8 @@
     els.roomCount     = $('#roomCount');
     els.largestRoom   = $('#largestRoom');
     els.largestArea   = $('#largestArea');
-    els.toast         = $('#toast');
-    els.savePill      = $('#savePill');
 
+    /* trace */
     els.modeToggle    = $('#modeToggle');
     els.tracePanel    = $('#tracePanel');
     els.sensorDot     = $('#sensorDot');
@@ -2359,21 +2759,108 @@
     els.tHead         = $('#tHead');
     els.strideInput   = $('#strideInput');
     els.strideUnit    = $('#strideUnit');
-    els.unitToggle    = $('#unitToggle');
 
+    /* modals */
     els.modal         = $('#sheetModal');
     els.modalBody     = $('#modalBody');
     els.modalPrint    = $('#modalPrint');
     els.modalClose    = $('#modalClose');
-    els.printRoot     = $('#printRoot');
+
+    els.moveModal     = $('#moveModal');
+    els.moveList      = $('#moveList');
+    els.moveClose     = $('#moveClose');
+
+    els.propFormModal   = $('#propFormModal');
+    els.propForm        = $('#propForm');
+    els.propFormTitle   = $('#propFormTitle');
+    els.propFormSubmit  = $('#propFormSubmit');
+    els.propFormClose   = $('#propFormClose');
+    els.propFormCancel  = $('#propFormCancel');
+    els.propName        = $('#propName');
+    els.propAddress     = $('#propAddress');
+
+    els.printRoot   = $('#printRoot');
+    els.toast       = $('#toast');
 
     load();
+    syncUnitButtons();
+    syncStrideInput();
 
-    /* unit switch */
-    els.unitToggle.addEventListener('click', function (e) {
+    /* top bar back */
+    els.backBtn.addEventListener('click', goBack);
+
+    /* property card actions */
+    els.propertyList.addEventListener('click', function (e) {
+      var actionBtn = e.target.closest('button[data-act]');
+      var card = e.target.closest('.property-card');
+      if (!card) return;
+      var id = card.dataset.id;
+
+      if (actionBtn) {
+        e.stopPropagation();
+        if (actionBtn.dataset.act === 'edit') openPropertyForm(id);
+        else if (actionBtn.dataset.act === 'delete') deleteProperty(id);
+        return;
+      }
+      if (e.target.closest('.prop-body')) openProperty(id);
+    });
+    els.propertyList.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var body = e.target.closest('.prop-body');
+      if (!body) return;
+      var card = body.closest('.property-card');
+      if (!card) return;
+      e.preventDefault();
+      openProperty(card.dataset.id);
+    });
+
+    /* new property */
+    els.newPropBtn.addEventListener('click', function () { openPropertyForm(null); });
+
+    /* property form */
+    els.propForm.addEventListener('submit', submitPropertyForm);
+    els.propFormClose.addEventListener('click', closePropertyForm);
+    els.propFormCancel.addEventListener('click', closePropertyForm);
+    els.propFormModal.addEventListener('click', function (e) {
+      if (e.target === els.propFormModal) closePropertyForm();
+    });
+
+    /* move modal */
+    els.moveClose.addEventListener('click', closeMoveModal);
+    els.moveModal.addEventListener('click', function (e) {
+      if (e.target === els.moveModal) { closeMoveModal(); return; }
+      var btn = e.target.closest('button[data-pid]');
+      if (!btn) return;
+      executeMove(btn.dataset.pid);
+    });
+
+    /* room sheet modal */
+    els.modalClose.addEventListener('click', closeSheet);
+    els.modalPrint.addEventListener('click', printCurrent);
+    els.modal.addEventListener('click', function (e) {
+      if (e.target === els.modal) closeSheet();
+    });
+
+    /* escape */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!els.modal.hidden) return closeSheet();
+      if (!els.moveModal.hidden) return closeMoveModal();
+      if (!els.propFormModal.hidden) return closePropertyForm();
+    });
+
+    /* units (event delegation handles both screens) */
+    document.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-unit]');
       if (!btn) return;
       setUnit(btn.dataset.unit);
+    });
+
+    /* exports (both screens) */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-export]');
+      if (!btn) return;
+      handleExport(btn.dataset.scope, btn.dataset.export);
     });
 
     /* mode toggle */
@@ -2391,7 +2878,7 @@
       toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
     });
 
-    /* name updates the live diagram */
+    /* name updates diagram */
     els.name.addEventListener('input', updateSummary);
 
     /* sensors */
@@ -2404,65 +2891,36 @@
       var u = UNITS[state.unit];
       var v = parseFloat(els.strideInput.value);
       if (!isFinite(v) || v <= 0) return;
-      var metres = v / u.factor;
-      if (metres >= 0.30 && metres <= 1.50) trace.stride = metres;
+      var m = v / u.factor;
+      if (m >= 0.30 && m <= 1.50) { state.stride = m; persist(); }
     });
 
-    /* commit / update */
+    /* commit / cancel room */
     els.form.addEventListener('submit', commitRoom);
-
-    /* cancel edit */
     els.cancelBtn.addEventListener('click', function () {
-      exitEditMode();
-      resetForm();
-      toast('Edit cancelled', 'ok');
+      exitEditMode(); resetForm(); toast('Edit cancelled', 'ok');
     });
 
-    /* inventory actions */
+    /* room actions */
     els.list.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-act]');
       if (!btn) return;
       var li = btn.closest('.room');
       if (!li) return;
       var id = li.dataset.id;
-      if (btn.dataset.act === 'view') openSheet(id);
-      else if (btn.dataset.act === 'edit') startEdit(id);
-      else deleteRoom(id);
-    });
-
-    /* modal */
-    els.modalClose.addEventListener('click', closeSheet);
-    els.modalPrint.addEventListener('click', printCurrent);
-    els.modal.addEventListener('click', function (e) {
-      if (e.target === els.modal) closeSheet();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !els.modal.hidden) closeSheet();
-    });
-
-    /* exports */
-    $$('[data-export]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var kind = btn.dataset.export;
-        if (kind === 'print') { printAll(); return; }
-
-        if (!state.rooms.length) {
-          toast('Inventory is empty — add a room first', 'warn');
-          return;
-        }
-        if (kind === 'json') exportJSON();
-        else if (kind === 'csv') exportCSV();
-        else if (kind === 'xls') exportExcel();
-      });
+      var act = btn.dataset.act;
+      if (act === 'view') openSheet(id);
+      else if (act === 'edit') startEditRoom(id);
+      else if (act === 'move') openMoveRoom(id);
+      else if (act === 'delete') deleteRoom(id);
     });
 
     /* first paint */
     setShape('rect');
-    syncStrideInput();
-    renderList();
-    renderDashboard();
-    persist();
+    renderPropertiesList();
+    showScreen('properties');
     initTrace();
+    persist();
   }
 
   if (document.readyState === 'loading') {
