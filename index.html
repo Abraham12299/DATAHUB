@@ -4,132 +4,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="DataHub — multi-property valuation with phone-trace measuring, live diagrams, unit switching and printable reports.">
-<title>DataHub — Property Valuation</title>
+<title>DataHub — Architectural 2D Plans</title>
 <style>
-  /* ============ TOKENS ============ */
   :root{
-    --bg:#f1f5f9;
-    --surface:#ffffff;
-    --ink:#0f172a;
-    --muted:#64748b;
-    --line:#e2e8f0;
-    --brand:#2563eb;
-    --brand-dark:#1d4ed8;
-    --brand-soft:#eff6ff;
-    --ok:#047857;
-    --ok-soft:#ecfdf5;
-    --warn:#b45309;
-    --warn-soft:#fffbeb;
-    --danger:#dc2626;
-    --danger-soft:#fef2f2;
-    --r-lg:18px;
-    --r-md:14px;
+    --bg:#f1f5f9;--surface:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+    --brand:#2563eb;--brand-dark:#1d4ed8;--brand-soft:#eff6ff;
+    --ok:#047857;--ok-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;
+    --danger:#dc2626;--danger-soft:#fef2f2;
+    --r-lg:18px;--r-md:14px;
     --shadow:0 1px 2px rgba(15,23,42,.05), 0 10px 30px -18px rgba(15,23,42,.4);
   }
-
   *,*::before,*::after{box-sizing:border-box}
   [hidden]{display:none !important}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(1100px 560px at 110% -12%, #dbeafe 0%, rgba(219,234,254,0) 62%),
-      var(--bg);
-    color:var(--ink);
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1100px 560px at 110% -12%,#dbeafe 0%,rgba(219,234,254,0) 62%),var(--bg);
+    color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
   h1,h2,h3,p,dl,dd,dt,ul{margin:0}
   ul{padding:0;list-style:none}
   button{font:inherit}
   .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:16px;padding-right:16px}
 
-  /* ============ TOP BAR ============ */
-  .topbar{
-    position:sticky;top:0;z-index:30;
-    background:rgba(255,255,255,.86);
-    -webkit-backdrop-filter:saturate(160%) blur(14px);
-    backdrop-filter:saturate(160%) blur(14px);
-    border-bottom:1px solid var(--line);
-  }
+  /* top bar */
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+    border-bottom:1px solid var(--line)}
   .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
   .brand{display:flex;align-items:center;gap:10px;min-width:0}
-  .back-btn{
-    width:36px;height:36px;flex:none;
-    display:grid;place-items:center;
-    border:1px solid var(--line);border-radius:10px;
-    background:#fff;color:var(--ink);cursor:pointer;
-    margin-right:2px;
-    transition:background .15s,border-color .15s;
-  }
+  .back-btn{width:36px;height:36px;flex:none;display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;
+    margin-right:2px;transition:background .15s,border-color .15s}
   .back-btn:hover{background:#f8fafc;border-color:#cbd5e1}
   .back-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .logo{
-    width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
-    background:linear-gradient(140deg,#3b82f6,#1d4ed8);
-    box-shadow:0 6px 16px -8px rgba(29,78,216,.95);
-  }
+  .logo{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(140deg,#3b82f6,#1d4ed8);box-shadow:0 6px 16px -8px rgba(29,78,216,.95)}
   .brand-text{min-width:0}
   .brand-text h1{font-size:16px;line-height:1.1;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .brand-text p{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .save-pill{
-    font-size:11.5px;font-weight:700;color:var(--ok);
-    background:var(--ok-soft);border:1px solid #a7f3d0;
-    padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s;
-  }
+  .save-pill{font-size:11.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);
+    border:1px solid #a7f3d0;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
   .save-pill.is-busy{color:var(--brand-dark);background:var(--brand-soft);border-color:#bfdbfe}
 
-  /* ============ SCREENS ============ */
+  /* screens */
   .screen{padding-top:16px;padding-bottom:16px;display:grid;gap:14px;align-items:start}
-  #screenProperties{
-    max-width:820px;
-    margin-left:auto;margin-right:auto;
-    grid-template-columns:minmax(0,1fr);
-  }
-  #screenProperty{
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"dash" "form" "inv";
-  }
+  #screenProperties{max-width:820px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,1fr)}
+  #screenProperty{grid-template-columns:minmax(0,1fr);grid-template-areas:"dash" "form" "inv"}
   #screenProperty #intakeCard{grid-area:form}
   #screenProperty #inventoryCard{grid-area:inv}
   #screenProperty .dash{grid-area:dash;display:grid;gap:12px}
-
   @media(min-width:1000px){
-    #screenProperty{
-      grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-      grid-template-areas:"dash dash" "form inv";
-      gap:18px;
-    }
+    #screenProperty{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"dash dash" "form inv";gap:18px}
     .screen{padding-top:22px;padding-bottom:22px}
   }
 
-  /* ============ DASHBOARD ============ */
+  /* dashboard */
   .stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:14px;box-shadow:var(--shadow);display:grid;gap:4px;min-width:0;
-  }
-  .stat--primary{
-    grid-column:1/-1;border:none;color:#fff;
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    padding:14px;box-shadow:var(--shadow);display:grid;gap:4px;min-width:0}
+  .stat--primary{grid-column:1/-1;border:none;color:#fff;
     background:linear-gradient(135deg,#1d4ed8 0%,#2563eb 52%,#3b82f6 100%);
-    box-shadow:0 14px 30px -18px rgba(29,78,216,.95);
-  }
-  .stat-label{
-    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  }
+    box-shadow:0 14px 30px -18px rgba(29,78,216,.95)}
+  .stat-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .stat--primary .stat-label{color:rgba(255,255,255,.82)}
   .stat-value-row{display:flex;align-items:baseline;gap:6px;min-width:0}
-  .stat-value-row strong{
-    font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.12;
-    font-variant-numeric:tabular-nums;
-  }
+  .stat-value-row strong{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.12;font-variant-numeric:tabular-nums}
   .stat-unit{font-size:13px;font-weight:700;opacity:.8}
-  .stat-name{
-    font-size:17px !important;font-weight:700 !important;letter-spacing:-.01em !important;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%;
-  }
+  .stat-name{font-size:17px !important;font-weight:700 !important;letter-spacing:-.01em !important;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:100%}
   .stat-sub{font-size:12px;color:var(--muted);font-weight:500}
   .stat--primary .stat-sub{color:rgba(255,255,255,.78)}
   @media(min-width:640px){
@@ -139,48 +79,26 @@
     .stat-name{font-size:18px !important}
   }
 
-  /* ============ UNIT BAR ============ */
-  .unit-bar{
-    display:flex;align-items:center;gap:10px;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:10px 12px;box-shadow:var(--shadow);
-  }
-  .unit-label{
-    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--muted);white-space:nowrap;
-  }
+  /* unit bar */
+  .unit-bar{display:flex;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;box-shadow:var(--shadow)}
+  .unit-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .unit-btns{display:flex;gap:5px;flex:1;min-width:0}
-  .unit-btns button{
-    flex:1 1 0;min-width:0;padding:7px 2px;border-radius:9px;
-    border:1px solid var(--line);background:#f8fafc;
-    font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
-    transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
-  }
+  .unit-btns button{flex:1 1 0;min-width:0;padding:7px 2px;border-radius:9px;
+    border:1px solid var(--line);background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
   .unit-btns button:hover{background:#eef2ff;border-color:#c7d2fe;color:var(--brand-dark)}
-  .unit-btns button[aria-pressed="true"]{
-    background:var(--brand);border-color:var(--brand);color:#fff;
-    box-shadow:0 6px 14px -8px rgba(37,99,235,.95);
-  }
+  .unit-btns button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;
+    box-shadow:0 6px 14px -8px rgba(37,99,235,.95)}
 
-  /* ============ EXPORT BAR ============ */
-  .export-bar{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-    padding:11px 12px;box-shadow:var(--shadow);
-  }
-  .export-label{
-    flex:1 1 100%;
-    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  }
+  /* export bar */
+  .export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 12px;box-shadow:var(--shadow)}
+  .export-label{flex:1 1 100%;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .export-btns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
-  .btn-export{
-    flex:1 1 calc(50% - 4px);min-width:0;
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    padding:10px 8px;border-radius:11px;border:1px solid var(--line);
-    background:#f8fafc;color:var(--ink);
-    font-size:12.5px;font-weight:700;cursor:pointer;
-    transition:background .15s,border-color .15s,color .15s,transform .08s;
-  }
+  .btn-export{flex:1 1 calc(50% - 4px);min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 8px;border-radius:11px;border:1px solid var(--line);background:#f8fafc;color:var(--ink);
+    font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .08s}
   .btn-export svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .btn-export:hover{background:var(--brand-soft);border-color:#bfdbfe;color:var(--brand-dark)}
   .btn-export:active{transform:scale(.97)}
@@ -190,202 +108,126 @@
     .btn-export{flex:0 0 auto;padding:9px 14px}
   }
 
-  /* ============ CARDS ============ */
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
-    box-shadow:var(--shadow);padding:16px;display:grid;gap:14px;min-width:0;
-  }
+  /* cards */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow);padding:16px;display:grid;gap:14px;min-width:0}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .card-head h2{font-size:15px;letter-spacing:-.01em}
-  .hint{
-    font-size:11px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);
-    border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap;
-  }
+  .hint{font-size:11px;font-weight:700;color:var(--brand-dark);background:var(--brand-soft);
+    border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap}
   .hint--edit{color:var(--warn);background:var(--warn-soft);border-color:#fcd34d}
 
-  /* ============ PROPERTY CARDS ============ */
+  /* property cards */
   .property-list{display:grid;gap:10px}
-  .property-card{
-    border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
-    overflow:hidden;
-    transition:border-color .15s, box-shadow .15s;
-  }
+  .property-card{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden;
+    transition:border-color .15s,box-shadow .15s}
   .property-card:hover{border-color:#bfdbfe;box-shadow:0 8px 20px -16px rgba(15,23,42,.75)}
-  .prop-body{
-    padding:14px;display:grid;gap:10px;cursor:pointer;
-    transition:background .15s;
-  }
+  .prop-body{padding:14px;display:grid;gap:10px;cursor:pointer;transition:background .15s}
   .prop-body:hover{background:#fbfdff}
   .prop-body:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
   .prop-head h3{font-size:15px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prop-addr{font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prop-stats{display:flex;gap:20px;flex-wrap:wrap}
-  .prop-stats > div{display:grid;gap:1px;min-width:0}
+  .prop-stats>div{display:grid;gap:1px;min-width:0}
   .prop-stats span{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .prop-stats strong{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .prop-actions{
-    display:flex;gap:7px;justify-content:flex-end;
-    padding:8px 12px;border-top:1px solid var(--line);background:#f8fafc;
-  }
-  .btn-add{
-    display:inline-flex;align-items:center;gap:6px;
-    padding:8px 14px;border-radius:10px;
-    border:1px solid var(--brand);background:var(--brand);color:#fff;
-    font-size:12.5px;font-weight:700;cursor:pointer;
-    transition:background .15s, box-shadow .15s;
-  }
+  .prop-actions{display:flex;gap:7px;justify-content:flex-end;padding:8px 12px;border-top:1px solid var(--line);background:#f8fafc}
+  .btn-add{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;
+    border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;
+    transition:background .15s,box-shadow .15s}
   .btn-add:hover{background:var(--brand-dark);box-shadow:0 6px 14px -8px rgba(37,99,235,.9)}
   .btn-add:active{transform:scale(.97)}
 
-  /* ============ SEGMENTED MODE ============ */
-  .segmented{
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;
-    background:#f1f5f9;border:1px solid var(--line);border-radius:13px;padding:4px;
-  }
-  .segmented button{
-    display:flex;align-items:center;justify-content:center;gap:6px;
+  /* mode segmented */
+  .segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;
+    border:1px solid var(--line);border-radius:13px;padding:4px}
+  .segmented button{display:flex;align-items:center;justify-content:center;gap:6px;
     padding:10px 6px;border:none;border-radius:10px;background:transparent;
-    font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;
-    transition:background .15s,color .15s,box-shadow .15s;
-    white-space:nowrap;
-  }
-  .segmented button[aria-selected="true"]{
-    background:#fff;color:var(--brand-dark);
-    box-shadow:0 1px 3px rgba(15,23,42,.14);
-  }
+    font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+  .segmented button[aria-selected="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(15,23,42,.14)}
   .segmented svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-  /* ============ TRACE PANEL ============ */
-  .trace-panel{
-    display:grid;gap:12px;padding:14px;border-radius:var(--r-md);
-    background:linear-gradient(180deg,#f7fbff,#fbfdff);
-    border:1.5px solid #dbeafe;
-  }
+  /* trace panel */
+  .trace-panel{display:grid;gap:12px;padding:14px;border-radius:var(--r-md);
+    background:linear-gradient(180deg,#f7fbff,#fbfdff);border:1.5px solid #dbeafe}
   .trace-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#334155}
-  .sensor-dot{
-    width:9px;height:9px;border-radius:50%;background:#94a3b8;flex:none;
-    transition:background .2s,box-shadow .2s;
-  }
+  .sensor-dot{width:9px;height:9px;border-radius:50%;background:#94a3b8;flex:none;transition:background .2s,box-shadow .2s}
   .sensor-dot.ok{background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
   .sensor-dot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
   .sensor-dot.err{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
   .trace-hint{font-size:11.5px;line-height:1.55;color:var(--muted);font-weight:500}
   .trace-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .metric{
-    background:#fff;border:1px solid var(--line);border-radius:10px;
-    padding:8px 4px;text-align:center;display:grid;gap:2px;min-width:0;
-  }
-  .metric span{
-    font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .metric strong{
-    font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
+  .metric{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;display:grid;gap:2px;min-width:0}
+  .metric span{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .metric strong{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .trace-points{display:grid;gap:5px;max-height:152px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .trace-point{
-    display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;
-    padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:9px;
-  }
+  .trace-point{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;
+    padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:9px}
   .trace-point span{color:var(--muted);font-weight:600}
   .trace-point b{font-weight:800;color:var(--brand-dark);font-variant-numeric:tabular-nums}
   .trace-actions{display:grid;grid-template-columns:1.7fr 1fr;gap:8px}
   .trace-actions .btn{padding:15px 10px;font-size:14px}
-  .stride-row{
-    display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;
-    flex-wrap:wrap;
-  }
-  .stride-row input{
-    width:78px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;
-    font:inherit;font-size:13px;font-weight:700;text-align:center;color:var(--ink);
-    font-variant-numeric:tabular-nums;
-  }
+  .stride-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .stride-row input{width:78px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;
+    font:inherit;font-size:13px;font-weight:700;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
   .stride-row input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
-  .trace-result{
-    display:grid;gap:7px;padding:12px;background:#fff;
-    border:1px solid #bfdbfe;border-radius:11px;
-  }
-  .trace-result .tr-head{
-    font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  }
+  .trace-result{display:grid;gap:7px;padding:12px;background:#fff;border:1px solid #bfdbfe;border-radius:11px}
+  .trace-result .tr-head{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .tr-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}
   .tr-row dt{color:var(--muted);font-weight:500}
   .tr-row dd{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
-  .tr-verdict{
-    font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:9px;font-weight:600;
-    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155;
-  }
+  .tr-verdict{font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:9px;font-weight:600;
+    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155}
   .tr-verdict--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
   .tr-verdict--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
   .tr-verdict--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
 
-  /* ============ FORM ============ */
+  /* form */
   .field{display:grid;gap:6px}
-  .field-label{
-    font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-  }
+  .field-label{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   .opt{font-style:normal;font-weight:600;font-size:10px;letter-spacing:0;text-transform:none;color:#94a3b8}
   .input-wrap{position:relative;display:block}
-  .input-wrap input{
-    width:100%;padding:12px 48px 12px 13px;
-    border:1.5px solid var(--line);border-radius:12px;background:#fff;
-    font:inherit;font-size:16px;font-weight:600;color:var(--ink);
-    font-variant-numeric:tabular-nums;
-    transition:border-color .15s, box-shadow .15s;
-  }
+  .input-wrap input{width:100%;padding:12px 48px 12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;
+    transition:border-color .15s,box-shadow .15s}
   .input-wrap input::placeholder{color:#cbd5e1;font-weight:500}
   .input-wrap input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
-  .input-wrap .unit{
-    position:absolute;right:13px;top:50%;transform:translateY(-50%);
-    font-size:12px;font-weight:700;color:var(--muted);pointer-events:none;
-  }
+  .input-wrap .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--muted);pointer-events:none}
   .input-wrap.input-wrap--plain input{padding-right:13px}
+  select.plain-select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
+    font:inherit;font-size:14px;font-weight:600;color:var(--ink);appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+  select.plain-select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
 
   /* shapes */
   .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .shape{
-    display:grid;justify-items:center;gap:5px;
-    padding:11px 4px;border:1.5px solid var(--line);border-radius:13px;background:#fff;
-    color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
-    transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
-  }
+  .shape{display:grid;justify-items:center;gap:5px;padding:11px 4px;border:1.5px solid var(--line);border-radius:13px;
+    background:#fff;color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
+    transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
   .shape svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
   .shape:hover{border-color:#bfdbfe;background:#f8fbff}
-  .shape[aria-checked="true"]{
-    border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);
-    box-shadow:0 0 0 3px rgba(37,99,235,.12);
-  }
+  .shape[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);
+    box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 
-  /* ============ SUMMARY ============ */
-  .summary{
-    border:1.5px dashed var(--line);border-radius:var(--r-md);padding:14px;
-    background:#fbfdff;display:grid;gap:10px;
-    transition:border-color .2s,background .2s;
-  }
+  /* summary */
+  .summary{border:1.5px dashed var(--line);border-radius:var(--r-md);padding:14px;background:#fbfdff;
+    display:grid;gap:10px;transition:border-color .2s,background .2s}
   .summary.is-valid{border-style:solid;border-color:#bfdbfe;background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
   .summary-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .summary-title{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .summary-diagram{
-    background:#fff;border:1px solid #e8eef6;border-radius:12px;
-    padding:4px 2px;overflow:hidden;
-  }
+  .summary-diagram{background:#fff;border:1px solid #e8eef6;border-radius:12px;padding:4px 2px;overflow:hidden}
   .summary-area{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-  .summary-area strong{
-    font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;
-  }
+  .summary-area strong{font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
   .summary-area span{font-size:14px;font-weight:700;color:var(--muted)}
   .summary-area em{font-size:12px;font-style:normal;font-weight:600;color:var(--muted)}
   .summary-rows{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:11px}
   .summary-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
   .summary-rows dt{color:var(--muted);font-weight:500}
   .summary-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-
   .notes{display:grid;gap:6px}
-  .note{
-    font-size:12px;line-height:1.45;padding:8px 11px;border-radius:10px;
-    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155;
-  }
+  .note{font-size:12px;line-height:1.45;padding:8px 11px;border-radius:10px;
+    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155}
   .note--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
   .note--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
   .note--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
@@ -394,210 +236,146 @@
 
   /* buttons */
   .form-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .btn{
-    flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:13px 18px;border-radius:12px;border:1.5px solid transparent;
-    font-size:14px;font-weight:700;cursor:pointer;
-    transition:transform .08s, background .15s, box-shadow .15s, border-color .15s;
-  }
+  .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 18px;border-radius:12px;border:1.5px solid transparent;font-size:14px;font-weight:700;cursor:pointer;
+    transition:transform .08s,background .15s,box-shadow .15s,border-color .15s}
   .btn:active{transform:scale(.985)}
-  .btn-primary{
-    background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
-    box-shadow:0 10px 22px -12px rgba(29,78,216,.95);
-  }
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
+    box-shadow:0 10px 22px -12px rgba(29,78,216,.95)}
   .btn-primary:hover{box-shadow:0 14px 26px -12px rgba(29,78,216,1)}
   .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);flex:0 1 auto}
   .btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
   .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 
-  /* ============ INVENTORY ============ */
+  /* inventory */
   .room-list{display:grid;gap:9px}
-  .room{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;
+  .room{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;
     padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
-    transition:border-color .15s, box-shadow .15s;
-  }
+    transition:border-color .15s,box-shadow .15s}
   .room:hover{border-color:#cbd5e1;box-shadow:0 8px 20px -16px rgba(15,23,42,.75)}
   .room-info{min-width:0}
   .room-title{display:flex;align-items:center;gap:7px;min-width:0}
-  .room-title h3{
-    font-size:14px;font-weight:700;letter-spacing:-.01em;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;
-  }
+  .room-title h3{font-size:14px;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .room-dims{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
   .room-area{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   .room-area strong{font-size:16px;font-weight:800;letter-spacing:-.02em}
   .room-area span{font-size:11px;font-weight:600;color:var(--muted);margin-left:2px}
   .room-actions{grid-column:1/-1;display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap}
-  @media(min-width:560px){
-    .room{grid-template-columns:minmax(0,1fr) auto auto}
-    .room-actions{grid-column:auto}
-  }
-  .icon-btn{
-    display:inline-flex;align-items:center;gap:5px;
-    padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:#f8fafc;
-    color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
-    transition:background .15s,color .15s,border-color .15s;
-  }
+  @media(min-width:560px){.room{grid-template-columns:minmax(0,1fr) auto auto}.room-actions{grid-column:auto}}
+  .icon-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:9px;
+    border:1px solid var(--line);background:#f8fafc;color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s}
   .icon-btn:hover{background:#eef2ff;color:var(--brand-dark);border-color:#c7d2fe}
   .icon-btn--danger:hover{background:var(--danger-soft);color:var(--danger);border-color:#fecaca}
-  .icon-btn--accent{background:var(--brand-soft);color:var(--brand-dark);border-color:#bfdbfe}
-  .icon-btn--accent:hover{background:#dbeafe;border-color:#93c5fd}
-
-  .chip{
-    font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
-    padding:3px 8px;border-radius:999px;white-space:nowrap;
-    background:#f1f5f9;color:var(--muted);border:1px solid var(--line);
-  }
+  .chip{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 8px;border-radius:999px;white-space:nowrap;background:#f1f5f9;color:var(--muted);border:1px solid var(--line)}
   .chip--rect{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
   .chip--circle{background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe}
   .chip--triangle{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+  .flag{display:inline-grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;
+    background:#fef3c7;color:#b45309;font-size:10px;font-weight:800;border:1px solid #fcd34d}
 
-  .flag{
-    display:inline-grid;place-items:center;width:16px;height:16px;flex:none;
-    border-radius:50%;background:#fef3c7;color:#b45309;
-    font-size:10px;font-weight:800;border:1px solid #fcd34d;
-  }
-
-  .empty{
-    display:grid;justify-items:center;gap:7px;padding:28px 14px;text-align:center;
-    color:var(--muted);border:1.5px dashed var(--line);border-radius:var(--r-md);background:#fbfdff;
-  }
+  .empty{display:grid;justify-items:center;gap:7px;padding:28px 14px;text-align:center;color:var(--muted);
+    border:1.5px dashed var(--line);border-radius:var(--r-md);background:#fbfdff}
   .empty svg{width:34px;height:34px;stroke:#cbd5e1;fill:none;stroke-width:1.6;stroke-linejoin:round}
   .empty strong{font-size:13.5px;color:#475569}
   .empty p{font-size:12px;max-width:280px;line-height:1.5}
 
-  /* ============ DIAGRAM ============ */
-  .diag{display:block;width:100%;height:auto;font-family:inherit}
-  .diag .shape-fill{fill:#eff6ff;stroke:#2563eb;stroke-width:2.5;stroke-linejoin:round}
-  .diag .d-line{stroke:#94a3b8;stroke-width:1.2;stroke-linecap:round}
-  .diag .d-name{font-size:16px;font-weight:800;fill:#0f172a}
-  .diag .d-area{font-size:12px;font-weight:600;fill:#64748b}
-  .diag .d-dim{font-size:12px;font-weight:800;fill:#1d4ed8}
+  /* plan */
+  .plan-wrap{background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;overflow:hidden}
+  .plan-note{font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:8px;text-align:center}
+  .plan-legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+  .plan-legend span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .plan-legend i{width:12px;height:12px;border-radius:3px;flex:none}
+  .plan-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 
-  /* ============ SHEET ============ */
-  .sheet-room{
-    border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
-    display:grid;gap:12px;margin-bottom:12px;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
+  /* diagram */
+  .diag{display:block;width:100%;height:auto;font-family:inherit}
+  .diag .wall-fill{fill:#e2e8f0;stroke:#334155;stroke-width:2.5;stroke-linejoin:round}
+  .diag .floor-fill{fill:#f8fafc;stroke:none}
+  .diag .room-fill{fill:#eff6ff;stroke:none}
+  .diag .door-swing{stroke:#64748b;stroke-width:1.2;fill:none;stroke-dasharray:3 2}
+  .diag .door-leaf{stroke:#0f172a;stroke-width:2;stroke-linecap:round}
+  .diag .window-glass{stroke:#60a5fa;stroke-width:2;stroke-linecap:round}
+  .diag .window-frame{stroke:#334155;stroke-width:1.5;fill:none}
+  .diag .dim-line{stroke:#94a3b8;stroke-width:1;stroke-dasharray:2 2}
+  .diag .dim-tick{stroke:#94a3b8;stroke-width:1.5}
+  .diag .dim-text{font-size:10px;font-weight:700;fill:#475569}
+  .diag .d-name{font-size:13px;font-weight:800;fill:#0f172a}
+  .diag .d-area{font-size:10px;font-weight:600;fill:#64748b}
+  .diag .fixture{stroke:#475569;stroke-width:1.2;fill:#f1f5f9}
+
+  /* sheets */
+  .sheet-room{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
+    display:grid;gap:12px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet-room:last-child{margin-bottom:0}
-  .sheet-diagram{
-    background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  }
+  .sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .sheet-meta>div{
-    background:#f8fafc;border:1px solid var(--line);border-radius:10px;
-    padding:8px 10px;display:grid;gap:2px;min-width:0;
-  }
-  .sheet-meta span{
-    font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-  }
-  .sheet-meta strong{
-    font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
+  .sheet-meta>div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;min-width:0}
+  .sheet-meta span{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .sheet-meta strong{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sheet-rows{display:grid;gap:0}
-  .sheet-rows>div{
-    display:flex;justify-content:space-between;gap:12px;font-size:12px;
-    padding:6px 0;border-bottom:1px dashed var(--line);
-  }
+  .sheet-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
   .sheet-rows>div:last-child{border-bottom:none}
   .sheet-rows dt{color:var(--muted);font-weight:500}
   .sheet-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-  .sheet-foot{
-    font-size:10.5px;color:#94a3b8;font-weight:600;text-align:center;
-    padding-top:2px;border-top:1px solid var(--line);
-  }
-  .sheet-doc-head{
-    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-    padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--brand);
-    flex-wrap:wrap;
-  }
+  .sheet-foot{font-size:10.5px;color:#94a3b8;font-weight:600;text-align:center;padding-top:2px;border-top:1px solid var(--line)}
+  .sheet-doc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--brand);flex-wrap:wrap}
   .sheet-doc-head strong{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);display:block}
   .sheet-doc-head span{font-size:11px;font-weight:600;color:var(--muted)}
-  .sheet-doc-meta{
-    font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;line-height:1.6;
-  }
-  .sheet-cover{
-    display:grid;justify-items:center;gap:6px;
-    padding:48px 20px;text-align:center;
-    border-bottom:3px solid var(--brand);
-    margin-bottom:20px;
-  }
+  .sheet-doc-meta{font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;line-height:1.6}
+  .sheet-cover{display:grid;justify-items:center;gap:6px;padding:48px 20px;text-align:center;
+    border-bottom:3px solid var(--brand);margin-bottom:20px}
   .sheet-cover strong{font-size:30px;font-weight:800;color:var(--brand-dark);letter-spacing:-.02em}
   .sheet-cover span{font-size:15px;font-weight:600;color:var(--muted)}
   .cover-meta{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600}
   .sheet-property{margin-bottom:20px}
+  .plan-sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:14px;padding:10px;margin-bottom:14px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
 
-  /* ============ MODAL ============ */
-  .modal{
-    position:fixed;inset:0;z-index:80;padding:12px;
-    background:rgba(15,23,42,.55);
-    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-    display:flex;
-  }
-  .modal-inner{
-    margin:auto;width:100%;max-width:640px;max-height:100%;
-    display:flex;flex-direction:column;
-    background:#fff;border-radius:18px;overflow:hidden;
-    box-shadow:0 30px 60px -20px rgba(15,23,42,.6);
-  }
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:80;padding:12px;background:rgba(15,23,42,.55);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex}
+  .modal-inner{margin:auto;width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;
+    background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(15,23,42,.6)}
   .modal-inner--sm{max-width:440px}
-  .modal-bar{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:12px 14px;border-bottom:1px solid var(--line);background:#f8fafc;
-  }
+  .modal-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 14px;border-bottom:1px solid var(--line);background:#f8fafc}
   .modal-bar strong{font-size:14px;letter-spacing:-.01em}
   .modal-actions{display:flex;gap:8px}
   .modal-body{overflow:auto;padding:14px;-webkit-overflow-scrolling:touch}
-
   .move-hint{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
   .move-list{display:grid;gap:8px}
-  .move-target{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;
-    background:#fff;cursor:pointer;text-align:left;
-    font:inherit;font-size:14px;font-weight:600;color:var(--ink);
-    transition:border-color .15s, background .15s;
-  }
+  .move-target{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;
+    font:inherit;font-size:14px;font-weight:600;color:var(--ink);transition:border-color .15s,background .15s}
   .move-target:hover{border-color:#bfdbfe;background:#f8fbff}
   .move-target small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
   .move-target span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  /* ============ TOAST ============ */
-  .toast{
-    position:fixed;left:50%;bottom:22px;z-index:90;
-    transform:translate(-50%,20px);
-    background:#0f172a;color:#fff;font-size:13px;font-weight:600;
-    padding:12px 20px;border-radius:999px;text-align:center;
-    max-width:calc(100% - 32px);
-    box-shadow:0 16px 34px -12px rgba(15,23,42,.7);
-    opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
-  }
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;z-index:90;transform:translate(-50%,20px);
+    background:#0f172a;color:#fff;font-size:13px;font-weight:600;padding:12px 20px;border-radius:999px;text-align:center;
+    max-width:calc(100% - 32px);box-shadow:0 16px 34px -12px rgba(15,23,42,.7);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast--ok{background:#065f46}
   .toast--warn{background:#b45309}
   .toast--err{background:#b91c1c}
 
-  .footer{
-    padding-top:4px;padding-bottom:34px;
-    text-align:center;font-size:11.5px;color:#94a3b8;font-weight:500;
-  }
+  .footer{padding-top:4px;padding-bottom:34px;text-align:center;font-size:11.5px;color:#94a3b8;font-weight:500}
 
-  /* ============ PRINT ============ */
+  /* print */
   #printRoot{display:none}
   @media print{
     html,body{background:#fff !important}
-    body > *{display:none !important}
-    body > #printRoot{display:block !important}
-    .sheet-room{
-      break-inside:avoid;page-break-inside:avoid;
-      box-shadow:none;border-color:#cbd5e1;margin-bottom:14px;
-    }
+    body>*{display:none !important}
+    body>#printRoot{display:block !important}
+    .sheet-room,.plan-sheet-diagram{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border-color:#cbd5e1}
     .sheet-cover{break-after:page;page-break-after:always}
-    .sheet-property + .sheet-property{break-before:page;page-break-before:always}
+    .sheet-property+.sheet-property{break-before:page;page-break-before:always}
     .modal,.toast{display:none !important}
     @page{margin:14mm}
   }
@@ -619,18 +397,16 @@
       </span>
       <div class="brand-text">
         <h1 id="topTitle">DataHub</h1>
-        <p id="topSub">Real estate valuation</p>
+        <p id="topSub">Architectural valuation</p>
       </div>
     </div>
     <span class="save-pill" id="savePill">Local · saved</span>
   </div>
 </header>
 
-<!-- ============================================================
-     SCREEN: PROPERTIES LIST (PORTFOLIO)
-     ============================================================ -->
+<!-- PORTFOLIO -->
 <main class="screen wrap" id="screenProperties">
-  <section class="dash" aria-label="Portfolio dashboard">
+  <section class="dash">
     <div class="stats">
       <article class="stat stat--primary">
         <span class="stat-label">Portfolio total</span>
@@ -650,7 +426,6 @@
         <span class="stat-sub">across all</span>
       </article>
     </div>
-
     <div class="unit-bar">
       <span class="unit-label">Units</span>
       <div class="unit-btns" role="group" aria-label="Measurement units">
@@ -661,7 +436,6 @@
         <button type="button" data-unit="in" aria-pressed="false">in</button>
       </div>
     </div>
-
     <div class="export-bar">
       <span class="export-label">Portfolio export</span>
       <div class="export-btns">
@@ -699,14 +473,12 @@
   </section>
 </main>
 
-<!-- ============================================================
-     SCREEN: PROPERTY DETAIL
-     ============================================================ -->
+<!-- PROPERTY DETAIL -->
 <main class="screen wrap" id="screenProperty" hidden>
-  <section class="dash" aria-label="Property dashboard">
+  <section class="dash">
     <div class="stats">
       <article class="stat stat--primary">
-        <span class="stat-label">Property area</span>
+        <span class="stat-label">Property area (gross)</span>
         <div class="stat-value-row">
           <strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span>
         </div>
@@ -718,12 +490,11 @@
         <span class="stat-sub">measured</span>
       </article>
       <article class="stat">
-        <span class="stat-label">Largest space</span>
-        <div class="stat-value-row"><strong class="stat-name" id="largestRoom">—</strong></div>
-        <span class="stat-sub" id="largestArea">no data</span>
+        <span class="stat-label">Net floor area</span>
+        <div class="stat-value-row"><strong id="netArea">0</strong></div>
+        <span class="stat-sub" id="netAreaFt">0.00 ft²</span>
       </article>
     </div>
-
     <div class="unit-bar">
       <span class="unit-label">Units</span>
       <div class="unit-btns" role="group" aria-label="Measurement units">
@@ -734,7 +505,6 @@
         <button type="button" data-unit="in" aria-pressed="false">in</button>
       </div>
     </div>
-
     <div class="export-bar">
       <span class="export-label">Property export</span>
       <div class="export-btns">
@@ -780,15 +550,12 @@
         <span class="sensor-dot" id="sensorDot"></span>
         <span id="sensorStatus">Checking sensors…</span>
       </div>
-
       <p class="trace-hint" id="traceHint">
         Walk the room holding your phone. Tap <b>Mark point</b> at each corner — DataHub turns the
         walked distances into the room's measurements.
       </p>
-
       <button type="button" class="btn btn-primary" id="enableSensors" hidden>Enable motion sensors</button>
       <button type="button" class="btn btn-primary" id="startTrace">Start tracing</button>
-
       <div id="traceActive" hidden>
         <div class="trace-metrics">
           <div class="metric"><span>Steps</span><strong id="tSteps">0</strong></div>
@@ -796,17 +563,13 @@
           <div class="metric"><span>Time</span><strong id="tTime">0:00</strong></div>
           <div class="metric"><span>Heading</span><strong id="tHead">—</strong></div>
         </div>
-
         <div class="trace-points" id="tracePoints" style="margin-top:12px"></div>
-
         <div class="trace-actions" style="margin-top:12px">
           <button type="button" class="btn btn-primary" id="markPoint">Mark point</button>
           <button type="button" class="btn btn-ghost" id="stopTrace">Stop</button>
         </div>
       </div>
-
       <div class="trace-result" id="traceResult" hidden aria-live="polite"></div>
-
       <div class="stride-row">
         <label for="strideInput">Stride length</label>
         <input type="number" id="strideInput" step="0.01" min="0.30" max="1.50" value="0.72">
@@ -820,6 +583,19 @@
         <span class="input-wrap input-wrap--plain">
           <input type="text" id="roomName" placeholder="e.g. Master bedroom" maxlength="60">
         </span>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label class="field-label" for="roomType">Room type</label>
+        <select class="plain-select" id="roomType">
+          <option value="living">Living / lounge</option>
+          <option value="bedroom">Bedroom</option>
+          <option value="kitchen">Kitchen</option>
+          <option value="bath">Bathroom / wet room</option>
+          <option value="circulation">Hall / circulation</option>
+          <option value="utility">Utility / storage</option>
+          <option value="other">Other</option>
+        </select>
       </div>
 
       <div class="field" style="margin-top:14px">
@@ -842,6 +618,32 @@
 
       <div id="shapeFields" style="display:grid;gap:12px;margin-top:14px"></div>
 
+      <!-- openings -->
+      <div class="field" style="margin-top:14px">
+        <span class="field-label">Openings</span>
+        <div id="openingsContainer" style="display:grid;gap:8px"></div>
+        <button type="button" class="btn btn-ghost" id="addDoorBtn" style="padding:8px 12px;font-size:12px;margin-top:6px">+ Add door</button>
+        <button type="button" class="btn btn-ghost" id="addWindowBtn" style="padding:8px 12px;font-size:12px;margin-top:6px">+ Add window</button>
+      </div>
+
+      <!-- nesting -->
+      <div class="field" style="margin-top:14px">
+        <label class="field-label" for="parentSelect">Contained in <em class="opt">optional</em></label>
+        <select class="plain-select" id="parentSelect">
+          <option value="">None — top-level room</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label class="field-label" for="positionSelect">Position inside parent</label>
+        <select class="plain-select" id="positionSelect">
+          <option value="center">Center</option>
+          <option value="top-left">Top left</option>
+          <option value="top-right">Top right</option>
+          <option value="bottom-left">Bottom left</option>
+          <option value="bottom-right">Bottom right</option>
+        </select>
+      </div>
+
       <div class="summary" id="summaryCard" aria-live="polite" style="margin-top:16px"></div>
 
       <div class="form-actions" style="margin-top:14px">
@@ -856,9 +658,7 @@
       <h2>Rooms</h2>
       <span class="hint" id="invCount">0</span>
     </div>
-
     <ul class="room-list" id="inventoryList"></ul>
-
     <div class="empty" id="emptyState">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/></svg>
       <strong>No rooms yet</strong>
@@ -867,9 +667,9 @@
   </section>
 </main>
 
-<footer class="wrap footer">DataHub · every measurement is stored locally in this browser</footer>
+<footer class="wrap footer">DataHub · architectural 2D plans, stored locally</footer>
 
-<!-- ============ ROOM SHEET MODAL ============ -->
+<!-- modals -->
 <div class="modal" id="sheetModal" hidden>
   <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Room sheet">
     <div class="modal-bar">
@@ -883,7 +683,6 @@
   </div>
 </div>
 
-<!-- ============ MOVE ROOM MODAL ============ -->
 <div class="modal" id="moveModal" hidden>
   <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-label="Move room">
     <div class="modal-bar">
@@ -897,7 +696,6 @@
   </div>
 </div>
 
-<!-- ============ PROPERTY FORM MODAL ============ -->
 <div class="modal" id="propFormModal" hidden>
   <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-labelledby="propFormTitle">
     <div class="modal-bar">
@@ -932,12 +730,10 @@
 (function () {
   'use strict';
 
-  /* ============================================================
-     CONSTANTS
-     ============================================================ */
   var STORAGE_KEY = 'datahub.v2';
   var V1_KEY = 'datahub.inventory.v1';
   var FT2 = 10.7639104167;
+  var WALL_T = 0.12; // metres
 
   var UNITS = {
     m:  { short: 'm',  area: 'm²',  factor: 1,            dec: 2, areaDec: 2 },
@@ -948,45 +744,41 @@
   };
 
   var SHAPES = {
-    rect: {
-      label: 'Rectangle',
-      fields: [
-        { key: 'length',   label: 'Length',            unit: 'len' },
-        { key: 'width',    label: 'Width',             unit: 'len' },
-        { key: 'diagonal', label: 'Measured diagonal', unit: 'len', optional: true }
-      ]
-    },
-    circle: {
-      label: 'Circle',
-      fields: [{ key: 'diameter', label: 'Diameter', unit: 'len' }]
-    },
-    triangle: {
-      label: 'Triangle',
-      fields: [
-        { key: 'a', label: 'Side A', unit: 'len' },
-        { key: 'b', label: 'Side B', unit: 'len' },
-        { key: 'c', label: 'Side C', unit: 'len' }
-      ]
-    }
+    rect: { label: 'Rectangle', fields: [
+      { key: 'length',   label: 'Length',            unit: 'len' },
+      { key: 'width',    label: 'Width',             unit: 'len' },
+      { key: 'diagonal', label: 'Measured diagonal', unit: 'len', optional: true }
+    ]},
+    circle: { label: 'Circle', fields: [{ key: 'diameter', label: 'Diameter', unit: 'len' }] },
+    triangle: { label: 'Triangle', fields: [
+      { key: 'a', label: 'Side A', unit: 'len' },
+      { key: 'b', label: 'Side B', unit: 'len' },
+      { key: 'c', label: 'Side C', unit: 'len' }
+    ]}
   };
 
-  /* ============================================================
-     HELPERS
-     ============================================================ */
+  var ROOM_COLORS = {
+    living:      { fill: '#fef3c7', wall: '#d97706' },
+    bedroom:     { fill: '#e0f2fe', wall: '#0284c7' },
+    kitchen:     { fill: '#fce7f3', wall: '#be185d' },
+    bath:        { fill: '#dbeafe', wall: '#2563eb' },
+    circulation: { fill: '#f1f5f9', wall: '#64748b' },
+    utility:     { fill: '#f3e8ff', wall: '#7e22ce' },
+    other:       { fill: '#f8fafc', wall: '#475569' }
+  };
+
+  /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
   function trimZeros(s) {
     if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
     return s;
   }
-
   function fmtNum(n, dec) {
     if (!isFinite(n)) return '—';
     var s = n.toFixed(dec);
@@ -995,44 +787,28 @@
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return parts.join('.');
   }
-
   function round(n, d) {
     d = (d === undefined) ? 3 : d;
     if (!Number.isFinite(n)) return 0;
     var p = Math.pow(10, d);
     return Math.round(n * p) / p;
   }
-
-  function uid() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function stamp() {
     var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
            '-' + p(d.getHours()) + p(d.getMinutes());
   }
-
   function dist2d(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-
   function formatTime(ms) {
     var s = Math.floor(ms / 1000);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
-
   function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function validRoom(r) { return r && r.id && r.shape && SHAPES[r.shape] && typeof r.area === 'number'; }
+  function validProperty(p) { return p && p.id && typeof p.name === 'string' && Array.isArray(p.rooms); }
 
-  function validRoom(r) {
-    return r && r.id && r.shape && SHAPES[r.shape] && typeof r.area === 'number';
-  }
-
-  function validProperty(p) {
-    return p && p.id && typeof p.name === 'string' && Array.isArray(p.rooms);
-  }
-
-  /* ============================================================
-     STATE
-     ============================================================ */
+  /* ---------- state ---------- */
   var state = {
     properties: [],
     currentPropertyId: null,
@@ -1047,9 +823,7 @@
 
   var els = {};
 
-  /* ============================================================
-     UNIT FORMATTERS
-     ============================================================ */
+  /* ---------- unit formatters ---------- */
   function fmtLen(m) {
     if (!isFinite(m)) return '—';
     var u = UNITS[state.unit];
@@ -1076,9 +850,7 @@
     return imperial ? fmtAreaIn(m2, 'm') : fmtAreaIn(m2, 'ft');
   }
 
-  /* ============================================================
-     GEOMETRY ENGINE (metres / m²)
-     ============================================================ */
+  /* ---------- geometry ---------- */
   function angleOpposite(a, b, c) {
     var cos = (b * b + c * c - a * a) / (2 * b * c);
     cos = Math.max(-1, Math.min(1, cos));
@@ -1126,7 +898,7 @@
           } else {
             status = 'warn';
             notes.push({ t: 'warn', text: 'Corner out of square — measured diagonal differs by ' +
-              fmtLen(diff) + ' (' + ((diff / diag) * 100).toFixed(2) + '%). Re-measure, or split the space into two triangles.' });
+              fmtLen(diff) + ' (' + ((diff / diag) * 100).toFixed(2) + '%).' });
           }
         } else {
           notes.push({ t: 'info', text: 'Optional: enter a measured diagonal to verify the 90° corners using Pythagoras.' });
@@ -1175,279 +947,437 @@
               fmtLen(hyp) + ' expected. Area triangulated with Heron\'s formula.' });
           }
         } else {
-          notes.push({ t: 'err', text: 'These sides cannot form a triangle — the triangle inequality fails (a + b must exceed c).' });
+          notes.push({ t: 'err', text: 'These sides cannot form a triangle — the triangle inequality fails.' });
         }
       } else {
         notes.push({ t: 'muted', text: 'Enter all three side lengths to triangulate the space.' });
       }
     }
-
     return { ok: ok, area: area, perimeter: perimeter, rows: rows, notes: notes, status: status };
   }
 
-  /* ============================================================
-     DIAGRAM BUILDER (SVG)
-     ============================================================ */
+  /* ---------- bounding boxes ---------- */
+  function getRoomBBox(room) {
+    var i = room.inputs || {};
+    if (room.shape === 'rect') return { w: i.length, h: i.width };
+    if (room.shape === 'circle') return { w: i.diameter, h: i.diameter };
+    var a = i.a, b = i.b, c = i.c;
+    var s = (a + b + c) / 2;
+    var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+    var longest = Math.max(a, b, c);
+    var height = 2 * area / longest;
+    return { w: longest, h: height };
+  }
+
+  function roomArea(room) { return room.area || 0; }
+
+  /* ---------- containment ---------- */
+  function bboxContains(parentBox, childBox, margin) {
+    margin = margin || 0.10;
+    return (childBox.w + 2 * margin <= parentBox.w) &&
+           (childBox.h + 2 * margin <= parentBox.h);
+  }
+
+  function buildContainmentTree(rooms) {
+    var map = {};
+    rooms.forEach(function (r) {
+      map[r.id] = Object.assign({}, r, { children: [] });
+    });
+    var list = Object.values(map);
+    var assigned = {};
+
+    list.forEach(function (r) {
+      if (r.parentId && map[r.parentId] && r.parentId !== r.id) {
+        map[r.parentId].children.push(r);
+        assigned[r.id] = true;
+      }
+    });
+
+    var roots = [];
+    list.forEach(function (r) {
+      if (assigned[r.id]) return;
+      var best = null;
+      list.forEach(function (other) {
+        if (other.id === r.id) return;
+        if (other.parentId === r.id) return;
+        if (bboxContains(getRoomBBox(other), getRoomBBox(r))) {
+          if (!best || roomArea(other) < roomArea(best)) best = other;
+        }
+      });
+      if (best) {
+        best.children.push(r);
+        assigned[r.id] = true;
+      } else {
+        roots.push(r);
+      }
+    });
+
+    list.forEach(function (r) {
+      if (!assigned[r.id] && roots.indexOf(r) === -1) roots.push(r);
+    });
+
+    return roots;
+  }
+
+  /* ---------- clip text ---------- */
   function clipText(str, n) {
     str = String(str == null ? '' : str);
     return str.length > n ? str.slice(0, n - 1) + '…' : str;
   }
+
+  /* ---------- SVG text helper ---------- */
   function svgText(x, y, str, cls, anchor, extra) {
     return '<text x="' + x + '" y="' + y + '" class="' + cls + '" text-anchor="' +
       (anchor || 'middle') + '"' + (extra || '') + '>' + esc(str) + '</text>';
   }
-  function placeholderSVG(name) {
-    return '<svg class="diag" viewBox="0 0 420 300" role="img" aria-label="Empty room diagram">' +
-      '<rect x="76" y="64" width="268" height="172" rx="12" fill="none" ' +
-      'stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 7"/>' +
-      svgText(210, 146, name, 'd-name') +
-      svgText(210, 172, 'Enter measurements', 'd-area') +
-    '</svg>';
-  }
 
-  function diagramSVG(room) {
-    var W = 420, H = 300;
-    var PADX = 76, PADY = 64;
-    var innerW = W - PADX * 2, innerH = H - PADY * 2;
+  /* ---------- architectural room renderer ---------- */
+  function renderRoomArchitectural(room, maxW, maxH) {
+    var bbox = getRoomBBox(room);
+    var aspect = bbox.w / bbox.h;
+    var w = maxW, h = maxW / aspect;
+    if (h > maxH) { h = maxH; w = maxH * aspect; }
 
-    var name = clipText((room.name || '').trim() || 'Room', 20);
-    var inputs = room.inputs || {};
-    var area = room.area, perimeter = room.perimeter;
-    var body = '';
+    var i = room.inputs || {};
+    var type = room.roomType || 'other';
+    var colors = ROOM_COLORS[type] || ROOM_COLORS.other;
+    var wallT = Math.min(WALL_T * (w / bbox.w), 8); // scaled wall thickness in px
+    var svg = '';
 
+    // ---- wall + floor shape ----
     if (room.shape === 'rect') {
-      var L = inputs.length, Wd = inputs.width;
-      if (!(L > 0 && Wd > 0)) return placeholderSVG(name);
-
-      var s = Math.min(innerW / L, innerH / Wd);
-      var rw = L * s, rh = Wd * s;
-      var x = (W - rw) / 2, y = (H - rh) / 2;
-      var cx = W / 2, cy = H / 2;
-
-      body += '<rect class="shape-fill" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) +
-              '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" rx="6"/>';
-      body += svgText(cx, cy + (rh >= 76 ? -4 : 6), name, 'd-name');
-      if (rh >= 76) body += svgText(cx, cy + 20, fmtArea(area), 'd-area');
-
-      var ly = y - 28;
-      body += '<line class="d-line" x1="' + x.toFixed(1) + '" y1="' + ly.toFixed(1) +
-              '" x2="' + (x + rw).toFixed(1) + '" y2="' + ly.toFixed(1) + '"/>';
-      body += '<line class="d-line" x1="' + x.toFixed(1) + '" y1="' + (ly - 5).toFixed(1) +
-              '" x2="' + x.toFixed(1) + '" y2="' + (ly + 5).toFixed(1) + '"/>';
-      body += '<line class="d-line" x1="' + (x + rw).toFixed(1) + '" y1="' + (ly - 5).toFixed(1) +
-              '" x2="' + (x + rw).toFixed(1) + '" y2="' + (ly + 5).toFixed(1) + '"/>';
-      body += svgText(cx, ly - 9, fmtLen(L), 'd-dim');
-
-      var lx = x - 28;
-      body += '<line class="d-line" x1="' + lx.toFixed(1) + '" y1="' + y.toFixed(1) +
-              '" x2="' + lx.toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
-      body += '<line class="d-line" x1="' + (lx - 5).toFixed(1) + '" y1="' + y.toFixed(1) +
-              '" x2="' + (lx + 5).toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
-      body += '<line class="d-line" x1="' + (lx - 5).toFixed(1) + '" y1="' + (y + rh).toFixed(1) +
-              '" x2="' + (lx + 5).toFixed(1) + '" y2="' + (y + rh).toFixed(1) + '"/>';
-      body += svgText(lx - 9, y + rh / 2, fmtLen(Wd), 'd-dim', 'middle',
-        ' transform="rotate(-90 ' + (lx - 9).toFixed(1) + ' ' + (y + rh / 2).toFixed(1) + ')"');
+      var L = i.length, Wd = i.width;
+      if (!(L > 0 && Wd > 0)) return { w: 80, h: 60, svg: '<text x="0" y="30" font-size="10" fill="#94a3b8">No size</text>' };
+      var rw = w, rh = h;
+      // outer wall
+      svg += '<rect x="0" y="0" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) +
+             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" rx="3"/>';
+      // inner floor
+      var t = wallT;
+      svg += '<rect x="' + t.toFixed(1) + '" y="' + t.toFixed(1) +
+             '" width="' + (rw - 2*t).toFixed(1) + '" height="' + (rh - 2*t).toFixed(1) +
+             '" fill="' + colors.fill + '" stroke="none" rx="1"/>';
     } else if (room.shape === 'circle') {
-      var d = inputs.diameter;
-      if (!(d > 0)) return placeholderSVG(name);
-
-      var size = Math.min(W - 2 * 86, H - 2 * 78);
-      var s2 = size / d;
-      var R = (d / 2) * s2;
-      var cx2 = W / 2, cy2 = H / 2;
-
-      body += '<circle class="shape-fill" cx="' + cx2 + '" cy="' + cy2 + '" r="' + R.toFixed(1) + '"/>';
-      body += svgText(cx2, cy2 - 4, name, 'd-name');
-      body += svgText(cx2, cy2 + 20, fmtArea(area), 'd-area');
-      body += svgText(cx2, cy2 - R - 18, '⌀ ' + fmtLen(d), 'd-dim');
-      if (isFinite(perimeter)) {
-        body += svgText(cx2, cy2 + R + 28, 'circumference ' + fmtLen(perimeter), 'd-area');
+      var d = i.diameter;
+      if (!(d > 0)) return { w: 80, h: 60, svg: '<text x="0" y="30" font-size="10" fill="#94a3b8">No size</text>' };
+      var R = Math.min(w, h) / 2;
+      svg += '<circle cx="' + (w/2).toFixed(1) + '" cy="' + (h/2).toFixed(1) + '" r="' + R.toFixed(1) +
+             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>';
+      var rInner = R - wallT;
+      if (rInner > 0) {
+        svg += '<circle cx="' + (w/2).toFixed(1) + '" cy="' + (h/2).toFixed(1) + '" r="' + rInner.toFixed(1) +
+               '" fill="' + colors.fill + '" stroke="none"/>';
       }
     } else {
-      var a = inputs.a, b = inputs.b, c = inputs.c;
-      var valid = a > 0 && b > 0 && c > 0 && a + b > c && a + c > b && b + c > a;
-      if (!valid) return placeholderSVG(name);
-
+      // triangle
+      var a = i.a, b = i.b, c = i.c;
+      var s = (a + b + c) / 2;
+      var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+      var longest = Math.max(a, b, c);
+      var triH = 2 * area / longest;
       var px = (b * b + c * c - a * a) / (2 * c);
       var py2 = b * b - px * px;
-      if (!(py2 > 0)) return placeholderSVG(name);
-      var py = Math.sqrt(py2);
-
-      var minX = Math.min(0, px, c), maxX = Math.max(0, px, c);
-      var maxY = Math.max(0, py);
-      var bw = Math.max(maxX - minX, 1e-6), bh = Math.max(maxY, 1e-6);
-
-      var s3 = Math.min(innerW / bw, innerH / bh);
-      var ox = (W - bw * s3) / 2, oy = (H - bh * s3) / 2;
-      function TX(v) { return ox + (v - minX) * s3; }
-      function TY(v) { return oy + (maxY - v) * s3; }
-
-      var A = { x: TX(0), y: TY(0) };
-      var B = { x: TX(c), y: TY(0) };
-      var C = { x: TX(px), y: TY(py) };
-
-      body += '<polygon class="shape-fill" points="' +
-        A.x.toFixed(1) + ',' + A.y.toFixed(1) + ' ' +
-        B.x.toFixed(1) + ',' + B.y.toFixed(1) + ' ' +
-        C.x.toFixed(1) + ',' + C.y.toFixed(1) + '"/>';
-
+      var py = py2 > 0 ? Math.sqrt(py2) : 0;
+      var sx = w / Math.max(longest, 1e-6);
+      var sy = h / Math.max(py, 1e-6);
+      var A = { x: 0, y: h };
+      var B = { x: w, y: h };
+      var C = { x: px * sx, y: h - py * sy };
+      svg += '<polygon points="' + A.x.toFixed(1) + ',' + A.y.toFixed(1) + ' ' +
+             B.x.toFixed(1) + ',' + B.y.toFixed(1) + ' ' +
+             C.x.toFixed(1) + ',' + C.y.toFixed(1) +
+             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>';
+      // inner triangle (simplified: scale towards centroid)
       var G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
-
-      function sideLabel(P, Q, text) {
-        var mx = (P.x + Q.x) / 2, my = (P.y + Q.y) / 2;
-        var dx = mx - G.x, dy = my - G.y;
+      function shrink(P) {
+        var dx = P.x - G.x, dy = P.y - G.y;
         var len = Math.hypot(dx, dy) || 1;
-        var tx = mx + dx / len * 20;
-        var ty = my + dy / len * 20;
-        return svgText(tx.toFixed(1), (ty + 4).toFixed(1), text, 'd-dim');
+        return { x: P.x - dx / len * wallT, y: P.y - dy / len * wallT };
       }
-
-      body += sideLabel(B, C, fmtLen(a));
-      body += sideLabel(C, A, fmtLen(b));
-      body += sideLabel(A, B, fmtLen(c));
-      body += svgText(G.x.toFixed(1), (G.y - 4).toFixed(1), name, 'd-name');
-      body += svgText(G.x.toFixed(1), (G.y + 18).toFixed(1), fmtArea(area), 'd-area');
+      var A2 = shrink(A), B2 = shrink(B), C2 = shrink(C);
+      svg += '<polygon points="' + A2.x.toFixed(1) + ',' + A2.y.toFixed(1) + ' ' +
+             B2.x.toFixed(1) + ',' + B2.y.toFixed(1) + ' ' +
+             C2.x.toFixed(1) + ',' + C2.y.toFixed(1) +
+             '" fill="' + colors.fill + '" stroke="none"/>';
     }
 
-    return '<svg class="diag" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' +
-      esc('Room diagram: ' + name) + '">' + body + '</svg>';
-  }
+    // ---- door / window openings ----
+    (room.openings || []).forEach(function (op) {
+      if (op.type === 'door') {
+        svg += drawDoor(op, w, h, bbox);
+      } else if (op.type === 'window') {
+        svg += drawWindow(op, w, h, bbox);
+      }
+    });
 
-  /* ============================================================
-     CURRENT PROPERTY HELPERS
-     ============================================================ */
-  function currentProperty() {
-    return state.properties.find(function (p) { return p.id === state.currentPropertyId; }) || null;
-  }
-  function currentRooms() {
-    var p = currentProperty();
-    return (p && p.rooms) || [];
-  }
+    // ---- fixtures ----
+    (room.fixtures || []).forEach(function (fx) {
+      svg += drawFixture(fx, w, h, bbox);
+    });
 
-  /* ============================================================
-     FORM RENDERING
-     ============================================================ */
-  function renderFields() {
-    var cfg = SHAPES[state.shape];
-    var u = UNITS[state.unit];
-    var draft = state.draft[state.shape] || {};
+    // ---- labels ----
+    var label = clipText(room.name || 'Room', 22);
+    var areaLabel = fmtArea(room.area);
+    svg += '<text x="' + (w/2).toFixed(1) + '" y="' + (h/2 - 4).toFixed(1) +
+           '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" font-family="inherit">' +
+           esc(label) + '</text>';
+    if (h > 44) {
+      svg += '<text x="' + (w/2).toFixed(1) + '" y="' + (h/2 + 12).toFixed(1) +
+             '" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b" font-family="inherit">' +
+             esc(areaLabel) + '</text>';
+    }
 
-    els.fields.innerHTML = cfg.fields.map(function (f) {
-      var metres = draft[f.key];
-      var display = (isFinite(metres) && metres > 0)
-        ? trimZeros((metres * u.factor).toFixed(u.dec))
-        : '';
+    // ---- children ----
+    var children = (room.children || []).slice();
+    if (children.length) {
+      children.sort(function (a, b) { return roomArea(b) - roomArea(a); });
+      var pad = Math.min(w, h) * 0.10;
+      var innerW = w - 2 * pad;
+      var innerH = h - 2 * pad;
+      var cols = Math.ceil(Math.sqrt(children.length));
+      var rows = Math.ceil(children.length / cols);
+      var cellW = innerW / cols;
+      var cellH = innerH / rows;
+      var childMaxW = Math.max(cellW * 0.85, 10);
+      var childMaxH = Math.max(cellH * 0.85, 10);
 
-      return '<label class="field">' +
-        '<span class="field-label">' + esc(f.label) +
-          (f.optional ? ' <em class="opt">optional</em>' : '') +
-        '</span>' +
-        '<span class="input-wrap">' +
-          '<input type="text" inputmode="decimal" ' +
-                 'data-key="' + f.key + '" placeholder="0.00" value="' + esc(display) + '">' +
-          '<span class="unit">' + esc(u.short) + '</span>' +
-        '</span>' +
-      '</label>';
-    }).join('');
-
-    $$('input[data-key]', els.fields).forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        var key = inp.dataset.key;
-        var raw = inp.value.replace(/,/g, '').trim();
-        if (raw === '') {
-          state.draft[state.shape][key] = NaN;
-        } else {
-          var v = parseFloat(raw);
-          state.draft[state.shape][key] = isFinite(v) ? v / u.factor : NaN;
-        }
-        updateSummary();
+      children.forEach(function (child, idx) {
+        var cl = renderRoomArchitectural(child, childMaxW, childMaxH);
+        var col = idx % cols;
+        var row = Math.floor(idx / cols);
+        var cx = pad + col * cellW + (cellW - cl.w) / 2;
+        var cy = pad + row * cellH + (cellH - cl.h) / 2;
+        svg += '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' + cl.svg + '</g>';
       });
-    });
-
-    updateSummary();
-  }
-
-  function setFieldValue(key, metres) {
-    state.draft[state.shape][key] = isFinite(metres) ? metres : NaN;
-    var inp = els.fields.querySelector('input[data-key="' + key + '"]');
-    if (inp) {
-      var u = UNITS[state.unit];
-      inp.value = isFinite(metres) ? trimZeros((metres * u.factor).toFixed(u.dec)) : '';
     }
+
+    return { w: w, h: h, svg: svg };
   }
 
-  function setShape(shape) {
-    if (!SHAPES[shape]) return;
-    if (trace.active) stopTrace(true);
-    if (state.shape !== shape) resetTraceState();
-    state.shape = shape;
-    if (!state.draft[shape]) state.draft[shape] = {};
-    $$('.shape', els.shapePicker).forEach(function (b) {
-      b.setAttribute('aria-checked', String(b.dataset.shape === shape));
-    });
-    renderFields();
-    updateTraceHint();
-  }
+  /* ---------- door ---------- */
+  function drawDoor(op, w, h, bbox) {
+    var wall = op.wall || 'bottom';
+    var offset = op.offset || 1.0;
+    var width = op.width || 0.9;
+    var swing = op.swing || 'in-left';
+    var scaleX = w / bbox.w;
+    var scaleY = h / bbox.h;
+    var pxWidth = width * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
+    var pxOffset = offset * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
+    var t = WALL_T * scaleX;
+    var s = '';
 
-  /* ============================================================
-     LIVE SUMMARY
-     ============================================================ */
-  function updateSummary() {
-    renderSummary(compute());
-  }
-
-  function renderSummary(res) {
-    var u = UNITS[state.unit];
-    var shapeLabel = SHAPES[state.shape].label;
-
-    var diagram = diagramSVG({
-      name: els.name.value.trim() || shapeLabel,
-      shape: state.shape,
-      inputs: readValues(),
-      area: res.area,
-      perimeter: res.perimeter
-    });
-
-    els.summary.classList.toggle('is-valid', !!res.ok);
-
-    var html = '' +
-      '<div class="summary-head">' +
-        '<span class="summary-title">Live summary</span>' +
-        '<span class="chip chip--' + state.shape + '">' + shapeLabel + '</span>' +
-      '</div>' +
-      '<div class="summary-diagram">' + diagram + '</div>' +
-      '<div class="summary-area">' +
-        '<strong>' + (res.ok ? fmtNum(res.area * u.factor * u.factor, u.areaDec) : '—') + '</strong>' +
-        '<span>' + u.area + '</span>' +
-        (res.ok ? '<em>≈ ' + secondaryArea(res.area) + '</em>' : '') +
-      '</div>';
-
-    if (res.rows.length) {
-      html += '<dl class="summary-rows">' + res.rows.map(function (row) {
-        return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
-      }).join('') + '</dl>';
+    if (wall === 'bottom') {
+      var x1 = pxOffset, x2 = pxOffset + pxWidth;
+      var y = h;
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + (y - t).toFixed(1) +
+           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
+           '" fill="' + '#fff' + '" stroke="none"/>';
+      s += '<path d="M' + x1.toFixed(1) + ',' + y.toFixed(1) +
+           ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
+           ' 0 0,0 ' + x2.toFixed(1) + ',' + y.toFixed(1) +
+           '" class="door-swing"/>';
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + y.toFixed(1) +
+           '" x2="' + x1.toFixed(1) + '" y2="' + (y - pxWidth).toFixed(1) +
+           '" class="door-leaf"/>';
+    } else if (wall === 'top') {
+      var x1t = pxOffset, x2t = pxOffset + pxWidth;
+      s += '<rect x="' + x1t.toFixed(1) + '" y="0" width="' + pxWidth.toFixed(1) +
+           '" height="' + t.toFixed(1) + '" fill="#fff" stroke="none"/>';
+      s += '<path d="M' + x1t.toFixed(1) + ',0 A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
+           ' 0 0,1 ' + x2t.toFixed(1) + ',0" class="door-swing"/>';
+      s += '<line x1="' + x1t.toFixed(1) + '" y1="0" x2="' + x1t.toFixed(1) +
+           '" y2="' + pxWidth.toFixed(1) + '" class="door-leaf"/>';
+    } else if (wall === 'left') {
+      var y1l = pxOffset, y2l = pxOffset + pxWidth;
+      s += '<rect x="0" y="' + y1l.toFixed(1) + '" width="' + t.toFixed(1) +
+           '" height="' + pxWidth.toFixed(1) + '" fill="#fff" stroke="none"/>';
+      s += '<path d="M0,' + y1l.toFixed(1) + ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
+           ' 0 0,0 0,' + y2l.toFixed(1) + '" class="door-swing"/>';
+      s += '<line x1="0" y1="' + y1l.toFixed(1) + '" x2="' + pxWidth.toFixed(1) +
+           '" y2="' + y1l.toFixed(1) + '" class="door-leaf"/>';
+    } else {
+      var y1r = pxOffset, y2r = pxOffset + pxWidth;
+      var xr = w;
+      s += '<rect x="' + (xr - t).toFixed(1) + '" y="' + y1r.toFixed(1) +
+           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
+           '" fill="#fff" stroke="none"/>';
+      s += '<path d="M' + xr.toFixed(1) + ',' + y1r.toFixed(1) +
+           ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
+           ' 0 0,1 ' + xr.toFixed(1) + ',' + y2r.toFixed(1) +
+           '" class="door-swing"/>';
+      s += '<line x1="' + xr.toFixed(1) + '" y1="' + y1r.toFixed(1) +
+           '" x2="' + (xr - pxWidth).toFixed(1) + '" y2="' + y1r.toFixed(1) +
+           '" class="door-leaf"/>';
     }
-    if (res.notes.length) {
-      html += '<ul class="notes">' + res.notes.map(function (n) {
-        return '<li class="note note--' + n.t + '">' + esc(n.text) + '</li>';
-      }).join('') + '</ul>';
-    }
-    els.summary.innerHTML = html;
+    return s;
   }
 
-  /* ============================================================
-     RENDER: PROPERTIES LIST (PORTFOLIO)
-     ============================================================ */
+  /* ---------- window ---------- */
+  function drawWindow(op, w, h, bbox) {
+    var wall = op.wall || 'top';
+    var offset = op.offset || 1.0;
+    var width = op.width || 1.2;
+    var scaleX = w / bbox.w;
+    var scaleY = h / bbox.h;
+    var pxWidth = width * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
+    var pxOffset = offset * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
+    var t = WALL_T * scaleX;
+    var s = '';
+
+    if (wall === 'top' || wall === 'bottom') {
+      var y = wall === 'top' ? 0 : h - t;
+      var x1 = pxOffset, x2 = pxOffset + pxWidth;
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + y.toFixed(1) +
+           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
+           '" fill="#fff" stroke="none"/>';
+      // double-line glazing
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + (y + t * 0.3).toFixed(1) +
+           '" x2="' + x2.toFixed(1) + '" y2="' + (y + t * 0.3).toFixed(1) +
+           '" class="window-glass"/>';
+      s += '<line x1="' + x1.toFixed(1) + '" y1="' + (y + t * 0.7).toFixed(1) +
+           '" x2="' + x2.toFixed(1) + '" y2="' + (y + t * 0.7).toFixed(1) +
+           '" class="window-glass"/>';
+      // frame
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + y.toFixed(1) +
+           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
+           '" fill="none" class="window-frame"/>';
+    } else {
+      var x = wall === 'left' ? 0 : w - t;
+      var y1 = pxOffset, y2 = pxOffset + pxWidth;
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
+           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
+           '" fill="#fff" stroke="none"/>';
+      s += '<line x1="' + (x + t * 0.3).toFixed(1) + '" y1="' + y1.toFixed(1) +
+           '" x2="' + (x + t * 0.3).toFixed(1) + '" y2="' + y2.toFixed(1) +
+           '" class="window-glass"/>';
+      s += '<line x1="' + (x + t * 0.7).toFixed(1) + '" y1="' + y1.toFixed(1) +
+           '" x2="' + (x + t * 0.7).toFixed(1) + '" y2="' + y2.toFixed(1) +
+           '" class="window-glass"/>';
+      s += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
+           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
+           '" fill="none" class="window-frame"/>';
+    }
+    return s;
+  }
+
+  /* ---------- fixtures ---------- */
+  function drawFixture(fx, w, h, bbox) {
+    var type = fx.type || 'toilet';
+    var wall = fx.wall || 'bottom';
+    var offset = fx.offset || 0.8;
+    var scaleX = w / bbox.w;
+    var scaleY = h / bbox.h;
+    var s = '';
+
+    // Position helper
+    var cx, cy;
+    if (wall === 'bottom') { cx = offset * scaleX; cy = h - 18; }
+    else if (wall === 'top') { cx = offset * scaleX; cy = 18; }
+    else if (wall === 'left') { cx = 18; cy = offset * scaleY; }
+    else { cx = w - 18; cy = offset * scaleY; }
+
+    var g = '<g class="fixture" transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">';
+
+    if (type === 'toilet') {
+      g += '<rect x="-7" y="-12" width="14" height="18" rx="3"/>';
+      g += '<circle cx="0" cy="-16" r="5" fill="#fff"/>';
+    } else if (type === 'sink') {
+      g += '<rect x="-8" y="-6" width="16" height="12" rx="2"/>';
+      g += '<ellipse cx="0" cy="0" rx="5" ry="4" fill="#fff"/>';
+    } else if (type === 'bath') {
+      g += '<rect x="-14" y="-8" width="28" height="16" rx="4"/>';
+      g += '<ellipse cx="-6" cy="0" rx="4" ry="3" fill="#fff"/>';
+    } else if (type === 'bed') {
+      g += '<rect x="-14" y="-20" width="28" height="30" rx="3"/>';
+      g += '<line x1="-12" y1="-14" x2="12" y2="-14" stroke="#334155" stroke-width="1"/>';
+    } else if (type === 'sofa') {
+      g += '<rect x="-16" y="-8" width="32" height="16" rx="4"/>';
+      g += '<rect x="-12" y="-4" width="24" height="8" rx="2" fill="#fff"/>';
+    } else if (type === 'table') {
+      g += '<rect x="-12" y="-8" width="24" height="16" rx="3"/>';
+      g += '<line x1="-8" y1="-4" x2="8" y2="-4" stroke="#334155" stroke-width="1"/>';
+    }
+    g += '</g>';
+    return g;
+  }
+
+  /* ---------- composite property plan ---------- */
+  function buildPropertyPlanSVG(property) {
+    var rooms = property.rooms || [];
+    if (!rooms.length) return '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 0">No rooms to display</p>';
+
+    var roots = buildContainmentTree(rooms);
+    if (!roots.length) return '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 0">No rooms to display</p>';
+
+    var maxW = 260, maxH = 200;
+    var layouts = roots.map(function (r) { return renderRoomArchitectural(r, maxW, maxH); });
+    var spacing = 18;
+    var totalW = layouts.reduce(function (s, l) { return s + l.w + spacing; }, 0) - spacing;
+    var maxLayoutH = Math.max.apply(null, layouts.map(function (l) { return l.h; }));
+    var padding = 20;
+    var vbW = Math.max(totalW + 2 * padding, 300);
+    var vbH = Math.max(maxLayoutH + 2 * padding, 200);
+
+    var svg = '<svg class="diag" viewBox="0 0 ' + vbW + ' ' + vbH + '" role="img" aria-label="Property floor plan">';
+    var x = padding;
+    layouts.forEach(function (l) {
+      svg += '<g transform="translate(' + x + ',' + ((vbH - l.h) / 2).toFixed(1) + ')">' + l.svg + '</g>';
+      x += l.w + spacing;
+    });
+    svg += '</svg>';
+    return svg;
+  }
+
+  /* ---------- export SVG / PNG ---------- */
+  function exportPlanSVG() {
+    var prop = currentProperty();
+    if (!prop) return;
+    var svgContent = buildPropertyPlanSVG(prop);
+    // wrap in a standalone SVG
+    var wrapper = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">' +
+      '<style>text{font-family:Arial,sans-serif}</style>' + svgContent + '</svg>';
+    download(wrapper, 'datahub-plan-' + stamp() + '.svg', 'image/svg+xml');
+    toast('Plan exported as SVG', 'ok');
+  }
+
+  function exportPlanPNG() {
+    var prop = currentProperty();
+    if (!prop) return;
+    var svgContent = buildPropertyPlanSVG(prop);
+    var wrapper = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">' +
+      '<style>text{font-family:Arial,sans-serif}</style>' + svgContent + '</svg>';
+    var blob = new Blob([wrapper], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var canvas = document.createElement('canvas');
+      canvas.width = 1000; canvas.height = 600;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 1000, 600);
+      ctx.drawImage(img, 0, 0);
+      canvas.toBlob(function (pngBlob) {
+        var pngUrl = URL.createObjectURL(pngBlob);
+        var a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'datahub-plan-' + stamp() + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(pngUrl); URL.revokeObjectURL(url); }, 1500);
+        toast('Plan exported as PNG', 'ok');
+      });
+    };
+    img.onerror = function () { toast('PNG export failed', 'err'); };
+    img.src = url;
+  }
+
+  /* ---------- render: properties list ---------- */
   function renderPropertiesList() {
     var u = UNITS[state.unit];
     var totalArea = 0, totalRooms = 0;
     state.properties.forEach(function (p) {
-      (p.rooms || []).forEach(function (r) {
-        totalArea += r.area;
-        totalRooms++;
-      });
+      (p.rooms || []).forEach(function (r) { totalArea += r.area; totalRooms++; });
     });
-
     els.portfolioArea.textContent = fmtNum(totalArea * u.factor * u.factor, u.areaDec);
     els.portfolioAreaUnit.textContent = u.area;
     els.portfolioAreaFt.textContent = secondaryArea(totalArea);
@@ -1463,7 +1393,9 @@
 
     els.propertyList.innerHTML = state.properties.map(function (p) {
       var rooms = p.rooms || [];
-      var area = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+      var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+      var roots = buildContainmentTree(rooms);
+      var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
 
       return '<li class="property-card" data-id="' + p.id + '">' +
         '<div class="prop-body" role="button" tabindex="0">' +
@@ -1473,7 +1405,8 @@
           '</div>' +
           '<div class="prop-stats">' +
             '<div><span>Rooms</span><strong>' + rooms.length + '</strong></div>' +
-            '<div><span>Area</span><strong>' + fmtNum(area * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
+            '<div><span>Gross</span><strong>' + fmtNum(gross * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
+            '<div><span>Net</span><strong>' + fmtNum(net * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
           '</div>' +
         '</div>' +
         '<div class="prop-actions">' +
@@ -1484,58 +1417,79 @@
     }).join('');
   }
 
-  /* ============================================================
-     RENDER: PROPERTY DETAIL
-     ============================================================ */
+  /* ---------- render: property detail ---------- */
   function renderPropertyDetail() {
     var p = currentProperty();
     if (!p) { showScreen('properties'); return; }
 
     var u = UNITS[state.unit];
     var rooms = p.rooms || [];
-    var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+    var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+    var roots = buildContainmentTree(rooms);
+    var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
 
-    els.totalArea.textContent = fmtNum(total * u.factor * u.factor, u.areaDec);
+    els.totalArea.textContent = fmtNum(gross * u.factor * u.factor, u.areaDec);
     els.totalAreaUnit.textContent = u.area;
-    els.totalAreaFt.textContent = secondaryArea(total);
+    els.totalAreaFt.textContent = secondaryArea(gross);
     els.roomCount.textContent = rooms.length;
+    els.netArea.textContent = fmtNum(net * u.factor * u.factor, u.areaDec);
+    els.netAreaFt.textContent = secondaryArea(net);
 
-    if (rooms.length) {
-      var big = rooms.reduce(function (a, b) { return b.area > a.area ? b : a; });
-      els.largestRoom.textContent = big.name;
-      els.largestRoom.title = big.name;
-      els.largestArea.textContent = fmtArea(big.area) + ' · ' + SHAPES[big.shape].label;
-    } else {
-      els.largestRoom.textContent = '—';
-      els.largestRoom.title = '';
-      els.largestArea.textContent = 'no data';
+    // Floor plan
+    if (els.planWrap) {
+      if (rooms.length) {
+        els.planWrap.innerHTML = buildPropertyPlanSVG(p) +
+          '<p class="plan-note">Walls are drawn with thickness. Doors and windows are cut into walls. ' +
+          'Nested rooms sit inside their parent footprint.</p>' +
+          '<div class="plan-legend">' +
+            '<span><i style="background:#e2e8f0;border:2px solid #334155"></i>Wall</span>' +
+            '<span><i style="background:#f8fafc;border:1px dashed #94a3b8"></i>Floor</span>' +
+          '</div>';
+      } else {
+        els.planWrap.innerHTML = '<p class="plan-note">Add rooms to see the floor plan.</p>';
+      }
+    }
+
+    // Plan export buttons
+    var planToolbar = $('#planToolbar');
+    if (planToolbar) {
+      planToolbar.innerHTML = '<button type="button" class="btn-export" id="exportPlanSVG">Export SVG</button>' +
+                              '<button type="button" class="btn-export" id="exportPlanPNG">Export PNG</button>';
+      $('#exportPlanSVG').addEventListener('click', exportPlanSVG);
+      $('#exportPlanPNG').addEventListener('click', exportPlanPNG);
     }
 
     renderInventoryList();
+    populateParentSelect();
   }
 
   function renderInventoryList() {
     var rooms = currentRooms();
     els.invCount.textContent = rooms.length;
-
-    if (!rooms.length) {
-      els.list.innerHTML = '';
-      els.empty.hidden = false;
-      return;
-    }
+    if (!rooms.length) { els.list.innerHTML = ''; els.empty.hidden = false; return; }
     els.empty.hidden = true;
+
+    var tree = buildContainmentTree(rooms);
+    var depthMap = {};
+    function walk(nodes, d) {
+      nodes.forEach(function (n) { depthMap[n.id] = d; walk(n.children || [], d + 1); });
+    }
+    walk(tree, 0);
 
     els.list.innerHTML = rooms.map(function (r) {
       var shape = SHAPES[r.shape];
-      var flag = r.status === 'warn'
-        ? '<span class="flag" title="Not square">!</span>' : '';
+      var flag = r.status === 'warn' ? '<span class="flag" title="Not square">!</span>' : '';
+      var depth = depthMap[r.id] || 0;
+      var indent = depth > 0 ? ' style="padding-left:' + (depth * 14) + 'px"' : '';
+      var childCount = rooms.filter(function (x) { return x.parentId === r.id; }).length;
+      var childBadge = childCount ? ' <span class="chip" style="background:#f0f9ff;color:#1e40af;border-color:#bae6fd">+' + childCount + '</span>' : '';
 
-      return '<li class="room" data-id="' + r.id + '">' +
+      return '<li class="room" data-id="' + r.id + '"' + indent + '>' +
         '<div class="room-info">' +
           '<div class="room-title">' +
             '<h3>' + esc(r.name) + '</h3>' +
             '<span class="chip chip--' + r.shape + '">' + shape.label + '</span>' +
-            flag +
+            flag + childBadge +
           '</div>' +
           '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
         '</div>' +
@@ -1560,28 +1514,32 @@
       if (i.diagonal > 0) base += ' · diag ' + fmtLen(i.diagonal);
       return base;
     }
-    if (room.shape === 'circle') {
-      return '⌀ ' + fmtLen(i.diameter) + ' · circumference ' + fmtLen(room.perimeter);
-    }
+    if (room.shape === 'circle') return '⌀ ' + fmtLen(i.diameter) + ' · circumference ' + fmtLen(room.perimeter);
     return fmtLen(i.a) + ' / ' + fmtLen(i.b) + ' / ' + fmtLen(i.c);
   }
 
-  function statusText(room) {
-    if (room.status === 'ok') return 'Right angle verified';
-    if (room.status === 'warn') return 'Not square / triangulated';
-    return '—';
+  /* ---------- parent select ---------- */
+  function populateParentSelect() {
+    if (!els.parentSelect) return;
+    var rooms = currentRooms();
+    var editing = state.editingRoomId;
+    var opts = ['<option value="">None — top-level room</option>'];
+    rooms.forEach(function (r) {
+      if (r.id === editing) return;
+      opts.push('<option value="' + r.id + '">' + esc(r.name) + ' (' + SHAPES[r.shape].label + ')</option>');
+    });
+    els.parentSelect.innerHTML = opts.join('');
+    if (state.draftParentId) els.parentSelect.value = state.draftParentId;
   }
 
-  /* ============================================================
-     NAVIGATION
-     ============================================================ */
+  /* ---------- screens ---------- */
   function showScreen(name) {
     if (name === 'properties') {
       els.screenProperties.hidden = false;
       els.screenProperty.hidden = true;
       els.backBtn.hidden = true;
       els.topTitle.textContent = 'DataHub';
-      els.topSub.textContent = 'Real estate valuation';
+      els.topSub.textContent = 'Architectural valuation';
     } else if (name === 'property') {
       var p = currentProperty();
       if (!p) return showScreen('properties');
@@ -1611,30 +1569,24 @@
     renderPropertiesList();
   }
 
-  /* ============================================================
-     PERSISTENCE + MIGRATION
-     ============================================================ */
+  /* ---------- persistence ---------- */
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.properties)) {
-          state.properties = parsed.properties
-            .filter(validProperty)
-            .map(function (p) {
-              p.rooms = (p.rooms || []).filter(validRoom);
-              return p;
-            });
+          state.properties = parsed.properties.filter(validProperty).map(function (p) {
+            p.rooms = (p.rooms || []).filter(validRoom);
+            return p;
+          });
           state.unit = UNITS[parsed.unit] ? parsed.unit : 'm';
           state.stride = typeof parsed.stride === 'number' ? parsed.stride : 0.72;
           return;
         }
       }
       tryMigrateV1();
-    } catch (err) {
-      state.properties = [];
-    }
+    } catch (err) { state.properties = []; }
   }
 
   function tryMigrateV1() {
@@ -1645,15 +1597,9 @@
       if (!Array.isArray(rooms) || !rooms.length) return;
       var cleaned = rooms.filter(validRoom);
       if (!cleaned.length) return;
-
       var now = new Date().toISOString();
       state.properties = [{
-        id: uid(),
-        name: 'Imported survey',
-        address: '',
-        createdAt: now,
-        updatedAt: now,
-        rooms: cleaned
+        id: uid(), name: 'Imported survey', address: '', createdAt: now, updatedAt: now, rooms: cleaned
       }];
       persist();
       setTimeout(function () {
@@ -1665,9 +1611,7 @@
   function persist() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        properties: state.properties,
-        unit: state.unit,
-        stride: state.stride
+        properties: state.properties, unit: state.unit, stride: state.stride
       }));
       els.savePill.textContent = 'Local · saved';
       els.savePill.classList.remove('is-busy');
@@ -1677,9 +1621,7 @@
     }
   }
 
-  /* ============================================================
-     PROPERTY CRUD
-     ============================================================ */
+  /* ---------- property CRUD ---------- */
   function openPropertyForm(id) {
     state.editingPropertyId = id || null;
     var p = id ? state.properties.find(function (pr) { return pr.id === id; }) : null;
@@ -1691,143 +1633,81 @@
     document.body.style.overflow = 'hidden';
     setTimeout(function () { els.propName.focus(); }, 80);
   }
-
   function closePropertyForm() {
     els.propFormModal.hidden = true;
     document.body.style.overflow = '';
     state.editingPropertyId = null;
   }
-
   function submitPropertyForm(e) {
     e.preventDefault();
     var name = els.propName.value.trim();
     var address = els.propAddress.value.trim();
-    if (!name) {
-      toast('Property name is required', 'warn');
-      els.propName.focus();
-      return;
-    }
+    if (!name) { toast('Property name is required', 'warn'); els.propName.focus(); return; }
     var now = new Date().toISOString();
-
     if (state.editingPropertyId) {
       var p = state.properties.find(function (pr) { return pr.id === state.editingPropertyId; });
-      if (p) {
-        p.name = name;
-        p.address = address;
-        p.updatedAt = now;
-      }
-      closePropertyForm();
-      persist();
-      renderPropertiesList();
-      if (currentProperty()) {
-        els.topTitle.textContent = name;
-        els.topSub.textContent = address || 'Property survey';
-      }
+      if (p) { p.name = name; p.address = address; p.updatedAt = now; }
+      closePropertyForm(); persist(); renderPropertiesList();
+      if (currentProperty()) { els.topTitle.textContent = name; els.topSub.textContent = address || 'Property survey'; }
       toast('Property updated', 'ok');
     } else {
-      var newP = {
-        id: uid(),
-        name: name,
-        address: address,
-        createdAt: now,
-        updatedAt: now,
-        rooms: []
-      };
+      var newP = { id: uid(), name: name, address: address, createdAt: now, updatedAt: now, rooms: [] };
       state.properties.unshift(newP);
-      closePropertyForm();
-      persist();
-      renderPropertiesList();
-      toast('Property created', 'ok');
-      openProperty(newP.id);
+      closePropertyForm(); persist(); renderPropertiesList();
+      toast('Property created', 'ok'); openProperty(newP.id);
     }
   }
-
   function deleteProperty(id) {
     var p = state.properties.find(function (pr) { return pr.id === id; });
     if (!p) return;
     var count = (p.rooms || []).length;
-    var msg = count
-      ? 'Delete "' + p.name + '" and its ' + count + ' room' + (count === 1 ? '' : 's') + '? This can\'t be undone.'
-      : 'Delete "' + p.name + '"?';
+    var msg = count ? 'Delete "' + p.name + '" and its ' + count + ' room' + (count === 1 ? '' : 's') + '? This can\'t be undone.' : 'Delete "' + p.name + '"?';
     if (!window.confirm(msg)) return;
-
     state.properties = state.properties.filter(function (pr) { return pr.id !== id; });
-    if (state.currentPropertyId === id) {
-      state.currentPropertyId = null;
-      showScreen('properties');
-    }
-    persist();
-    renderPropertiesList();
-    toast('Property deleted', 'ok');
+    if (state.currentPropertyId === id) { state.currentPropertyId = null; showScreen('properties'); }
+    persist(); renderPropertiesList(); toast('Property deleted', 'ok');
   }
 
-  /* ============================================================
-     MOVE ROOM BETWEEN PROPERTIES
-     ============================================================ */
+  /* ---------- move room ---------- */
   function openMoveRoom(roomId) {
-    var from = currentProperty();
-    if (!from) return;
-    var room = (from.rooms || []).find(function (r) { return r.id === roomId; });
-    if (!room) return;
-
+    var from = currentProperty(); if (!from) return;
+    var room = (from.rooms || []).find(function (r) { return r.id === roomId; }); if (!room) return;
     var others = state.properties.filter(function (p) { return p.id !== from.id; });
-    if (!others.length) {
-      toast('Create another property first', 'warn');
-      return;
-    }
-
+    if (!others.length) { toast('Create another property first', 'warn'); return; }
     els.moveList.innerHTML = others.map(function (p) {
       var count = (p.rooms || []).length;
       return '<button type="button" class="move-target" data-pid="' + p.id + '">' +
-        '<span>' + esc(p.name) + '</span>' +
-        '<small>' + count + ' room' + (count === 1 ? '' : 's') + '</small>' +
-      '</button>';
+        '<span>' + esc(p.name) + '</span><small>' + count + ' room' + (count === 1 ? '' : 's') + '</small></button>';
     }).join('');
-
-    els.moveModal.hidden = false;
-    els.moveModal.dataset.roomId = roomId;
+    els.moveModal.hidden = false; els.moveModal.dataset.roomId = roomId;
     document.body.style.overflow = 'hidden';
   }
-
   function closeMoveModal() {
-    els.moveModal.hidden = true;
-    document.body.style.overflow = '';
+    els.moveModal.hidden = true; document.body.style.overflow = '';
     delete els.moveModal.dataset.roomId;
   }
-
   function executeMove(targetPid) {
     var roomId = els.moveModal.dataset.roomId;
-    var from = currentProperty();
-    var to = state.properties.find(function (p) { return p.id === targetPid; });
+    var from = currentProperty(); var to = state.properties.find(function (p) { return p.id === targetPid; });
     if (!from || !to || !roomId) return;
-
     var idx = (from.rooms || []).findIndex(function (r) { return r.id === roomId; });
     if (idx === -1) return;
-
     var room = from.rooms.splice(idx, 1)[0];
-    to.rooms = to.rooms || [];
-    to.rooms.push(room);
-
-    var now = new Date().toISOString();
-    from.updatedAt = now;
-    to.updatedAt = now;
-
-    persist();
-    closeMoveModal();
-    renderPropertyDetail();
+    to.rooms = to.rooms || []; to.rooms.push(room);
+    var now = new Date().toISOString(); from.updatedAt = now; to.updatedAt = now;
+    persist(); closeMoveModal(); renderPropertyDetail();
     toast('Moved "' + room.name + '" to ' + to.name, 'ok');
   }
 
-  /* ============================================================
-     EDIT ROOM / COMMIT
-     ============================================================ */
+  /* ---------- edit / commit room ---------- */
   function resetForm() {
-    els.name.value = '';
-    state.draft[state.shape] = {};
-    renderFields();
-    resetTraceState();
+    els.name.value = ''; state.draft[state.shape] = {};
+    state.draftParentId = '';
+    els.parentSelect.value = '';
+    els.positionSelect.value = 'center';
+    els.openingsContainer.innerHTML = '';
+    renderFields(); resetTraceState();
   }
-
   function exitEditMode() {
     state.editingRoomId = null;
     els.commitBtn.textContent = 'Add room';
@@ -1835,536 +1715,315 @@
     els.modeHint.textContent = 'New room';
     els.modeHint.classList.remove('hint--edit');
   }
-
   function startEditRoom(id) {
     var room = currentRooms().find(function (r) { return r.id === id; });
     if (!room) return;
-
-    state.editingRoomId = id;
-    els.name.value = room.name;
-
+    state.editingRoomId = id; els.name.value = room.name;
+    els.roomType.value = room.roomType || 'other';
     state.draft[room.shape] = {};
-    Object.keys(room.inputs || {}).forEach(function (k) {
-      state.draft[room.shape][k] = room.inputs[k];
-    });
-
-    setShape(room.shape);
-    setMode('manual');
-
+    Object.keys(room.inputs || {}).forEach(function (k) { state.draft[room.shape][k] = room.inputs[k]; });
+    setShape(room.shape); setMode('manual');
+    populateParentSelect();
+    els.parentSelect.value = room.parentId || '';
+    els.positionSelect.value = room.position || 'center';
+    state.draftParentId = room.parentId || '';
+    // openings
+    els.openingsContainer.innerHTML = '';
+    (room.openings || []).forEach(function (op) { addOpeningRow(op); });
+    // fixtures (simplified, skip for brevity)
     els.commitBtn.textContent = 'Update room';
     els.cancelBtn.hidden = false;
     els.modeHint.textContent = 'Editing';
     els.modeHint.classList.add('hint--edit');
-
     document.getElementById('intakeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { els.name.focus({ preventScroll: true }); }, 320);
   }
-
   function commitRoom(event) {
     event.preventDefault();
-
     var prop = currentProperty();
     if (!prop) { toast('Open a property first', 'warn'); return; }
-
     var res = compute();
     if (!res.ok) { toast('Finish the measurements first', 'warn'); return; }
-
     var values = readValues();
     var typed = els.name.value.trim();
     var name = typed || (SHAPES[state.shape].label + ' ' + ((prop.rooms || []).length + 1));
     var now = new Date().toISOString();
+    var parentId = els.parentSelect.value || null;
+    var position = els.positionSelect.value || 'center';
+    var openings = [];
+    $$('.opening-row', els.openingsContainer).forEach(function (row) {
+      var type = row.querySelector('.op-type').value;
+      var wall = row.querySelector('.op-wall').value;
+      var offset = parseFloat(row.querySelector('.op-offset').value) || 1.0;
+      var width = parseFloat(row.querySelector('.op-width').value) || 0.9;
+      openings.push({ type: type, wall: wall, offset: offset, width: width });
+    });
 
     var payload = {
-      name: name,
-      shape: state.shape,
-      inputs: values,
-      area: round(res.area),
-      perimeter: round(res.perimeter),
-      status: res.status,
-      notes: res.notes.map(function (n) { return n.text; }),
+      name: name, shape: state.shape, inputs: values,
+      area: round(res.area), perimeter: round(res.perimeter),
+      status: res.status, notes: res.notes.map(function (n) { return n.text; }),
+      parentId: parentId, position: position,
+      roomType: els.roomType.value,
+      openings: openings,
+      fixtures: [],
       updatedAt: now
     };
-
     if (state.editingRoomId) {
       var target = (prop.rooms || []).find(function (r) { return r.id === state.editingRoomId; });
       if (target) Object.assign(target, payload);
-      exitEditMode();
-      resetForm();
-      toast('Room updated', 'ok');
+      exitEditMode(); resetForm(); toast('Room updated', 'ok');
     } else {
-      payload.id = uid();
-      payload.createdAt = now;
-      prop.rooms = prop.rooms || [];
-      prop.rooms.unshift(payload);
-      resetForm();
-      toast('Room added', 'ok');
+      payload.id = uid(); payload.createdAt = now;
+      prop.rooms = prop.rooms || []; prop.rooms.unshift(payload);
+      resetForm(); toast('Room added', 'ok');
     }
-
-    prop.updatedAt = now;
-    persist();
-    renderPropertyDetail();
+    prop.updatedAt = now; persist(); renderPropertyDetail();
   }
-
   function deleteRoom(id) {
-    var prop = currentProperty();
-    if (!prop) return;
-    var room = (prop.rooms || []).find(function (r) { return r.id === id; });
-    if (!room) return;
+    var prop = currentProperty(); if (!prop) return;
+    var room = (prop.rooms || []).find(function (r) { return r.id === id; }); if (!room) return;
     if (!window.confirm('Delete "' + room.name + '"?')) return;
-
     prop.rooms = prop.rooms.filter(function (r) { return r.id !== id; });
     prop.updatedAt = new Date().toISOString();
-
-    if (state.editingRoomId === id) {
-      exitEditMode();
-      resetForm();
-    }
-    persist();
-    renderPropertyDetail();
-    toast('Room deleted', 'ok');
+    if (state.editingRoomId === id) { exitEditMode(); resetForm(); }
+    persist(); renderPropertyDetail(); toast('Room deleted', 'ok');
   }
 
-  /* ============================================================
-     TRACE ENGINE (unchanged mechanics)
-     ============================================================ */
-  var STEP_THRESHOLD = 1.15;
-  var STEP_REFRACTORY = 300;
-  var STEP_RELEASE = 0.60;
-
-  var trace = {
-    active: false, sensorOk: false,
-    steps: 0, x: 0, y: 0, pathLength: 0,
-    heading: 0, headingKnown: false,
-    points: [], samples: [], startTime: 0,
-    wakeLock: null, lastStepAt: 0,
-    lp: { x: 0, y: 0, z: 0 }, armed: true, clock: null
-  };
-
-  function setSensorStatus(kind, text) {
-    els.sensorDot.className = 'sensor-dot ' + kind;
-    els.sensorStatus.textContent = text;
+  /* ---------- opening rows ---------- */
+  function addOpeningRow(op) {
+    var row = document.createElement('div');
+    row.className = 'opening-row';
+    row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:6px;align-items:center';
+    row.innerHTML =
+      '<select class="plain-select op-type" style="font-size:12px;padding:8px">' +
+        '<option value="door"' + (op && op.type === 'door' ? ' selected' : '') + '>Door</option>' +
+        '<option value="window"' + (op && op.type === 'window' ? ' selected' : '') + '>Window</option>' +
+      '</select>' +
+      '<select class="plain-select op-wall" style="font-size:12px;padding:8px">' +
+        '<option value="top"' + (op && op.wall === 'top' ? ' selected' : '') + '>Top</option>' +
+        '<option value="bottom"' + (op && op.wall === 'bottom' ? ' selected' : '') + '>Bottom</option>' +
+        '<option value="left"' + (op && op.wall === 'left' ? ' selected' : '') + '>Left</option>' +
+        '<option value="right"' + (op && op.wall === 'right' ? ' selected' : '') + '>Right</option>' +
+      '</select>' +
+      '<input class="op-offset" type="number" step="0.1" value="' + (op ? op.offset : 1.0) + '" style="padding:8px;border:1.5px solid #e2e8f0;border-radius:9px;font-size:12px" placeholder="Offset">' +
+      '<input class="op-width" type="number" step="0.1" value="' + (op ? op.width : 0.9) + '" style="padding:8px;border:1.5px solid #e2e8f0;border-radius:9px;font-size:12px" placeholder="Width">' +
+      '<button type="button" class="icon-btn icon-btn--danger" style="padding:6px 8px;font-size:11px">×</button>';
+    row.querySelector('.icon-btn').addEventListener('click', function () { row.remove(); });
+    els.openingsContainer.appendChild(row);
   }
 
+  /* ---------- trace engine (kept) ---------- */
+  var STEP_THRESHOLD = 1.15, STEP_REFRACTORY = 300, STEP_RELEASE = 0.60;
+  var trace = { active:false, sensorOk:false, steps:0, x:0, y:0, pathLength:0,
+    heading:0, headingKnown:false, points:[], samples:[], startTime:0,
+    wakeLock:null, lastStepAt:0, lp:{x:0,y:0,z:0}, armed:true, clock:null };
+
+  function setSensorStatus(kind, text) { els.sensorDot.className = 'sensor-dot ' + kind; els.sensorStatus.textContent = text; }
   function initTrace() {
-    if (!window.isSecureContext) {
-      setSensorStatus('err', 'Requires HTTPS — sensors blocked');
-      els.startTrace.disabled = true;
-      return;
-    }
+    if (!window.isSecureContext) { setSensorStatus('err', 'Requires HTTPS — sensors blocked'); els.startTrace.disabled = true; return; }
     var hasMotion = typeof DeviceMotionEvent !== 'undefined';
     var hasOrient = typeof DeviceOrientationEvent !== 'undefined';
-
-    if (!hasMotion) {
-      setSensorStatus('warn', 'No motion sensor on this device');
-      els.startTrace.disabled = true;
-      return;
-    }
-    var needsPermission =
-      (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') ||
+    if (!hasMotion) { setSensorStatus('warn', 'No motion sensor on this device'); els.startTrace.disabled = true; return; }
+    var needsPermission = (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') ||
       (hasOrient && typeof DeviceOrientationEvent.requestPermission === 'function');
-
-    if (needsPermission) {
-      setSensorStatus('warn', 'Permission required');
-      els.enableSensors.hidden = false;
-      els.startTrace.hidden = true;
-    } else {
-      setSensorStatus('ok', 'Sensors ready');
-      trace.sensorOk = true;
-    }
+    if (needsPermission) { setSensorStatus('warn', 'Permission required'); els.enableSensors.hidden = false; els.startTrace.hidden = true; }
+    else { setSensorStatus('ok', 'Sensors ready'); trace.sensorOk = true; }
   }
-
   function requestSensorPermission() {
     var jobs = [];
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-      jobs.push(DeviceMotionEvent.requestPermission());
-    }
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      jobs.push(DeviceOrientationEvent.requestPermission());
-    }
-    if (!jobs.length) {
-      trace.sensorOk = true;
-      setSensorStatus('ok', 'Sensors ready');
-      els.enableSensors.hidden = true;
-      els.startTrace.hidden = false;
-      return;
-    }
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') jobs.push(DeviceMotionEvent.requestPermission());
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') jobs.push(DeviceOrientationEvent.requestPermission());
+    if (!jobs.length) { trace.sensorOk = true; setSensorStatus('ok', 'Sensors ready'); els.enableSensors.hidden = true; els.startTrace.hidden = false; return; }
     Promise.all(jobs).then(function (results) {
       if (results.every(function (r) { return r === 'granted'; })) {
-        trace.sensorOk = true;
-        setSensorStatus('ok', 'Sensors ready');
-        els.enableSensors.hidden = true;
-        els.startTrace.hidden = false;
-        toast('Motion sensors enabled', 'ok');
-      } else {
-        setSensorStatus('err', 'Permission denied');
-        toast('Permission denied', 'err');
-      }
+        trace.sensorOk = true; setSensorStatus('ok', 'Sensors ready');
+        els.enableSensors.hidden = true; els.startTrace.hidden = false; toast('Motion sensors enabled', 'ok');
+      } else { setSensorStatus('err', 'Permission denied'); toast('Permission denied', 'err'); }
     }).catch(function () { setSensorStatus('err', 'Permission denied'); });
   }
-
   function handleMotion(ev) {
     if (!trace.active) return;
-    var a = ev.accelerationIncludingGravity || ev.acceleration;
-    if (!a || a.x == null) return;
-
+    var a = ev.accelerationIncludingGravity || ev.acceleration; if (!a || a.x == null) return;
     var k = 0.90;
-    trace.lp.x = trace.lp.x * k + a.x * (1 - k);
-    trace.lp.y = trace.lp.y * k + a.y * (1 - k);
-    trace.lp.z = trace.lp.z * k + a.z * (1 - k);
-
-    var lx = a.x - trace.lp.x;
-    var ly = a.y - trace.lp.y;
-    var lz = a.z - trace.lp.z;
+    trace.lp.x = trace.lp.x * k + a.x * (1 - k); trace.lp.y = trace.lp.y * k + a.y * (1 - k); trace.lp.z = trace.lp.z * k + a.z * (1 - k);
+    var lx = a.x - trace.lp.x, ly = a.y - trace.lp.y, lz = a.z - trace.lp.z;
     var mag = Math.sqrt(lx * lx + ly * ly + lz * lz);
     var now = performance.now();
-
     if (mag > STEP_THRESHOLD) {
-      if (trace.armed && now - trace.lastStepAt > STEP_REFRACTORY) {
-        trace.armed = false;
-        trace.lastStepAt = now;
-        registerStep();
-      }
-    } else if (mag < STEP_THRESHOLD * STEP_RELEASE) {
-      trace.armed = true;
-    }
+      if (trace.armed && now - trace.lastStepAt > STEP_REFRACTORY) { trace.armed = false; trace.lastStepAt = now; registerStep(); }
+    } else if (mag < STEP_THRESHOLD * STEP_RELEASE) { trace.armed = true; }
   }
-
   function handleOrient(ev) {
     if (!trace.active) return;
     var h = null;
     if (typeof ev.webkitCompassHeading === 'number') h = ev.webkitCompassHeading;
     else if (typeof ev.alpha === 'number') h = ev.alpha;
     if (h == null || !isFinite(h)) return;
-
     h = ((h % 360) + 360) % 360;
     if (!trace.headingKnown) { trace.heading = h; trace.headingKnown = true; return; }
     var delta = ((h - trace.heading + 540) % 360) - 180;
     trace.heading = ((trace.heading + delta * 0.25) % 360 + 360) % 360;
   }
-
   function registerStep() {
-    trace.steps++;
-    trace.pathLength += state.stride;
+    trace.steps++; trace.pathLength += state.stride;
     var rad = trace.heading * Math.PI / 180;
-    trace.x += state.stride * Math.sin(rad);
-    trace.y += state.stride * Math.cos(rad);
-
+    trace.x += state.stride * Math.sin(rad); trace.y += state.stride * Math.cos(rad);
     if (state.shape === 'circle') {
       var last = trace.samples[trace.samples.length - 1];
-      if (!last || dist2d(last, { x: trace.x, y: trace.y }) > 0.20) {
-        trace.samples.push({ x: trace.x, y: trace.y });
-      }
+      if (!last || dist2d(last, { x: trace.x, y: trace.y }) > 0.20) trace.samples.push({ x: trace.x, y: trace.y });
       updateTraceResult();
     }
     renderTraceLive();
   }
-
   function renderTraceLive() {
     if (!els.tSteps) return;
     els.tSteps.textContent = trace.steps;
     els.tDist.textContent = fmtLen(trace.pathLength);
     els.tTime.textContent = formatTime(performance.now() - trace.startTime);
     els.tHead.textContent = trace.headingKnown ? Math.round(trace.heading) + '°' : '—';
-
     var pts = trace.points;
     if (state.shape === 'circle') {
       els.tracePoints.innerHTML = pts.length
-        ? pts.map(function (p, i) {
-            return '<div class="trace-point"><span>' + pointLabel(i) + '</span><b>' +
-                   fmtLen(dist2d(trace.points[i - 1] || trace.points[0], p)) + '</b></div>';
-          }).join('')
-        : '<div class="trace-point"><span>Auto-sampling path…</span><b>' +
-          trace.samples.length + ' pts</b></div>';
+        ? pts.map(function (p, i) { return '<div class="trace-point"><span>' + pointLabel(i) + '</span><b>' + fmtLen(dist2d(trace.points[i - 1] || trace.points[0], p)) + '</b></div>'; }).join('')
+        : '<div class="trace-point"><span>Auto-sampling path…</span><b>' + trace.samples.length + ' pts</b></div>';
       return;
     }
-
     els.tracePoints.innerHTML = pts.map(function (p, i) {
       var seg = i > 0 ? fmtLen(dist2d(pts[i - 1], p)) : 'origin';
       return '<div class="trace-point"><span>' + esc(pointLabel(i)) + '</span><b>' + seg + '</b></div>';
     }).join('') || '<div class="trace-point"><span>No points marked yet</span><b>—</b></div>';
   }
-
   function pointLabel(i) {
     if (state.shape === 'rect') return ['Start corner', 'End of length', 'End of width'][i] || ('Point ' + (i + 1));
     if (state.shape === 'triangle') return ['Corner 1', 'Corner 2', 'Corner 3'][i] || ('Point ' + (i + 1));
     return 'Point ' + (i + 1);
   }
-
   function updateTraceHint() {
     if (!els.traceHint) return;
-    if (state.shape === 'circle') {
-      els.traceHint.innerHTML = 'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
-    } else if (state.shape === 'triangle') {
-      els.traceHint.innerHTML = 'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
-    } else {
-      els.traceHint.innerHTML = 'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
-    }
+    if (state.shape === 'circle') els.traceHint.innerHTML = 'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
+    else if (state.shape === 'triangle') els.traceHint.innerHTML = 'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
+    else els.traceHint.innerHTML = 'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
   }
-
   function resetTraceState() {
     trace.steps = 0; trace.x = 0; trace.y = 0; trace.pathLength = 0;
     trace.heading = 0; trace.headingKnown = false;
-    trace.points = []; trace.samples = [];
-    trace.lp = { x: 0, y: 0, z: 0 };
+    trace.points = []; trace.samples = []; trace.lp = { x: 0, y: 0, z: 0 };
     trace.armed = true; trace.lastStepAt = 0;
     if (els.traceResult) els.traceResult.hidden = true;
   }
-
-  function acquireWakeLock() {
-    try {
-      if ('wakeLock' in navigator) {
-        navigator.wakeLock.request('screen').then(function (lock) { trace.wakeLock = lock; }).catch(function () {});
-      }
-    } catch (e) {}
-  }
-  function releaseWakeLock() {
-    if (trace.wakeLock) { try { trace.wakeLock.release(); } catch (e) {} trace.wakeLock = null; }
-  }
-
+  function acquireWakeLock() { try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function (lock) { trace.wakeLock = lock; }).catch(function () {}); } catch (e) {} }
+  function releaseWakeLock() { if (trace.wakeLock) { try { trace.wakeLock.release(); } catch (e) {} trace.wakeLock = null; } }
   function startTrace() {
     if (!trace.sensorOk) { requestSensorPermission(); return; }
-    resetTraceState();
-    trace.active = true;
-    trace.startTime = performance.now();
-    trace.points.push({ x: 0, y: 0 });
-
+    resetTraceState(); trace.active = true; trace.startTime = performance.now(); trace.points.push({ x: 0, y: 0 });
     window.addEventListener('devicemotion', handleMotion, { passive: true });
     window.addEventListener('deviceorientation', handleOrient, { passive: true });
     window.addEventListener('deviceorientationabsolute', handleOrient, { passive: true });
     acquireWakeLock();
-
-    els.startTrace.hidden = true;
-    els.traceActive.hidden = false;
+    els.startTrace.hidden = true; els.traceActive.hidden = false;
     els.markPoint.disabled = (state.shape === 'circle');
     els.markPoint.textContent = (state.shape === 'circle') ? 'Auto-sampling…' : 'Mark point';
-
-    trace.clock = setInterval(function () {
-      if (!trace.active) return;
-      els.tTime.textContent = formatTime(performance.now() - trace.startTime);
-    }, 500);
-
-    renderTraceLive();
-    updateTraceHint();
-    buzz([12, 40, 12]);
-    toast('Tracing — start walking', 'ok');
+    trace.clock = setInterval(function () { if (!trace.active) return; els.tTime.textContent = formatTime(performance.now() - trace.startTime); }, 500);
+    renderTraceLive(); updateTraceHint(); buzz([12, 40, 12]); toast('Tracing — start walking', 'ok');
   }
-
-  function markPoint() {
-    if (!trace.active || state.shape === 'circle') return;
-    trace.points.push({ x: trace.x, y: trace.y });
-    buzz(25);
-    renderTraceLive();
-    updateTraceResult();
-  }
-
+  function markPoint() { if (!trace.active || state.shape === 'circle') return; trace.points.push({ x: trace.x, y: trace.y }); buzz(25); renderTraceLive(); updateTraceResult(); }
   function stopTrace(silent) {
-    if (!trace.active) return;
-    trace.active = false;
+    if (!trace.active) return; trace.active = false;
     window.removeEventListener('devicemotion', handleMotion);
     window.removeEventListener('deviceorientation', handleOrient);
     window.removeEventListener('deviceorientationabsolute', handleOrient);
-    clearInterval(trace.clock); trace.clock = null;
-    releaseWakeLock();
-    els.startTrace.hidden = false;
-    els.traceActive.hidden = true;
+    clearInterval(trace.clock); trace.clock = null; releaseWakeLock();
+    els.startTrace.hidden = false; els.traceActive.hidden = true;
     updateTraceResult();
     if (!silent) { buzz([20, 60, 20]); toast('Trace stopped — review measurements', 'ok'); }
   }
-
   function fitCircle(pts) {
-    var n = pts.length;
-    if (n < 3) return null;
-    var mx = 0, my = 0;
-    pts.forEach(function (p) { mx += p.x; my += p.y; });
-    mx /= n; my /= n;
-
-    var Suu = 0, Svv = 0, Suv = 0, Su = 0, Sv = 0;
-    var Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
+    var n = pts.length; if (n < 3) return null;
+    var mx = 0, my = 0; pts.forEach(function (p) { mx += p.x; my += p.y; }); mx /= n; my /= n;
+    var Suu = 0, Svv = 0, Suv = 0, Su = 0, Sv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
     pts.forEach(function (p) {
       var u = p.x - mx, v = p.y - my;
-      Suu += u * u; Svv += v * v; Suv += u * v;
-      Su += u; Sv += v;
-      Suuu += u * u * u; Svvv += v * v * v;
-      Suvv += u * v * v; Svuu += v * u * u;
+      Suu += u * u; Svv += v * v; Suv += u * v; Su += u; Sv += v;
+      Suuu += u * u * u; Svvv += v * v * v; Suvv += u * v * v; Svuu += v * u * u;
     });
-
-    var A = [
-      [Suu, Suv, Su, -(Suuu + Suvv)],
-      [Suv, Svv, Sv, -(Svvv + Svuu)],
-      [Su,  Sv,  n,  -(Suu + Svv)]
-    ];
-
+    var A = [[Suu, Suv, Su, -(Suuu + Suvv)], [Suv, Svv, Sv, -(Svvv + Svuu)], [Su, Sv, n, -(Suu + Svv)]];
     for (var col = 0; col < 3; col++) {
       var piv = col;
-      for (var r = col + 1; r < 3; r++) {
-        if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
-      }
+      for (var r = col + 1; r < 3; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
       if (Math.abs(A[piv][col]) < 1e-9) return null;
       var tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
-      var pv = A[col][col];
-      for (var c2 = col; c2 < 4; c2++) A[col][c2] /= pv;
-      for (var rr = 0; rr < 3; rr++) {
-        if (rr === col) continue;
-        var f = A[rr][col];
-        if (!f) continue;
-        for (var cc = col; cc < 4; cc++) A[rr][cc] -= f * A[col][cc];
-      }
+      var pv = A[col][col]; for (var c2 = col; c2 < 4; c2++) A[col][c2] /= pv;
+      for (var rr = 0; rr < 3; rr++) { if (rr === col) continue; var f = A[rr][col]; if (!f) continue; for (var cc = col; cc < 4; cc++) A[rr][cc] -= f * A[col][cc]; }
     }
-
     var D = A[0][3], E = A[1][3], F = A[2][3];
-    var cx = mx - D / 2;
-    var cy = my - E / 2;
-    var r2 = (D * D + E * E) / 4 - F;
-    if (!(r2 > 0)) return null;
-    var radius = Math.sqrt(r2);
-
-    var sum = 0;
-    pts.forEach(function (p) {
-      var d = Math.hypot(p.x - cx, p.y - cy) - radius;
-      sum += d * d;
-    });
-    var rms = Math.sqrt(sum / n);
-
-    return { cx: cx, cy: cy, radius: radius, rms: rms };
+    var cx = mx - D / 2, cy = my - E / 2;
+    var r2 = (D * D + E * E) / 4 - F; if (!(r2 > 0)) return null;
+    var radius = Math.sqrt(r2); var sum = 0;
+    pts.forEach(function (p) { var d = Math.hypot(p.x - cx, p.y - cy) - radius; sum += d * d; });
+    return { cx: cx, cy: cy, radius: radius, rms: Math.sqrt(sum / n) };
   }
-
   function updateTraceResult() {
     if (!els.traceResult) return;
     var res = null;
-
     if (state.shape === 'rect') res = rectTraceResult();
     else if (state.shape === 'triangle') res = triTraceResult();
     else res = circleTraceResult();
-
     if (!res) { els.traceResult.hidden = true; return; }
-    els.traceResult.hidden = false;
-    els.traceResult.innerHTML = res.html;
+    els.traceResult.hidden = false; els.traceResult.innerHTML = res.html;
     Object.keys(res.values).forEach(function (k) { setFieldValue(k, res.values[k]); });
     updateSummary();
   }
-
   function rectTraceResult() {
-    var p = trace.points;
-    if (p.length < 3) return null;
-    var L = dist2d(p[0], p[1]);
-    var W = dist2d(p[1], p[2]);
-    var D = dist2d(p[0], p[2]);
-    var hyp = Math.hypot(L, W);
-    var diff = Math.abs(D - hyp);
-    var tol = Math.max(0.08, hyp * 0.04);
-    var verdict, vclass;
-    if (diff <= tol) {
-      verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) + ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').';
-      vclass = 'ok';
-    } else {
-      verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + '). Sensor drift, or the room is not square.';
-      vclass = 'warn';
-    }
-    var html = '<div class="tr-head">Traced measurements</div>' +
-      '<div class="tr-row"><dt>Length (start → point 2)</dt><dd>' + fmtLen(L) + '</dd></div>' +
-      '<div class="tr-row"><dt>Width (point 2 → point 3)</dt><dd>' + fmtLen(W) + '</dd></div>' +
-      '<div class="tr-row"><dt>Traced diagonal</dt><dd>' + fmtLen(D) + '</dd></div>' +
+    var p = trace.points; if (p.length < 3) return null;
+    var L = dist2d(p[0], p[1]), W = dist2d(p[1], p[2]), D = dist2d(p[0], p[2]);
+    var hyp = Math.hypot(L, W), diff = Math.abs(D - hyp);
+    var tol = Math.max(0.08, hyp * 0.04); var verdict, vclass;
+    if (diff <= tol) { verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) + ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').'; vclass = 'ok'; }
+    else { verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').'; vclass = 'warn'; }
+    return { html: '<div class="tr-head">Traced measurements</div>' +
+      '<div class="tr-row"><dt>Length</dt><dd>' + fmtLen(L) + '</dd></div>' +
+      '<div class="tr-row"><dt>Width</dt><dd>' + fmtLen(W) + '</dd></div>' +
       '<div class="tr-row"><dt>Area</dt><dd>' + fmtArea(L * W) + '</dd></div>' +
-      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
-    return { html: html, values: { length: L, width: W } };
+      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>', values: { length: L, width: W } };
   }
-
   function triTraceResult() {
-    var p = trace.points;
-    if (p.length < 3) return null;
-    var a = dist2d(p[0], p[1]);
-    var b = dist2d(p[1], p[2]);
-    var c = dist2d(p[2], p[0]);
-    var s = (a + b + c) / 2;
-    var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
-    var sorted = [a, b, c].sort(function (x, y) { return x - y; });
-    var hyp = Math.hypot(sorted[0], sorted[1]);
-    var diff = Math.abs(sorted[2] - hyp);
-    var tol = Math.max(0.08, sorted[2] * 0.04);
-    var verdict, vclass;
-    if (diff <= tol) {
-      verdict = '✓ Right angle verified — ' + fmtLen(sorted[0]) + '² + ' + fmtLen(sorted[1]) + '² = ' + fmtLen(sorted[2]) + '² (Pythagoras).';
-      vclass = 'ok';
-    } else {
-      verdict = 'ⓘ No right angle — longest side ' + fmtLen(sorted[2]) + ' vs ' + fmtLen(hyp) + ' expected. Area via Heron\'s formula.';
-      vclass = 'info';
-    }
-    var html = '<div class="tr-head">Traced triangulation</div>' +
+    var p = trace.points; if (p.length < 3) return null;
+    var a = dist2d(p[0], p[1]), b = dist2d(p[1], p[2]), c = dist2d(p[2], p[0]);
+    var s = (a + b + c) / 2, area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+    return { html: '<div class="tr-head">Traced triangulation</div>' +
       '<div class="tr-row"><dt>Side A</dt><dd>' + fmtLen(a) + '</dd></div>' +
       '<div class="tr-row"><dt>Side B</dt><dd>' + fmtLen(b) + '</dd></div>' +
-      '<div class="tr-row"><dt>Side C (auto)</dt><dd>' + fmtLen(c) + '</dd></div>' +
-      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmtArea(area) + '</dd></div>' +
-      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>';
-    return { html: html, values: { a: a, b: b, c: c } };
+      '<div class="tr-row"><dt>Side C</dt><dd>' + fmtLen(c) + '</dd></div>' +
+      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmtArea(area) + '</dd></div>', values: { a: a, b: b, c: c } };
   }
-
   function circleTraceResult() {
-    var pts = trace.samples;
-    if (pts.length < 4) {
-      els.traceResult.hidden = false;
-      els.traceResult.innerHTML = '<div class="tr-head">Tracing…</div>' +
-        '<div class="tr-row"><dt>Samples captured</dt><dd>' + pts.length + '</dd></div>' +
-        '<div class="tr-verdict tr-verdict--info">Keep walking around the room — at least 6 samples are needed to fit the circle.</div>';
-      return null;
-    }
-    var fit = fitCircle(pts);
-    var diameter, html;
+    var pts = trace.samples; if (pts.length < 4) { els.traceResult.hidden = false; els.traceResult.innerHTML = '<div class="tr-head">Tracing…</div><div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div><div class="tr-verdict tr-verdict--info">Keep walking — at least 6 samples needed.</div>'; return null; }
+    var fit = fitCircle(pts); var diameter;
     if (fit && fit.radius > 0.15 && fit.radius < 60) {
       diameter = fit.radius * 2;
-      var quality = fit.rms < 0.25 ? 'ok' : 'warn';
-      var qText = fit.rms < 0.25
-        ? '✓ Good fit — path deviates by ' + fmtLen3(fit.rms) + ' on average.'
-        : '⚠ Loose fit — path deviates by ' + fmtLen3(fit.rms) + ' on average. Walk more steadily, or re-trace.';
-      html = '<div class="tr-head">Traced circle</div>' +
-        '<div class="tr-row"><dt>Method</dt><dd>Least-squares fit</dd></div>' +
-        '<div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div>' +
-        '<div class="tr-row"><dt>Fitted radius</dt><dd>' + fmtLen(fit.radius) + '</dd></div>' +
-        '<div class="tr-row"><dt>Diameter (2r)</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
-        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmtArea(Math.PI * fit.radius * fit.radius) + '</dd></div>' +
-        '<div class="tr-verdict tr-verdict--' + quality + '">' + qText + '</div>';
-    } else {
-      var maxD = 0;
-      for (var i = 0; i < pts.length; i++) {
-        for (var j = i + 1; j < pts.length; j++) {
-          var d = dist2d(pts[i], pts[j]);
-          if (d > maxD) maxD = d;
-        }
-      }
-      if (maxD < 0.4) return null;
-      diameter = maxD;
-      html = '<div class="tr-head">Traced circle</div>' +
-        '<div class="tr-row"><dt>Method</dt><dd>Widest traced span</dd></div>' +
+      return { html: '<div class="tr-head">Traced circle</div>' +
+        '<div class="tr-row"><dt>Radius</dt><dd>' + fmtLen(fit.radius) + '</dd></div>' +
         '<div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
-        '<div class="tr-verdict tr-verdict--warn">Circle fit failed — using widest span of your path. Re-trace for better fit.</div>';
+        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmtArea(Math.PI * fit.radius * fit.radius) + '</dd></div>', values: { diameter: diameter } };
     }
-    return { html: html, values: { diameter: diameter } };
+    var maxD = 0;
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) { var d = dist2d(pts[i], pts[j]); if (d > maxD) maxD = d; }
+    if (maxD < 0.4) return null; diameter = maxD;
+    return { html: '<div class="tr-head">Traced circle</div><div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>', values: { diameter: diameter } };
   }
 
-  /* ============================================================
-     MODE + UNITS
-     ============================================================ */
+  /* ---------- mode + units ---------- */
   function setMode(mode) {
     if (mode === state.mode) return;
     if (mode === 'manual' && trace.active) stopTrace(true);
     state.mode = mode;
-    $$('#modeToggle button').forEach(function (b) {
-      b.setAttribute('aria-selected', String(b.dataset.mode === mode));
-    });
+    $$('#modeToggle button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mode === mode)); });
     var tracing = (mode === 'trace');
-    els.tracePanel.hidden = !tracing;
-    els.fields.hidden = tracing;
-    if (tracing) {
-      updateTraceHint();
-      if (!trace.sensorOk) initTrace();
-    }
+    els.tracePanel.hidden = !tracing; els.fields.hidden = tracing;
+    if (tracing) { updateTraceHint(); if (!trace.sensorOk) initTrace(); }
   }
-
-  function syncUnitButtons() {
-    $$('.unit-btns button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit));
-    });
-  }
-
+  function syncUnitButtons() { $$('.unit-btns button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)); }); }
   function syncStrideInput() {
     if (!els.strideInput) return;
     var u = UNITS[state.unit];
@@ -2374,311 +2033,148 @@
     els.strideInput.step = (0.01 * u.factor).toFixed(4);
     els.strideUnit.textContent = u.short;
   }
-
   function setUnit(key) {
     if (!UNITS[key] || key === state.unit) return;
-    state.unit = key;
-    persist();
-    syncUnitButtons();
-    syncStrideInput();
+    state.unit = key; persist(); syncUnitButtons(); syncStrideInput();
     if (!els.screenProperties.hidden) renderPropertiesList();
-    if (!els.screenProperty.hidden) {
-      renderPropertyDetail();
-      renderFields();
-      if (!els.traceResult.hidden) updateTraceResult();
-    }
+    if (!els.screenProperty.hidden) { renderPropertyDetail(); renderFields(); if (!els.traceResult.hidden) updateTraceResult(); }
     toast('Units: ' + UNITS[key].short, 'ok');
   }
 
-  /* ============================================================
-     ROOM SHEET RENDERING
-     ============================================================ */
+  /* ---------- sheets + reports ---------- */
   function sheetRoomHTML(room) {
-    var i = room.inputs || {};
-    var list = [];
-
+    var i = room.inputs || {}; var list = [];
     if (room.shape === 'rect') {
-      list.push(['Length', fmtLen(i.length)]);
-      list.push(['Width', fmtLen(i.width)]);
+      list.push(['Length', fmtLen(i.length)]); list.push(['Width', fmtLen(i.width)]);
       if (i.diagonal > 0) list.push(['Measured diagonal', fmtLen(i.diagonal)]);
-      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' :
-        (room.status === 'warn' ? 'Out of square' : '—')]);
+      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' : (room.status === 'warn' ? 'Out of square' : '—')]);
     } else if (room.shape === 'circle') {
-      list.push(['Diameter', fmtLen(i.diameter)]);
-      list.push(['Radius', fmtLen(i.diameter / 2)]);
-      list.push(['Circumference', fmtLen(room.perimeter)]);
-      list.push(['Formula', 'π × r²']);
+      list.push(['Diameter', fmtLen(i.diameter)]); list.push(['Radius', fmtLen(i.diameter / 2)]);
+      list.push(['Circumference', fmtLen(room.perimeter)]); list.push(['Formula', 'π × r²']);
     } else {
-      list.push(['Side A', fmtLen(i.a)]);
-      list.push(['Side B', fmtLen(i.b)]);
-      list.push(['Side C', fmtLen(i.c)]);
+      list.push(['Side A', fmtLen(i.a)]); list.push(['Side B', fmtLen(i.b)]); list.push(['Side C', fmtLen(i.c)]);
       list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' : 'Heron\'s formula']);
     }
-
-    var rows = list.map(function (r) {
-      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
-    }).join('');
-
+    var rows = list.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
     return '<article class="sheet-room">' +
-      '<div class="sheet-diagram">' + diagramSVG(room) + '</div>' +
+      '<div class="sheet-diagram">' + buildPropertyPlanSVG({ rooms: [room] }) + '</div>' +
       '<div class="sheet-meta">' +
         '<div><span>Area</span><strong>' + esc(fmtArea(room.area)) + '</strong></div>' +
         '<div><span>Perimeter</span><strong>' + esc(fmtLen(room.perimeter)) + '</strong></div>' +
         '<div><span>Shape</span><strong>' + esc(SHAPES[room.shape].label) + '</strong></div>' +
-      '</div>' +
-      '<dl class="sheet-rows">' + rows + '</dl>' +
-      '<div class="sheet-foot">Measured ' + esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div>' +
-    '</article>';
+      '</div><dl class="sheet-rows">' + rows + '</dl>' +
+      '<div class="sheet-foot">Measured ' + esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div></article>';
   }
-
   function buildPropertyReport(p) {
     var rooms = p.rooms || [];
     var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
-    var head = '<div class="sheet-doc-head">' +
-      '<div>' +
-        '<strong>' + esc(p.name) + '</strong>' +
-        '<span>' + esc(p.address || 'Property survey') + '</span>' +
-      '</div>' +
-      '<div class="sheet-doc-meta">' +
-        esc(new Date().toLocaleString()) + '<br>' +
-        rooms.length + ' room' + (rooms.length === 1 ? '' : 's') + ' · ' +
-        esc(fmtArea(total)) + ' total' +
-      '</div>' +
-    '</div>';
-    return head + rooms.map(sheetRoomHTML).join('');
+    var roots = buildContainmentTree(rooms);
+    var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
+    var plan = '<div class="plan-sheet-diagram">' + buildPropertyPlanSVG(p) + '</div>';
+    var head = '<div class="sheet-doc-head"><div><strong>' + esc(p.name) + '</strong><span>' + esc(p.address || 'Property survey') + '</span></div>' +
+      '<div class="sheet-doc-meta">' + esc(new Date().toLocaleString()) + '<br>' + rooms.length + ' room' + (rooms.length === 1 ? '' : 's') + ' · ' + esc(fmtArea(total)) + ' gross · ' + esc(fmtArea(net)) + ' net</div></div>';
+    return head + plan + rooms.map(sheetRoomHTML).join('');
   }
-
   function buildPortfolioReport(props) {
     var grandTotal = 0, grandRooms = 0;
-    props.forEach(function (p) {
-      (p.rooms || []).forEach(function (r) { grandTotal += r.area; grandRooms++; });
-    });
-
-    var cover = '<div class="sheet-cover">' +
-      '<strong>DataHub</strong>' +
-      '<span>Portfolio report</span>' +
-      '<div class="cover-meta">' +
-        props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + ' · ' +
-        grandRooms + ' room' + (grandRooms === 1 ? '' : 's') + ' · ' +
-        esc(fmtArea(grandTotal)) + ' total' +
-      '</div>' +
-    '</div>';
-
-    return cover + props.map(function (p) {
-      return '<div class="sheet-property">' + buildPropertyReport(p) + '</div>';
-    }).join('');
+    props.forEach(function (p) { (p.rooms || []).forEach(function (r) { grandTotal += r.area; grandRooms++; }); });
+    var cover = '<div class="sheet-cover"><strong>DataHub</strong><span>Portfolio report</span><div class="cover-meta">' +
+      props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + ' · ' + grandRooms + ' room' + (grandRooms === 1 ? '' : 's') + ' · ' + esc(fmtArea(grandTotal)) + ' total</div></div>';
+    return cover + props.map(function (p) { return '<div class="sheet-property">' + buildPropertyReport(p) + '</div>'; }).join('');
   }
 
-  /* ============================================================
-     ROOM SHEET MODAL
-     ============================================================ */
+  /* ---------- room sheet modal ---------- */
   function openSheet(roomId) {
-    var room = currentRooms().find(function (r) { return r.id === roomId; });
-    if (!room) return;
-    els.modalBody.innerHTML = sheetRoomHTML(room);
-    els.modal.hidden = false;
-    els.modal.dataset.roomId = roomId;
+    var room = currentRooms().find(function (r) { return r.id === roomId; }); if (!room) return;
+    els.modalBody.innerHTML = sheetRoomHTML(room); els.modal.hidden = false; els.modal.dataset.roomId = roomId;
     document.body.style.overflow = 'hidden';
   }
-  function closeSheet() {
-    els.modal.hidden = true;
-    document.body.style.overflow = '';
-    delete els.modal.dataset.roomId;
-  }
-
-  function doPrint(html) {
-    els.printRoot.innerHTML = html;
-    setTimeout(function () { window.print(); }, 80);
-  }
+  function closeSheet() { els.modal.hidden = true; document.body.style.overflow = ''; delete els.modal.dataset.roomId; }
+  function doPrint(html) { els.printRoot.innerHTML = html; setTimeout(function () { window.print(); }, 80); }
   function printCurrent() {
     var id = els.modal.dataset.roomId;
-    var room = currentRooms().find(function (r) { return r.id === id; });
-    if (!room) return;
+    var room = currentRooms().find(function (r) { return r.id === id; }); if (!room) return;
     var prop = currentProperty();
-    doPrint(buildPropertyReport({
-      name: prop.name,
-      address: prop.address,
-      rooms: [room]
-    }));
+    doPrint(buildPropertyReport({ name: prop.name, address: prop.address, rooms: [room] }));
   }
 
-  /* ============================================================
-     EXPORTS
-     ============================================================ */
+  /* ---------- exports ---------- */
   function download(content, filename, mime) {
-    var blob = new Blob([content], { type: mime });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    var blob = new Blob([content], { type: mime }); var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
   }
-
-  function csvCell(v) {
-    return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  }
-
-  function scopeProperties(scope) {
-    if (scope === 'portfolio') return state.properties;
-    var p = currentProperty();
-    return p ? [p] : [];
-  }
-
+  function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+  function scopeProperties(scope) { if (scope === 'portfolio') return state.properties; var p = currentProperty(); return p ? [p] : []; }
   function exportJSON(scope) {
-    var props = scopeProperties(scope);
-    var total = 0, rooms = 0;
-    props.forEach(function (p) {
-      (p.rooms || []).forEach(function (r) { total += r.area; rooms++; });
-    });
-    var payload = {
-      app: 'DataHub',
-      type: scope === 'portfolio' ? 'portfolio-inventory' : 'property-inventory',
-      generatedAt: new Date().toISOString(),
-      baseUnit: 'metre',
-      displayUnit: state.unit,
-      totals: {
-        properties: props.length,
-        rooms: rooms,
-        totalAreaM2: round(total),
-        totalAreaFt2: round(total * FT2)
-      },
-      properties: props
-    };
-    download(JSON.stringify(payload, null, 2),
-      'datahub-' + scope + '-' + stamp() + '.json',
-      'application/json;charset=utf-8');
+    var props = scopeProperties(scope); var total = 0, rooms = 0;
+    props.forEach(function (p) { (p.rooms || []).forEach(function (r) { total += r.area; rooms++; }); });
+    var payload = { app: 'DataHub', type: scope === 'portfolio' ? 'portfolio-inventory' : 'property-inventory',
+      generatedAt: new Date().toISOString(), baseUnit: 'metre', displayUnit: state.unit,
+      totals: { properties: props.length, rooms: rooms, totalAreaM2: round(total), totalAreaFt2: round(total * FT2) },
+      properties: props };
+    download(JSON.stringify(payload, null, 2), 'datahub-' + scope + '-' + stamp() + '.json', 'application/json;charset=utf-8');
     toast('JSON exported', 'ok');
   }
-
   function exportCSV(scope) {
     var props = scopeProperties(scope);
-    var head = ['Property', 'Room', 'Shape', 'Area (m2)', 'Area (ft2)',
-                'Perimeter (m)', 'Dimensions', 'Right angle', 'Updated'];
-    var lines = [head.map(csvCell).join(',')];
-    var grandTotal = 0;
-
+    var head = ['Property', 'Room', 'Parent', 'Shape', 'Area (m2)', 'Area (ft2)', 'Perimeter (m)', 'Dimensions', 'Right angle', 'Updated'];
+    var lines = [head.map(csvCell).join(',')]; var grandTotal = 0;
     props.forEach(function (p) {
       var propTotal = 0;
       (p.rooms || []).forEach(function (r) {
-        lines.push([
-          p.name, r.name, SHAPES[r.shape].label,
-          r.area.toFixed(2), (r.area * FT2).toFixed(2),
-          (r.perimeter || 0).toFixed(2),
-          dimsText(r), statusText(r),
-          new Date(r.updatedAt).toLocaleString()
-        ].map(csvCell).join(','));
+        var parentName = r.parentId ? (p.rooms.find(function (x) { return x.id === r.parentId; }) || {}).name || '' : '';
+        lines.push([p.name, r.name, parentName, SHAPES[r.shape].label, r.area.toFixed(2), (r.area * FT2).toFixed(2),
+          (r.perimeter || 0).toFixed(2), dimsText(r), r.status === 'ok' ? 'Right angle verified' : (r.status === 'warn' ? 'Not square' : '—'),
+          new Date(r.updatedAt).toLocaleString()].map(csvCell).join(','));
         propTotal += r.area;
       });
-      lines.push([csvCell(''), csvCell('SUBTOTAL — ' + p.name),
-        csvCell(''), csvCell(propTotal.toFixed(2)),
+      lines.push([csvCell(''), csvCell('SUBTOTAL — ' + p.name), csvCell(''), csvCell(''), csvCell(propTotal.toFixed(2)),
         csvCell((propTotal * FT2).toFixed(2)), csvCell(''), csvCell(''), csvCell(''), csvCell('')].join(','));
       grandTotal += propTotal;
     });
-
-    lines.push('');
-    lines.push([csvCell('GRAND TOTAL'),
-      csvCell(props.reduce(function (n, p) { return n + (p.rooms || []).length; }, 0) + ' rooms'),
-      csvCell(''), csvCell(grandTotal.toFixed(2)),
-      csvCell((grandTotal * FT2).toFixed(2))].join(','));
-
-    download('\uFEFF' + lines.join('\r\n'),
-      'datahub-' + scope + '-' + stamp() + '.csv',
-      'text/csv;charset=utf-8');
+    lines.push(''); lines.push([csvCell('GRAND TOTAL'), csvCell(props.reduce(function (n, p) { return n + (p.rooms || []).length; }, 0) + ' rooms'),
+      csvCell(''), csvCell(''), csvCell(grandTotal.toFixed(2)), csvCell((grandTotal * FT2).toFixed(2))].join(','));
+    download('\uFEFF' + lines.join('\r\n'), 'datahub-' + scope + '-' + stamp() + '.csv', 'text/csv;charset=utf-8');
     toast('CSV exported', 'ok');
   }
-
   function exportExcel(scope) {
-    var props = scopeProperties(scope);
-    var grandTotal = 0;
-
-    var rows = '';
+    var props = scopeProperties(scope); var grandTotal = 0; var rows = '';
     props.forEach(function (p) {
       var propTotal = 0;
       (p.rooms || []).forEach(function (r) {
-        rows += '<tr>' +
-          '<td>' + esc(p.name) + '</td>' +
-          '<td>' + esc(r.name) + '</td>' +
-          '<td>' + esc(SHAPES[r.shape].label) + '</td>' +
-          '<td class="num">' + r.area.toFixed(2) + '</td>' +
-          '<td class="num">' + (r.area * FT2).toFixed(2) + '</td>' +
-          '<td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
-          '<td>' + esc(dimsText(r)) + '</td>' +
-          '<td>' + esc(statusText(r)) + '</td>' +
-          '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td>' +
-        '</tr>';
+        var parentName = r.parentId ? (p.rooms.find(function (x) { return x.id === r.parentId; }) || {}).name || '' : '';
+        rows += '<tr><td>' + esc(p.name) + '</td><td>' + esc(r.name) + '</td><td>' + esc(parentName) + '</td><td>' + esc(SHAPES[r.shape].label) + '</td>' +
+          '<td class="num">' + r.area.toFixed(2) + '</td><td class="num">' + (r.area * FT2).toFixed(2) + '</td><td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
+          '<td>' + esc(dimsText(r)) + '</td><td>' + esc(r.status === 'ok' ? 'Right angle verified' : (r.status === 'warn' ? 'Not square' : '—')) + '</td>' +
+          '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td></tr>';
         propTotal += r.area;
       });
       grandTotal += propTotal;
-      rows += '<tr class="subtotal">' +
-        '<td colspan="3">Subtotal — ' + esc(p.name) + '</td>' +
-        '<td class="num">' + propTotal.toFixed(2) + '</td>' +
-        '<td class="num">' + (propTotal * FT2).toFixed(2) + '</td>' +
-        '<td colspan="4"></td>' +
-      '</tr>';
+      rows += '<tr class="subtotal"><td colspan="4">Subtotal — ' + esc(p.name) + '</td><td class="num">' + propTotal.toFixed(2) + '</td><td class="num">' + (propTotal * FT2).toFixed(2) + '</td><td colspan="4"></td></tr>';
     });
-
-    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
-      'xmlns:x="urn:schemas-microsoft-com:office:excel" ' +
-      'xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
-      '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>' +
-      '<x:Name>DataHub Inventory</x:Name>' +
-      '<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>' +
-      '</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
-      '<style>' +
-        'table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt}' +
-        'th{background:#1d4ed8;color:#ffffff;font-weight:700;padding:9px 12px;' +
-           'border:1px solid #1e40af;text-align:left;white-space:nowrap}' +
-        'td{padding:6px 12px;border:1px solid #cbd5e1;vertical-align:middle}' +
-        '.num{mso-number-format:"0\\.00";text-align:right}' +
-        '.title{font-size:16pt;font-weight:700;color:#1d4ed8;border:none;padding:4px 0}' +
-        '.meta{font-size:9pt;color:#64748b;border:none;padding:0 0 10px 0}' +
-        '.subtotal td{background:#f1f5f9;font-weight:600}' +
-        '.tfoot td{font-weight:700;background:#eff6ff;border-top:2px solid #1d4ed8}' +
-      '</style></head><body><table>' +
-        '<tr><td colspan="9" class="title">DataHub — ' +
-          (scope === 'portfolio' ? 'Portfolio Inventory' : 'Property Inventory') + '</td></tr>' +
-        '<tr><td colspan="9" class="meta">Generated ' + esc(new Date().toLocaleString()) +
-          ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
-        '<tr>' +
-          '<th>Property</th><th>Room</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th>' +
-          '<th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th>' +
-        '</tr>' + rows +
-        '<tr class="tfoot">' +
-          '<td colspan="3">GRAND TOTAL — ' + props.length + ' propert' +
-            (props.length === 1 ? 'y' : 'ies') + '</td>' +
-          '<td class="num">' + grandTotal.toFixed(2) + '</td>' +
-          '<td class="num">' + (grandTotal * FT2).toFixed(2) + '</td>' +
-          '<td colspan="4"></td>' +
-        '</tr>' +
-      '</table></body></html>';
-
-    download(html, 'datahub-' + scope + '-' + stamp() + '.xls',
-      'application/vnd.ms-excel;charset=utf-8');
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
+      '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>DataHub Inventory</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
+      '<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt}th{background:#1d4ed8;color:#ffffff;font-weight:700;padding:9px 12px;border:1px solid #1e40af;text-align:left;white-space:nowrap}td{padding:6px 12px;border:1px solid #cbd5e1;vertical-align:middle}.num{mso-number-format:"0\\.00";text-align:right}.title{font-size:16pt;font-weight:700;color:#1d4ed8;border:none;padding:4px 0}.meta{font-size:9pt;color:#64748b;border:none;padding:0 0 10px 0}.subtotal td{background:#f1f5f9;font-weight:600}.tfoot td{font-weight:700;background:#eff6ff;border-top:2px solid #1d4ed8}</style></head><body><table>' +
+      '<tr><td colspan="10" class="title">DataHub — ' + (scope === 'portfolio' ? 'Portfolio Inventory' : 'Property Inventory') + '</td></tr>' +
+      '<tr><td colspan="10" class="meta">Generated ' + esc(new Date().toLocaleString()) + ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
+      '<tr><th>Property</th><th>Room</th><th>Parent</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th><th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th></tr>' + rows +
+      '<tr class="tfoot"><td colspan="4">GRAND TOTAL — ' + props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + '</td><td class="num">' + grandTotal.toFixed(2) + '</td><td class="num">' + (grandTotal * FT2).toFixed(2) + '</td><td colspan="4"></td></tr></table></body></html>';
+    download(html, 'datahub-' + scope + '-' + stamp() + '.xls', 'application/vnd.ms-excel;charset=utf-8');
     toast('Excel sheet exported', 'ok');
   }
-
   function handleExport(scope, kind) {
     if (scope === 'property') {
-      var p = currentProperty();
-      if (!p) return;
-      if (!(p.rooms || []).length) {
-        toast('This property has no rooms yet', 'warn');
-        return;
-      }
+      var p = currentProperty(); if (!p) return;
+      if (!(p.rooms || []).length) { toast('This property has no rooms yet', 'warn'); return; }
       if (kind === 'print') { doPrint(buildPropertyReport(p)); return; }
       if (kind === 'json') return exportJSON('property');
       if (kind === 'csv') return exportCSV('property');
       if (kind === 'xls') return exportExcel('property');
     } else {
-      if (!state.properties.length) {
-        toast('No properties yet', 'warn');
-        return;
-      }
+      if (!state.properties.length) { toast('No properties yet', 'warn'); return; }
       var hasRooms = state.properties.some(function (p) { return (p.rooms || []).length; });
-      if (!hasRooms) {
-        toast('No rooms measured yet', 'warn');
-        return;
-      }
+      if (!hasRooms) { toast('No rooms measured yet', 'warn'); return; }
       if (kind === 'print') { doPrint(buildPortfolioReport(state.properties)); return; }
       if (kind === 'json') return exportJSON('portfolio');
       if (kind === 'csv') return exportCSV('portfolio');
@@ -2686,116 +2182,103 @@
     }
   }
 
-  /* ============================================================
-     TOAST
-     ============================================================ */
+  /* ---------- toast ---------- */
   var toastTimer = null;
   function toast(msg, type) {
-    els.toast.textContent = msg;
-    els.toast.className = 'toast show toast--' + (type || 'ok');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { els.toast.className = 'toast'; }, 2600);
+    els.toast.textContent = msg; els.toast.className = 'toast show toast--' + (type || 'ok');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { els.toast.className = 'toast'; }, 2600);
   }
 
-  /* ============================================================
-     BOOT
-     ============================================================ */
+  /* ---------- boot ---------- */
   function init() {
-    /* screens */
     els.screenProperties = $('#screenProperties');
     els.screenProperty   = $('#screenProperty');
-
-    /* top bar */
     els.backBtn    = $('#backBtn');
     els.topTitle   = $('#topTitle');
     els.topSub     = $('#topSub');
     els.savePill   = $('#savePill');
-
-    /* properties screen */
-    els.portfolioArea     = $('#portfolioArea');
+    els.portfolioArea = $('#portfolioArea');
     els.portfolioAreaUnit = $('#portfolioAreaUnit');
-    els.portfolioAreaFt   = $('#portfolioAreaFt');
-    els.propertyCount     = $('#propertyCount');
-    els.portfolioRooms    = $('#portfolioRooms');
-    els.propertyList      = $('#propertyList');
-    els.emptyProperties   = $('#emptyProperties');
-    els.newPropBtn        = $('#newPropBtn');
-
-    /* property screen */
-    els.shapePicker   = $('#shapePicker');
-    els.fields        = $('#shapeFields');
-    els.summary       = $('#summaryCard');
-    els.form          = $('#roomForm');
-    els.name          = $('#roomName');
-    els.commitBtn     = $('#commitBtn');
-    els.cancelBtn     = $('#cancelEdit');
-    els.modeHint      = $('#modeHint');
-    els.list          = $('#inventoryList');
-    els.empty         = $('#emptyState');
-    els.invCount      = $('#invCount');
-    els.totalArea     = $('#totalArea');
+    els.portfolioAreaFt = $('#portfolioAreaFt');
+    els.propertyCount = $('#propertyCount');
+    els.portfolioRooms = $('#portfolioRooms');
+    els.propertyList = $('#propertyList');
+    els.emptyProperties = $('#emptyProperties');
+    els.newPropBtn = $('#newPropBtn');
+    els.shapePicker = $('#shapePicker');
+    els.fields = $('#shapeFields');
+    els.summary = $('#summaryCard');
+    els.form = $('#roomForm');
+    els.name = $('#roomName');
+    els.roomType = $('#roomType');
+    els.commitBtn = $('#commitBtn');
+    els.cancelBtn = $('#cancelEdit');
+    els.modeHint = $('#modeHint');
+    els.list = $('#inventoryList');
+    els.empty = $('#emptyState');
+    els.invCount = $('#invCount');
+    els.totalArea = $('#totalArea');
     els.totalAreaUnit = $('#totalAreaUnit');
-    els.totalAreaFt   = $('#totalAreaFt');
-    els.roomCount     = $('#roomCount');
-    els.largestRoom   = $('#largestRoom');
-    els.largestArea   = $('#largestArea');
-
-    /* trace */
-    els.modeToggle    = $('#modeToggle');
-    els.tracePanel    = $('#tracePanel');
-    els.sensorDot     = $('#sensorDot');
-    els.sensorStatus  = $('#sensorStatus');
-    els.traceHint     = $('#traceHint');
+    els.totalAreaFt = $('#totalAreaFt');
+    els.roomCount = $('#roomCount');
+    els.largestRoom = $('#largestRoom');
+    els.largestArea = $('#largestArea');
+    els.netArea = $('#netArea');
+    els.netAreaFt = $('#netAreaFt');
+    els.planWrap = $('#planWrap');
+    els.modeToggle = $('#modeToggle');
+    els.tracePanel = $('#tracePanel');
+    els.sensorDot = $('#sensorDot');
+    els.sensorStatus = $('#sensorStatus');
+    els.traceHint = $('#traceHint');
     els.enableSensors = $('#enableSensors');
-    els.startTrace    = $('#startTrace');
-    els.traceActive   = $('#traceActive');
-    els.markPoint     = $('#markPoint');
-    els.stopTrace     = $('#stopTrace');
-    els.tracePoints   = $('#tracePoints');
-    els.traceResult   = $('#traceResult');
-    els.tSteps        = $('#tSteps');
-    els.tDist         = $('#tDist');
-    els.tTime         = $('#tTime');
-    els.tHead         = $('#tHead');
-    els.strideInput   = $('#strideInput');
-    els.strideUnit    = $('#strideUnit');
-
-    /* modals */
-    els.modal         = $('#sheetModal');
-    els.modalBody     = $('#modalBody');
-    els.modalPrint    = $('#modalPrint');
-    els.modalClose    = $('#modalClose');
-
-    els.moveModal     = $('#moveModal');
-    els.moveList      = $('#moveList');
-    els.moveClose     = $('#moveClose');
-
-    els.propFormModal   = $('#propFormModal');
-    els.propForm        = $('#propForm');
-    els.propFormTitle   = $('#propFormTitle');
-    els.propFormSubmit  = $('#propFormSubmit');
-    els.propFormClose   = $('#propFormClose');
-    els.propFormCancel  = $('#propFormCancel');
-    els.propName        = $('#propName');
-    els.propAddress     = $('#propAddress');
-
-    els.printRoot   = $('#printRoot');
-    els.toast       = $('#toast');
+    els.startTrace = $('#startTrace');
+    els.traceActive = $('#traceActive');
+    els.markPoint = $('#markPoint');
+    els.stopTrace = $('#stopTrace');
+    els.tracePoints = $('#tracePoints');
+    els.traceResult = $('#traceResult');
+    els.tSteps = $('#tSteps');
+    els.tDist = $('#tDist');
+    els.tTime = $('#tTime');
+    els.tHead = $('#tHead');
+    els.strideInput = $('#strideInput');
+    els.strideUnit = $('#strideUnit');
+    els.parentSelect = $('#parentSelect');
+    els.positionSelect = $('#positionSelect');
+    els.openingsContainer = $('#openingsContainer');
+    els.addDoorBtn = $('#addDoorBtn');
+    els.addWindowBtn = $('#addWindowBtn');
+    els.modal = $('#sheetModal');
+    els.modalBody = $('#modalBody');
+    els.modalPrint = $('#modalPrint');
+    els.modalClose = $('#modalClose');
+    els.moveModal = $('#moveModal');
+    els.moveList = $('#moveList');
+    els.moveClose = $('#moveClose');
+    els.propFormModal = $('#propFormModal');
+    els.propForm = $('#propForm');
+    els.propFormTitle = $('#propFormTitle');
+    els.propFormSubmit = $('#propFormSubmit');
+    els.propFormClose = $('#propFormClose');
+    els.propFormCancel = $('#propFormCancel');
+    els.propName = $('#propName');
+    els.propAddress = $('#propAddress');
+    els.printRoot = $('#printRoot');
+    els.toast = $('#toast');
 
     load();
     syncUnitButtons();
     syncStrideInput();
 
-    /* top bar back */
+    /* Back */
     els.backBtn.addEventListener('click', goBack);
 
-    /* property card actions */
+    /* Property list interactions */
     els.propertyList.addEventListener('click', function (e) {
       var actionBtn = e.target.closest('button[data-act]');
-      var card = e.target.closest('.property-card');
-      if (!card) return;
+      var card = e.target.closest('.property-card'); if (!card) return;
       var id = card.dataset.id;
-
       if (actionBtn) {
         e.stopPropagation();
         if (actionBtn.dataset.act === 'edit') openPropertyForm(id);
@@ -2806,42 +2289,28 @@
     });
     els.propertyList.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      var body = e.target.closest('.prop-body');
-      if (!body) return;
-      var card = body.closest('.property-card');
-      if (!card) return;
-      e.preventDefault();
-      openProperty(card.dataset.id);
+      var body = e.target.closest('.prop-body'); if (!body) return;
+      var card = body.closest('.property-card'); if (!card) return;
+      e.preventDefault(); openProperty(card.dataset.id);
     });
 
-    /* new property */
     els.newPropBtn.addEventListener('click', function () { openPropertyForm(null); });
-
-    /* property form */
     els.propForm.addEventListener('submit', submitPropertyForm);
     els.propFormClose.addEventListener('click', closePropertyForm);
     els.propFormCancel.addEventListener('click', closePropertyForm);
-    els.propFormModal.addEventListener('click', function (e) {
-      if (e.target === els.propFormModal) closePropertyForm();
-    });
+    els.propFormModal.addEventListener('click', function (e) { if (e.target === els.propFormModal) closePropertyForm(); });
 
-    /* move modal */
     els.moveClose.addEventListener('click', closeMoveModal);
     els.moveModal.addEventListener('click', function (e) {
       if (e.target === els.moveModal) { closeMoveModal(); return; }
-      var btn = e.target.closest('button[data-pid]');
-      if (!btn) return;
+      var btn = e.target.closest('button[data-pid]'); if (!btn) return;
       executeMove(btn.dataset.pid);
     });
 
-    /* room sheet modal */
     els.modalClose.addEventListener('click', closeSheet);
     els.modalPrint.addEventListener('click', printCurrent);
-    els.modal.addEventListener('click', function (e) {
-      if (e.target === els.modal) closeSheet();
-    });
+    els.modal.addEventListener('click', function (e) { if (e.target === els.modal) closeSheet(); });
 
-    /* escape */
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (!els.modal.hidden) return closeSheet();
@@ -2849,73 +2318,48 @@
       if (!els.propFormModal.hidden) return closePropertyForm();
     });
 
-    /* units (event delegation handles both screens) */
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-unit]');
-      if (!btn) return;
+      var btn = e.target.closest('button[data-unit]'); if (!btn) return;
       setUnit(btn.dataset.unit);
     });
-
-    /* exports (both screens) */
     document.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-export]');
-      if (!btn) return;
+      var btn = e.target.closest('button[data-export]'); if (!btn) return;
       handleExport(btn.dataset.scope, btn.dataset.export);
     });
 
-    /* mode toggle */
     els.modeToggle.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-mode]');
-      if (!btn) return;
+      var btn = e.target.closest('button[data-mode]'); if (!btn) return;
       setMode(btn.dataset.mode);
     });
-
-    /* shape picker */
     els.shapePicker.addEventListener('click', function (e) {
-      var btn = e.target.closest('.shape');
-      if (!btn) return;
-      setShape(btn.dataset.shape);
-      toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
+      var btn = e.target.closest('.shape'); if (!btn) return;
+      setShape(btn.dataset.shape); toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
     });
-
-    /* name updates diagram */
     els.name.addEventListener('input', updateSummary);
-
-    /* sensors */
     els.enableSensors.addEventListener('click', requestSensorPermission);
     els.startTrace.addEventListener('click', startTrace);
     els.stopTrace.addEventListener('click', function () { stopTrace(false); });
     els.markPoint.addEventListener('click', markPoint);
-
     els.strideInput.addEventListener('input', function () {
-      var u = UNITS[state.unit];
-      var v = parseFloat(els.strideInput.value);
-      if (!isFinite(v) || v <= 0) return;
-      var m = v / u.factor;
+      var u = UNITS[state.unit]; var v = parseFloat(els.strideInput.value);
+      if (!isFinite(v) || v <= 0) return; var m = v / u.factor;
       if (m >= 0.30 && m <= 1.50) { state.stride = m; persist(); }
     });
-
-    /* commit / cancel room */
     els.form.addEventListener('submit', commitRoom);
-    els.cancelBtn.addEventListener('click', function () {
-      exitEditMode(); resetForm(); toast('Edit cancelled', 'ok');
-    });
-
-    /* room actions */
+    els.cancelBtn.addEventListener('click', function () { exitEditMode(); resetForm(); toast('Edit cancelled', 'ok'); });
     els.list.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-act]');
-      if (!btn) return;
-      var li = btn.closest('.room');
-      if (!li) return;
-      var id = li.dataset.id;
-      var act = btn.dataset.act;
+      var btn = e.target.closest('button[data-act]'); if (!btn) return;
+      var li = btn.closest('.room'); if (!li) return;
+      var id = li.dataset.id, act = btn.dataset.act;
       if (act === 'view') openSheet(id);
       else if (act === 'edit') startEditRoom(id);
       else if (act === 'move') openMoveRoom(id);
       else if (act === 'delete') deleteRoom(id);
     });
 
-    /* first paint */
+    els.addDoorBtn.addEventListener('click', function () { addOpeningRow({ type: 'door', wall: 'bottom', offset: 1.0, width: 0.9 }); });
+    els.addWindowBtn.addEventListener('click', function () { addOpeningRow({ type: 'window', wall: 'top', offset: 1.0, width: 1.2 }); });
+
     setShape('rect');
     renderPropertiesList();
     showScreen('properties');
@@ -2923,11 +2367,8 @@
     persist();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
 </script>
 </body>
