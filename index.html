@@ -23,8 +23,6 @@
   ul{padding:0;list-style:none}
   button{font:inherit}
   .wrap{width:100%;max-width:1120px;margin:0 auto;padding-left:16px;padding-right:16px}
-
-  /* top bar */
   .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);
     -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
     border-bottom:1px solid var(--line)}
@@ -44,19 +42,18 @@
     border:1px solid #a7f3d0;padding:6px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
   .save-pill.is-busy{color:var(--brand-dark);background:var(--brand-soft);border-color:#bfdbfe}
 
-  /* screens */
   .screen{padding-top:16px;padding-bottom:16px;display:grid;gap:14px;align-items:start}
   #screenProperties{max-width:820px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,1fr)}
-  #screenProperty{grid-template-columns:minmax(0,1fr);grid-template-areas:"dash" "form" "inv"}
+  #screenProperty{grid-template-columns:minmax(0,1fr);grid-template-areas:"dash" "plan" "form" "inv"}
+  #screenProperty #planCard{grid-area:plan}
   #screenProperty #intakeCard{grid-area:form}
   #screenProperty #inventoryCard{grid-area:inv}
   #screenProperty .dash{grid-area:dash;display:grid;gap:12px}
   @media(min-width:1000px){
-    #screenProperty{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"dash dash" "form inv";gap:18px}
+    #screenProperty{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"dash dash" "plan plan" "form inv";gap:18px}
     .screen{padding-top:22px;padding-bottom:22px}
   }
 
-  /* dashboard */
   .stats{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
     padding:14px;box-shadow:var(--shadow);display:grid;gap:4px;min-width:0}
@@ -79,7 +76,6 @@
     .stat-name{font-size:18px !important}
   }
 
-  /* unit bar */
   .unit-bar{display:flex;align-items:center;gap:10px;background:var(--surface);
     border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 12px;box-shadow:var(--shadow)}
   .unit-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -91,7 +87,6 @@
   .unit-btns button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;
     box-shadow:0 6px 14px -8px rgba(37,99,235,.95)}
 
-  /* export bar */
   .export-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
     background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 12px;box-shadow:var(--shadow)}
   .export-label{flex:1 1 100%;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -108,7 +103,6 @@
     .btn-export{flex:0 0 auto;padding:9px 14px}
   }
 
-  /* cards */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
     box-shadow:var(--shadow);padding:16px;display:grid;gap:14px;min-width:0}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -117,7 +111,6 @@
     border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;white-space:nowrap}
   .hint--edit{color:var(--warn);background:var(--warn-soft);border-color:#fcd34d}
 
-  /* property cards */
   .property-list{display:grid;gap:10px}
   .property-card{border:1px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden;
     transition:border-color .15s,box-shadow .15s}
@@ -138,7 +131,27 @@
   .btn-add:hover{background:var(--brand-dark);box-shadow:0 6px 14px -8px rgba(37,99,235,.9)}
   .btn-add:active{transform:scale(.97)}
 
-  /* mode segmented */
+  /* canvas */
+  .canvas-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .canvas-toolbar .icon-btn{background:#fff}
+  .canvas-toggle{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .canvas-toggle input[type="checkbox"]{accent-color:var(--brand);cursor:pointer}
+  .canvas-toggle select{padding:4px 6px;border:1px solid var(--line);border-radius:7px;font-size:11.5px;font-weight:600;color:var(--ink);background:#fff;cursor:pointer}
+  .canvas-zoom{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .canvas-shell{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;
+    overflow:hidden;height:min(72vh,720px);touch-action:none}
+  #floorCanvas{display:block;width:100%;height:100%;cursor:grab;user-select:none}
+  #floorCanvas.panning{cursor:grabbing}
+  #floorCanvas .canvas-room{cursor:move}
+  #floorCanvas .canvas-room:hover .floor-shape{filter:brightness(.97)}
+  .canvas-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;pointer-events:none}
+  .canvas-hint{font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;text-align:center;margin-top:2px}
+  .diag .door-swing{stroke:#64748b;stroke-width:1.2;fill:none;stroke-dasharray:3 2}
+  .diag .door-leaf{stroke:#0f172a;stroke-width:2;stroke-linecap:round}
+  .diag .window-glass{stroke:#60a5fa;stroke-width:2;stroke-linecap:round}
+  .diag .window-frame{stroke:#334155;stroke-width:1.5;fill:none}
+
   .segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;
     border:1px solid var(--line);border-radius:13px;padding:4px}
   .segmented button{display:flex;align-items:center;justify-content:center;gap:6px;
@@ -147,7 +160,6 @@
   .segmented button[aria-selected="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 3px rgba(15,23,42,.14)}
   .segmented svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-  /* trace panel */
   .trace-panel{display:grid;gap:12px;padding:14px;border-radius:var(--r-md);
     background:linear-gradient(180deg,#f7fbff,#fbfdff);border:1.5px solid #dbeafe}
   .trace-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#334155}
@@ -170,7 +182,6 @@
   .stride-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
   .stride-row input{width:78px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;
     font:inherit;font-size:13px;font-weight:700;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
-  .stride-row input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
   .trace-result{display:grid;gap:7px;padding:12px;background:#fff;border:1px solid #bfdbfe;border-radius:11px}
   .trace-result .tr-head{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .tr-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}
@@ -179,10 +190,7 @@
   .tr-verdict{font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:9px;font-weight:600;
     border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155}
   .tr-verdict--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
-  .tr-verdict--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
-  .tr-verdict--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
 
-  /* form */
   .field{display:grid;gap:6px}
   .field-label{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
   .opt{font-style:normal;font-weight:600;font-size:10px;letter-spacing:0;text-transform:none;color:#94a3b8}
@@ -190,7 +198,6 @@
   .input-wrap input{width:100%;padding:12px 48px 12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;
     font:inherit;font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;
     transition:border-color .15s,box-shadow .15s}
-  .input-wrap input::placeholder{color:#cbd5e1;font-weight:500}
   .input-wrap input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
   .input-wrap .unit{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--muted);pointer-events:none}
   .input-wrap.input-wrap--plain input{padding-right:13px}
@@ -200,17 +207,14 @@
     background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
   select.plain-select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,235,.14)}
 
-  /* shapes */
   .shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .shape{display:grid;justify-items:center;gap:5px;padding:11px 4px;border:1.5px solid var(--line);border-radius:13px;
     background:#fff;color:var(--muted);font-size:11.5px;font-weight:700;cursor:pointer;
     transition:border-color .15s,background .15s,color .15s,box-shadow .15s}
   .shape svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
   .shape:hover{border-color:#bfdbfe;background:#f8fbff}
-  .shape[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);
-    box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .shape[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-dark);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 
-  /* summary */
   .summary{border:1.5px dashed var(--line);border-radius:var(--r-md);padding:14px;background:#fbfdff;
     display:grid;gap:10px;transition:border-color .2s,background .2s}
   .summary.is-valid{border-style:solid;border-color:#bfdbfe;background:linear-gradient(180deg,#f2f8ff,#fbfdff)}
@@ -220,34 +224,29 @@
   .summary-area{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
   .summary-area strong{font-size:33px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
   .summary-area span{font-size:14px;font-weight:700;color:var(--muted)}
-  .summary-area em{font-size:12px;font-style:normal;font-weight:600;color:var(--muted)}
   .summary-rows{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:11px}
   .summary-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
   .summary-rows dt{color:var(--muted);font-weight:500}
   .summary-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
   .notes{display:grid;gap:6px}
-  .note{font-size:12px;line-height:1.45;padding:8px 11px;border-radius:10px;
-    border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155}
+  .note{font-size:12px;line-height:1.45;padding:8px 11px;border-radius:10px;border-left:3px solid #cbd5e1;background:#f8fafc;color:#334155}
   .note--ok{border-color:var(--ok);background:var(--ok-soft);color:#065f46}
   .note--warn{border-color:#f59e0b;background:var(--warn-soft);color:#92400e}
   .note--info{border-color:var(--brand);background:var(--brand-soft);color:#1e40af}
   .note--muted{border-color:#cbd5e1;background:#f8fafc;color:#64748b}
   .note--err{border-color:var(--danger);background:var(--danger-soft);color:#991b1b}
 
-  /* buttons */
   .form-actions{display:flex;gap:8px;flex-wrap:wrap}
   .btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:13px 18px;border-radius:12px;border:1.5px solid transparent;font-size:14px;font-weight:700;cursor:pointer;
     transition:transform .08s,background .15s,box-shadow .15s,border-color .15s}
   .btn:active{transform:scale(.985)}
-  .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;
-    box-shadow:0 10px 22px -12px rgba(29,78,216,.95)}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 10px 22px -12px rgba(29,78,216,.95)}
   .btn-primary:hover{box-shadow:0 14px 26px -12px rgba(29,78,216,1)}
   .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);flex:0 1 auto}
   .btn-ghost:hover{background:#f8fafc;border-color:#cbd5e1}
   .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 
-  /* inventory */
   .room-list{display:grid;gap:9px}
   .room{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;
     padding:11px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;
@@ -281,61 +280,6 @@
   .empty strong{font-size:13.5px;color:#475569}
   .empty p{font-size:12px;max-width:280px;line-height:1.5}
 
-  /* plan */
-  .plan-wrap{background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;overflow:hidden}
-  .plan-note{font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.5;margin-top:8px;text-align:center}
-  .plan-legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-  .plan-legend span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted)}
-  .plan-legend i{width:12px;height:12px;border-radius:3px;flex:none}
-  .plan-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-
-  /* diagram */
-  .diag{display:block;width:100%;height:auto;font-family:inherit}
-  .diag .wall-fill{fill:#e2e8f0;stroke:#334155;stroke-width:2.5;stroke-linejoin:round}
-  .diag .floor-fill{fill:#f8fafc;stroke:none}
-  .diag .room-fill{fill:#eff6ff;stroke:none}
-  .diag .door-swing{stroke:#64748b;stroke-width:1.2;fill:none;stroke-dasharray:3 2}
-  .diag .door-leaf{stroke:#0f172a;stroke-width:2;stroke-linecap:round}
-  .diag .window-glass{stroke:#60a5fa;stroke-width:2;stroke-linecap:round}
-  .diag .window-frame{stroke:#334155;stroke-width:1.5;fill:none}
-  .diag .dim-line{stroke:#94a3b8;stroke-width:1;stroke-dasharray:2 2}
-  .diag .dim-tick{stroke:#94a3b8;stroke-width:1.5}
-  .diag .dim-text{font-size:10px;font-weight:700;fill:#475569}
-  .diag .d-name{font-size:13px;font-weight:800;fill:#0f172a}
-  .diag .d-area{font-size:10px;font-weight:600;fill:#64748b}
-  .diag .fixture{stroke:#475569;stroke-width:1.2;fill:#f1f5f9}
-
-  /* sheets */
-  .sheet-room{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
-    display:grid;gap:12px;margin-bottom:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sheet-room:last-child{margin-bottom:0}
-  .sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .sheet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .sheet-meta>div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;min-width:0}
-  .sheet-meta span{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-  .sheet-meta strong{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .sheet-rows{display:grid;gap:0}
-  .sheet-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
-  .sheet-rows>div:last-child{border-bottom:none}
-  .sheet-rows dt{color:var(--muted);font-weight:500}
-  .sheet-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
-  .sheet-foot{font-size:10.5px;color:#94a3b8;font-weight:600;text-align:center;padding-top:2px;border-top:1px solid var(--line)}
-  .sheet-doc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
-    padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--brand);flex-wrap:wrap}
-  .sheet-doc-head strong{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);display:block}
-  .sheet-doc-head span{font-size:11px;font-weight:600;color:var(--muted)}
-  .sheet-doc-meta{font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;line-height:1.6}
-  .sheet-cover{display:grid;justify-items:center;gap:6px;padding:48px 20px;text-align:center;
-    border-bottom:3px solid var(--brand);margin-bottom:20px}
-  .sheet-cover strong{font-size:30px;font-weight:800;color:var(--brand-dark);letter-spacing:-.02em}
-  .sheet-cover span{font-size:15px;font-weight:600;color:var(--muted)}
-  .cover-meta{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600}
-  .sheet-property{margin-bottom:20px}
-  .plan-sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:14px;padding:10px;margin-bottom:14px;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact}
-
-  /* modal */
   .modal{position:fixed;inset:0;z-index:80;padding:12px;background:rgba(15,23,42,.55);
     -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex}
   .modal-inner{margin:auto;width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;
@@ -355,7 +299,6 @@
   .move-target small{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
   .move-target span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  /* toast */
   .toast{position:fixed;left:50%;bottom:22px;z-index:90;transform:translate(-50%,20px);
     background:#0f172a;color:#fff;font-size:13px;font-weight:600;padding:12px 20px;border-radius:999px;text-align:center;
     max-width:calc(100% - 32px);box-shadow:0 16px 34px -12px rgba(15,23,42,.7);opacity:0;pointer-events:none;
@@ -367,7 +310,30 @@
 
   .footer{padding-top:4px;padding-bottom:34px;text-align:center;font-size:11.5px;color:#94a3b8;font-weight:500}
 
-  /* print */
+  .sheet-room{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;
+    display:grid;gap:12px;margin-bottom:12px}
+  .sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:12px;padding:6px}
+  .sheet-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sheet-meta>div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;min-width:0}
+  .sheet-meta span{font-size:9.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+  .sheet-meta strong{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet-rows{display:grid;gap:0}
+  .sheet-rows>div{display:flex;justify-content:space-between;gap:12px;font-size:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .sheet-rows>div:last-child{border-bottom:none}
+  .sheet-rows dt{color:var(--muted);font-weight:500}
+  .sheet-rows dd{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  .sheet-doc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--brand);flex-wrap:wrap}
+  .sheet-doc-head strong{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--brand-dark);display:block}
+  .sheet-doc-head span{font-size:11px;font-weight:600;color:var(--muted)}
+  .sheet-cover{display:grid;justify-items:center;gap:6px;padding:48px 20px;text-align:center;
+    border-bottom:3px solid var(--brand);margin-bottom:20px}
+  .sheet-cover strong{font-size:30px;font-weight:800;color:var(--brand-dark);letter-spacing:-.02em}
+  .sheet-cover span{font-size:15px;font-weight:600;color:var(--muted)}
+  .cover-meta{font-size:12.5px;color:var(--muted);margin-top:12px;font-weight:600}
+  .sheet-property{margin-bottom:20px}
+  .plan-sheet-diagram{background:#fbfdff;border:1px solid #e8eef6;border-radius:14px;padding:10px;margin-bottom:14px}
+
   #printRoot{display:none}
   @media print{
     html,body{background:#fff !important}
@@ -390,8 +356,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/>
         </svg>
       </span>
@@ -404,15 +369,12 @@
   </div>
 </header>
 
-<!-- PORTFOLIO -->
 <main class="screen wrap" id="screenProperties">
   <section class="dash">
     <div class="stats">
       <article class="stat stat--primary">
         <span class="stat-label">Portfolio total</span>
-        <div class="stat-value-row">
-          <strong id="portfolioArea">0</strong><span class="stat-unit" id="portfolioAreaUnit">m²</span>
-        </div>
+        <div class="stat-value-row"><strong id="portfolioArea">0</strong><span class="stat-unit" id="portfolioAreaUnit">m²</span></div>
         <span class="stat-sub" id="portfolioAreaFt">0.00 ft²</span>
       </article>
       <article class="stat">
@@ -439,22 +401,10 @@
     <div class="export-bar">
       <span class="export-label">Portfolio export</span>
       <div class="export-btns">
-        <button class="btn-export" type="button" data-export="json" data-scope="portfolio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
-          JSON
-        </button>
-        <button class="btn-export" type="button" data-export="csv" data-scope="portfolio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>
-          CSV
-        </button>
-        <button class="btn-export" type="button" data-export="xls" data-scope="portfolio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
-          Excel
-        </button>
-        <button class="btn-export" type="button" data-export="print" data-scope="portfolio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
-          Print
-        </button>
+        <button class="btn-export" type="button" data-export="json" data-scope="portfolio">JSON</button>
+        <button class="btn-export" type="button" data-export="csv" data-scope="portfolio">CSV</button>
+        <button class="btn-export" type="button" data-export="xls" data-scope="portfolio">Excel</button>
+        <button class="btn-export" type="button" data-export="print" data-scope="portfolio">Print</button>
       </div>
     </div>
   </section>
@@ -473,15 +423,12 @@
   </section>
 </main>
 
-<!-- PROPERTY DETAIL -->
 <main class="screen wrap" id="screenProperty" hidden>
   <section class="dash">
     <div class="stats">
       <article class="stat stat--primary">
         <span class="stat-label">Property area (gross)</span>
-        <div class="stat-value-row">
-          <strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span>
-        </div>
+        <div class="stat-value-row"><strong id="totalArea">0</strong><span class="stat-unit" id="totalAreaUnit">m²</span></div>
         <span class="stat-sub" id="totalAreaFt">0.00 ft²</span>
       </article>
       <article class="stat">
@@ -508,24 +455,53 @@
     <div class="export-bar">
       <span class="export-label">Property export</span>
       <div class="export-btns">
-        <button class="btn-export" type="button" data-export="json" data-scope="property">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg>
-          JSON
-        </button>
-        <button class="btn-export" type="button" data-export="csv" data-scope="property">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15"/></svg>
-          CSV
-        </button>
-        <button class="btn-export" type="button" data-export="xls" data-scope="property">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 12.5l5 5M14.5 12.5l-5 5"/></svg>
-          Excel
-        </button>
-        <button class="btn-export" type="button" data-export="print" data-scope="property">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
-          Print
-        </button>
+        <button class="btn-export" type="button" data-export="json" data-scope="property">JSON</button>
+        <button class="btn-export" type="button" data-export="csv" data-scope="property">CSV</button>
+        <button class="btn-export" type="button" data-export="xls" data-scope="property">Excel</button>
+        <button class="btn-export" type="button" data-export="print" data-scope="property">Print</button>
       </div>
     </div>
+  </section>
+
+  <section class="card" id="planCard">
+    <div class="card-head">
+      <h2>Floor plan</h2>
+      <div class="plan-toolbar" id="planToolbar"></div>
+    </div>
+    <div class="canvas-toolbar">
+      <button type="button" class="icon-btn" id="canvasAddRoom">+ Add room</button>
+      <button type="button" class="icon-btn" id="autoArrangeBtn">Auto-arrange</button>
+      <button type="button" class="icon-btn" id="fitViewBtn">Fit</button>
+      <label class="canvas-toggle"><input type="checkbox" id="gridToggle" checked> Grid</label>
+      <label class="canvas-toggle">Snap
+        <select id="snapSelect">
+          <option value="0">off</option>
+          <option value="10">10cm</option>
+          <option value="25" selected>25cm</option>
+          <option value="50">50cm</option>
+          <option value="100">100cm</option>
+        </select>
+      </label>
+      <span class="canvas-zoom" id="zoomDisplay">100%</span>
+    </div>
+    <div class="canvas-shell" id="canvasShell">
+      <svg id="floorCanvas" role="img" aria-label="Interactive floor plan" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id="gridPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+          </pattern>
+          <pattern id="gridSubPattern" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f1f5f9" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect class="canvas-bg" x="-20000" y="-20000" width="40000" height="40000" fill="#fbfdff"/>
+        <rect class="canvas-grid-sub" x="-20000" y="-20000" width="40000" height="40000" fill="url(#gridSubPattern)"/>
+        <rect class="canvas-grid" x="-20000" y="-20000" width="40000" height="40000" fill="url(#gridPattern)"/>
+        <g id="roomsLayer"></g>
+      </svg>
+      <div class="canvas-empty" id="canvasEmpty" hidden><p>No rooms yet — add one below or via the toolbar.</p></div>
+    </div>
+    <p class="canvas-hint">Drag a room to move it. Drag its handles to resize. Click to select, double-click to edit, press Delete to remove. Scroll or pinch to zoom, drag empty space to pan.</p>
   </section>
 
   <section class="card" id="intakeCard">
@@ -533,27 +509,13 @@
       <h2>Room intake</h2>
       <span class="hint" id="modeHint">New room</span>
     </div>
-
     <div class="segmented" id="modeToggle" role="tablist" aria-label="Measurement method">
-      <button type="button" role="tab" data-mode="manual" aria-selected="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16 16 6l2 2L8 18z"/><path d="M14 8l2 2"/></svg>
-        Manual entry
-      </button>
-      <button type="button" role="tab" data-mode="trace" aria-selected="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
-        Trace with phone
-      </button>
+      <button type="button" role="tab" data-mode="manual" aria-selected="true">Manual entry</button>
+      <button type="button" role="tab" data-mode="trace" aria-selected="false">Trace with phone</button>
     </div>
-
     <div class="trace-panel" id="tracePanel" hidden>
-      <div class="trace-head">
-        <span class="sensor-dot" id="sensorDot"></span>
-        <span id="sensorStatus">Checking sensors…</span>
-      </div>
-      <p class="trace-hint" id="traceHint">
-        Walk the room holding your phone. Tap <b>Mark point</b> at each corner — DataHub turns the
-        walked distances into the room's measurements.
-      </p>
+      <div class="trace-head"><span class="sensor-dot" id="sensorDot"></span><span id="sensorStatus">Checking sensors…</span></div>
+      <p class="trace-hint" id="traceHint">Walk the room holding your phone. Tap <b>Mark point</b> at each corner.</p>
       <button type="button" class="btn btn-primary" id="enableSensors" hidden>Enable motion sensors</button>
       <button type="button" class="btn btn-primary" id="startTrace">Start tracing</button>
       <div id="traceActive" hidden>
@@ -569,22 +531,18 @@
           <button type="button" class="btn btn-ghost" id="stopTrace">Stop</button>
         </div>
       </div>
-      <div class="trace-result" id="traceResult" hidden aria-live="polite"></div>
+      <div class="trace-result" id="traceResult" hidden></div>
       <div class="stride-row">
         <label for="strideInput">Stride length</label>
         <input type="number" id="strideInput" step="0.01" min="0.30" max="1.50" value="0.72">
         <span><span id="strideUnit">m</span> — adjust to match your pace</span>
       </div>
     </div>
-
     <form id="roomForm" novalidate autocomplete="off">
       <div class="field">
         <label class="field-label" for="roomName">Room name</label>
-        <span class="input-wrap input-wrap--plain">
-          <input type="text" id="roomName" placeholder="e.g. Master bedroom" maxlength="60">
-        </span>
+        <span class="input-wrap input-wrap--plain"><input type="text" id="roomName" placeholder="e.g. Master bedroom" maxlength="60"></span>
       </div>
-
       <div class="field" style="margin-top:14px">
         <label class="field-label" for="roomType">Room type</label>
         <select class="plain-select" id="roomType">
@@ -597,55 +555,26 @@
           <option value="other">Other</option>
         </select>
       </div>
-
       <div class="field" style="margin-top:14px">
         <span class="field-label" id="shapeLabel">Shape</span>
         <div class="shapes" id="shapePicker" role="radiogroup" aria-labelledby="shapeLabel">
-          <button type="button" class="shape" data-shape="rect" role="radio" aria-checked="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg>
-            <span>Rectangle</span>
-          </button>
-          <button type="button" class="shape" data-shape="circle" role="radio" aria-checked="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
-            <span>Circle</span>
-          </button>
-          <button type="button" class="shape" data-shape="triangle" role="radio" aria-checked="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 20.5 19.5H3.5z"/></svg>
-            <span>Triangle</span>
-          </button>
+          <button type="button" class="shape" data-shape="rect" role="radio" aria-checked="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/></svg><span>Rectangle</span></button>
+          <button type="button" class="shape" data-shape="circle" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><span>Circle</span></button>
+          <button type="button" class="shape" data-shape="triangle" role="radio" aria-checked="false"><svg viewBox="0 0 24 24"><path d="M12 4.5 20.5 19.5H3.5z"/></svg><span>Triangle</span></button>
         </div>
       </div>
-
       <div id="shapeFields" style="display:grid;gap:12px;margin-top:14px"></div>
-
-      <!-- openings -->
       <div class="field" style="margin-top:14px">
         <span class="field-label">Openings</span>
         <div id="openingsContainer" style="display:grid;gap:8px"></div>
         <button type="button" class="btn btn-ghost" id="addDoorBtn" style="padding:8px 12px;font-size:12px;margin-top:6px">+ Add door</button>
         <button type="button" class="btn btn-ghost" id="addWindowBtn" style="padding:8px 12px;font-size:12px;margin-top:6px">+ Add window</button>
       </div>
-
-      <!-- nesting -->
       <div class="field" style="margin-top:14px">
         <label class="field-label" for="parentSelect">Contained in <em class="opt">optional</em></label>
-        <select class="plain-select" id="parentSelect">
-          <option value="">None — top-level room</option>
-        </select>
+        <select class="plain-select" id="parentSelect"><option value="">None — top-level room</option></select>
       </div>
-      <div class="field" style="margin-top:10px">
-        <label class="field-label" for="positionSelect">Position inside parent</label>
-        <select class="plain-select" id="positionSelect">
-          <option value="center">Center</option>
-          <option value="top-left">Top left</option>
-          <option value="top-right">Top right</option>
-          <option value="bottom-left">Bottom left</option>
-          <option value="bottom-right">Bottom right</option>
-        </select>
-      </div>
-
-      <div class="summary" id="summaryCard" aria-live="polite" style="margin-top:16px"></div>
-
+      <div class="summary" id="summaryCard" style="margin-top:16px"></div>
       <div class="form-actions" style="margin-top:14px">
         <button type="submit" class="btn btn-primary" id="commitBtn">Add room</button>
         <button type="button" class="btn btn-ghost" id="cancelEdit" hidden>Cancel</button>
@@ -654,10 +583,7 @@
   </section>
 
   <section class="card" id="inventoryCard">
-    <div class="card-head">
-      <h2>Rooms</h2>
-      <span class="hint" id="invCount">0</span>
-    </div>
+    <div class="card-head"><h2>Rooms</h2><span class="hint" id="invCount">0</span></div>
     <ul class="room-list" id="inventoryList"></ul>
     <div class="empty" id="emptyState">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8.5L12 3l9 5.5V21"/><path d="M9.5 21v-6.5h5V21"/></svg>
@@ -669,11 +595,9 @@
 
 <footer class="wrap footer">DataHub · architectural 2D plans, stored locally</footer>
 
-<!-- modals -->
 <div class="modal" id="sheetModal" hidden>
   <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Room sheet">
-    <div class="modal-bar">
-      <strong>Room sheet</strong>
+    <div class="modal-bar"><strong>Room sheet</strong>
       <div class="modal-actions">
         <button type="button" class="icon-btn" id="modalPrint">Print</button>
         <button type="button" class="icon-btn" id="modalClose">Close</button>
@@ -685,10 +609,7 @@
 
 <div class="modal" id="moveModal" hidden>
   <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-label="Move room">
-    <div class="modal-bar">
-      <strong>Move room</strong>
-      <button type="button" class="icon-btn" id="moveClose">Close</button>
-    </div>
+    <div class="modal-bar"><strong>Move room</strong><button type="button" class="icon-btn" id="moveClose">Close</button></div>
     <div class="modal-body">
       <p class="move-hint">Choose the property to move this room into:</p>
       <div class="move-list" id="moveList"></div>
@@ -698,22 +619,15 @@
 
 <div class="modal" id="propFormModal" hidden>
   <div class="modal-inner modal-inner--sm" role="dialog" aria-modal="true" aria-labelledby="propFormTitle">
-    <div class="modal-bar">
-      <strong id="propFormTitle">New property</strong>
-      <button type="button" class="icon-btn" id="propFormClose">Close</button>
-    </div>
+    <div class="modal-bar"><strong id="propFormTitle">New property</strong><button type="button" class="icon-btn" id="propFormClose">Close</button></div>
     <form class="modal-body" id="propForm" novalidate autocomplete="off">
       <label class="field">
         <span class="field-label">Property name</span>
-        <span class="input-wrap input-wrap--plain">
-          <input type="text" id="propName" placeholder="e.g. 12 Oak Street" maxlength="80">
-        </span>
+        <span class="input-wrap input-wrap--plain"><input type="text" id="propName" placeholder="e.g. 12 Oak Street" maxlength="80"></span>
       </label>
       <label class="field" style="margin-top:12px">
         <span class="field-label">Address <em class="opt">optional</em></span>
-        <span class="input-wrap input-wrap--plain">
-          <input type="text" id="propAddress" placeholder="e.g. Bristol, BS1 4QA" maxlength="120">
-        </span>
+        <span class="input-wrap input-wrap--plain"><input type="text" id="propAddress" placeholder="e.g. Bristol, BS1 4QA" maxlength="120"></span>
       </label>
       <div class="form-actions" style="margin-top:16px">
         <button type="submit" class="btn btn-primary" id="propFormSubmit">Create</button>
@@ -732,8 +646,7 @@
 
   var STORAGE_KEY = 'datahub.v2';
   var V1_KEY = 'datahub.inventory.v1';
-  var FT2 = 10.7639104167;
-  var WALL_T = 0.12; // metres
+  var WALL_T = 0.12;
 
   var UNITS = {
     m:  { short: 'm',  area: 'm²',  factor: 1,            dec: 2, areaDec: 2 },
@@ -767,18 +680,9 @@
     other:       { fill: '#f8fafc', wall: '#475569' }
   };
 
-  /* ---------- helpers ---------- */
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function trimZeros(s) {
-    if (s.indexOf('.') > -1) s = s.replace(/\.?0+$/, '');
-    return s;
-  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
   function fmtNum(n, dec) {
     if (!isFinite(n)) return '—';
     var s = n.toFixed(dec);
@@ -787,680 +691,686 @@
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return parts.join('.');
   }
-  function round(n, d) {
-    d = (d === undefined) ? 3 : d;
-    if (!Number.isFinite(n)) return 0;
-    var p = Math.pow(10, d);
-    return Math.round(n * p) / p;
-  }
+  function round(n, d) { d = (d === undefined) ? 3 : d; if (!Number.isFinite(n)) return 0; var p = Math.pow(10, d); return Math.round(n * p) / p; }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-  function stamp() {
-    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
-           '-' + p(d.getHours()) + p(d.getMinutes());
-  }
-  function dist2d(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-  function formatTime(ms) {
-    var s = Math.floor(ms / 1000);
-    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-  }
+  function stamp() { var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()); }
+  function formatTime(ms) { var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
   function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   function validRoom(r) { return r && r.id && r.shape && SHAPES[r.shape] && typeof r.area === 'number'; }
   function validProperty(p) { return p && p.id && typeof p.name === 'string' && Array.isArray(p.rooms); }
+  function clipText(str, n) { str = String(str == null ? '' : str); return str.length > n ? str.slice(0, n-1) + '…' : str; }
 
-  /* ---------- state ---------- */
   var state = {
-    properties: [],
-    currentPropertyId: null,
-    shape: 'rect',
-    mode: 'manual',
-    unit: 'm',
-    stride: 0.72,
-    editingRoomId: null,
-    editingPropertyId: null,
-    draft: { rect: {}, circle: {}, triangle: {} }
+    properties: [], currentPropertyId: null,
+    shape: 'rect', mode: 'manual', unit: 'm', stride: 0.72,
+    editingRoomId: null, editingPropertyId: null,
+    draft: { rect: {}, circle: {}, triangle: {} },
+    draftParentId: ''
   };
 
   var els = {};
+  var canvas = {
+    svg: null, roomsLayer: null,
+    viewBox: { x: -100, y: -100, w: 900, h: 700 },
+    defaultView: { x: -100, y: -100, w: 900, h: 700 },
+    PPM: 40,
+    snapCm: 25,
+    showGrid: true,
+    selectedId: null,
+    drag: null
+  };
+  var trace = { active:false, startTime:0, steps:0, distance:0, points:[], lastStepTime:0, heading:null, sensorReady:false, motionHandler:null, orientHandler:null, timerId:null };
 
-  /* ---------- unit formatters ---------- */
-  function fmtLen(m) {
-    if (!isFinite(m)) return '—';
-    var u = UNITS[state.unit];
-    return fmtNum(m * u.factor, u.dec) + ' ' + u.short;
-  }
-  function fmtLen3(m) {
-    if (!isFinite(m)) return '—';
-    var u = UNITS[state.unit];
-    return fmtNum(m * u.factor, 3) + ' ' + u.short;
-  }
-  function lenNum(m) {
-    if (!isFinite(m)) return '—';
-    var u = UNITS[state.unit];
-    return fmtNum(m * u.factor, u.dec);
-  }
-  function fmtAreaIn(m2, key) {
-    if (!isFinite(m2)) return '—';
-    var u = UNITS[key];
-    return fmtNum(m2 * u.factor * u.factor, u.areaDec) + ' ' + u.area;
-  }
+  function fmtLen(m) { if (!isFinite(m)) return '—'; var u = UNITS[state.unit]; return fmtNum(m*u.factor, u.dec) + ' ' + u.short; }
+  function lenNum(m) { if (!isFinite(m)) return '—'; var u = UNITS[state.unit]; return fmtNum(m*u.factor, u.dec); }
+  function fmtAreaIn(m2, key) { if (!isFinite(m2)) return '—'; var u = UNITS[key]; return fmtNum(m2*u.factor*u.factor, u.areaDec) + ' ' + u.area; }
   function fmtArea(m2) { return fmtAreaIn(m2, state.unit); }
-  function secondaryArea(m2) {
-    var imperial = (state.unit === 'ft' || state.unit === 'in');
-    return imperial ? fmtAreaIn(m2, 'm') : fmtAreaIn(m2, 'ft');
-  }
-
-  /* ---------- geometry ---------- */
-  function angleOpposite(a, b, c) {
-    var cos = (b * b + c * c - a * a) / (2 * b * c);
-    cos = Math.max(-1, Math.min(1, cos));
-    return Math.acos(cos) * 180 / Math.PI;
-  }
-  function triType(a, b, c) {
-    var eq = function (x, y) { return Math.abs(x - y) < 0.005; };
-    if (eq(a, b) && eq(b, c)) return 'Equilateral';
-    if (eq(a, b) || eq(b, c) || eq(a, c)) return 'Isosceles';
-    return 'Scalene';
-  }
+  function secondaryArea(m2) { var imp = (state.unit === 'ft' || state.unit === 'in'); return imp ? fmtAreaIn(m2, 'm') : fmtAreaIn(m2, 'ft'); }
+  function angleOpposite(a,b,c) { var cos = (b*b+c*c-a*a)/(2*b*c); cos = Math.max(-1, Math.min(1, cos)); return Math.acos(cos)*180/Math.PI; }
+  function triType(a,b,c) { var eq = function(x,y){ return Math.abs(x-y) < 0.005; }; if (eq(a,b) && eq(b,c)) return 'Equilateral'; if (eq(a,b) || eq(b,c) || eq(a,c)) return 'Isosceles'; return 'Scalene'; }
 
   function readValues() {
     var cfg = SHAPES[state.shape];
     var d = state.draft[state.shape] || {};
     var v = {};
-    cfg.fields.forEach(function (f) {
-      var x = d[f.key];
-      v[f.key] = (x === undefined || x === null) ? NaN : x;
-    });
+    cfg.fields.forEach(function (f) { var x = d[f.key]; v[f.key] = (x === undefined || x === null || !isFinite(x)) ? NaN : x; });
     return v;
   }
 
   function compute() {
-    var shape = state.shape;
-    var v = readValues();
-    var rows = [], notes = [];
+    var shape = state.shape, v = readValues(), rows = [], notes = [];
     var area = NaN, perimeter = NaN, ok = false, status = 'none';
-
     if (shape === 'rect') {
       var L = v.length, W = v.width, D = v.diagonal;
       if (L > 0 && W > 0) {
-        area = L * W; perimeter = 2 * (L + W);
-        ok = true; status = 'ok';
+        area = L*W; perimeter = 2*(L+W); ok = true; status = 'ok';
         var diag = Math.hypot(L, W);
         rows.push(['Perimeter', fmtLen(perimeter)]);
         rows.push(['Pythagoras diagonal √(L²+W²)', fmtLen(diag)]);
         if (D > 0) {
-          var diff = Math.abs(D - diag);
-          var tol = Math.max(0.02, diag * 0.01);
+          var diff = Math.abs(D - diag), tol = Math.max(0.02, diag*0.01);
           rows.push(['Measured diagonal', fmtLen(D)]);
-          if (diff <= tol) {
-            notes.push({ t: 'ok', text: 'Right angle verified — measured diagonal ' + fmtLen(D) +
-              ' matches √(L²+W²) = ' + fmtLen(diag) + ' (Δ ' + fmtLen3(diff) + ').' });
-          } else {
-            status = 'warn';
-            notes.push({ t: 'warn', text: 'Corner out of square — measured diagonal differs by ' +
-              fmtLen(diff) + ' (' + ((diff / diag) * 100).toFixed(2) + '%).' });
-          }
-        } else {
-          notes.push({ t: 'info', text: 'Optional: enter a measured diagonal to verify the 90° corners using Pythagoras.' });
-        }
-      } else {
-        notes.push({ t: 'muted', text: 'Enter length and width to calculate the area.' });
-      }
+          if (diff <= tol) notes.push({ t:'ok', text:'Right angle verified — diagonal matches √(L²+W²).' });
+          else { status = 'warn'; notes.push({ t:'warn', text:'Corner out of square — diagonal differs by ' + fmtLen(diff) + ' (' + ((diff/diag)*100).toFixed(2) + '%).' }); }
+        } else notes.push({ t:'info', text:'Optional: enter a measured diagonal to verify 90° corners.' });
+      } else notes.push({ t:'muted', text:'Enter length and width to calculate the area.' });
     } else if (shape === 'circle') {
       var dia = v.diameter;
       if (dia > 0) {
-        var r = dia / 2;
-        area = Math.PI * r * r; perimeter = Math.PI * dia;
-        ok = true; status = 'ok';
+        var r = dia/2; area = Math.PI*r*r; perimeter = Math.PI*dia; ok = true; status = 'ok';
         rows.push(['Radius (⌀ ÷ 2)', fmtLen(r)]);
         rows.push(['Circumference π·⌀', fmtLen(perimeter)]);
-        notes.push({ t: 'info', text: 'Area derived from diameter: π × (' + fmtLen(dia) + ' ÷ 2)² = ' + fmtArea(area) + '.' });
-      } else {
-        notes.push({ t: 'muted', text: 'Enter the diameter to derive the circular area.' });
-      }
+        notes.push({ t:'info', text:'Area derived from diameter.' });
+      } else notes.push({ t:'muted', text:'Enter the diameter to derive the circular area.' });
     } else {
       var a = v.a, b = v.b, c = v.c;
-      if (a > 0 && b > 0 && c > 0) {
-        if (a + b > c && a + c > b && b + c > a) {
-          var s = (a + b + c) / 2;
-          area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
-          perimeter = a + b + c;
+      if (a>0 && b>0 && c>0) {
+        if (a+b>c && a+c>b && b+c>a) {
+          var s = (a+b+c)/2; area = Math.sqrt(Math.max(0, s*(s-a)*(s-b)*(s-c))); perimeter = a+b+c;
           ok = true; status = 'ok';
-          var sorted = [a, b, c].sort(function (x, y) { return x - y; });
+          var sorted = [a,b,c].sort(function(x,y){return x-y;});
           var x = sorted[0], y = sorted[1], z = sorted[2];
           var hyp = Math.hypot(x, y);
-          var d2 = Math.abs(z - hyp);
-          var tol2 = Math.max(0.02, z * 0.01);
+          var d2 = Math.abs(z - hyp), tol2 = Math.max(0.02, z*0.01);
           rows.push(['Semi-perimeter s', fmtLen(s)]);
           rows.push(['Perimeter', fmtLen(perimeter)]);
-          rows.push(['Angles α / β / γ',
-            angleOpposite(a, b, c).toFixed(1) + '° / ' +
-            angleOpposite(b, c, a).toFixed(1) + '° / ' +
-            angleOpposite(c, a, b).toFixed(1) + '°']);
-          rows.push(['Triangle type', triType(a, b, c)]);
-          if (d2 <= tol2) {
-            notes.push({ t: 'ok', text: 'Right angle verified — ' + fmtLen(x) + '² + ' + fmtLen(y) +
-              '² = ' + fmtLen(z) + '² (Pythagoras).' });
-          } else {
-            status = 'warn';
-            notes.push({ t: 'warn', text: 'No right angle — longest side ' + fmtLen(z) + ' vs ' +
-              fmtLen(hyp) + ' expected. Area triangulated with Heron\'s formula.' });
-          }
-        } else {
-          notes.push({ t: 'err', text: 'These sides cannot form a triangle — the triangle inequality fails.' });
-        }
-      } else {
-        notes.push({ t: 'muted', text: 'Enter all three side lengths to triangulate the space.' });
-      }
+          rows.push(['Angles α/β/γ', angleOpposite(a,b,c).toFixed(1)+'° / '+angleOpposite(b,c,a).toFixed(1)+'° / '+angleOpposite(c,a,b).toFixed(1)+'°']);
+          rows.push(['Triangle type', triType(a,b,c)]);
+          if (d2 <= tol2) notes.push({ t:'ok', text:'Right angle verified.' });
+          else { status = 'warn'; notes.push({ t:'warn', text:'No right angle — area triangulated with Heron\'s formula.' }); }
+        } else notes.push({ t:'err', text:'These sides cannot form a triangle.' });
+      } else notes.push({ t:'muted', text:'Enter all three side lengths to triangulate the space.' });
     }
-    return { ok: ok, area: area, perimeter: perimeter, rows: rows, notes: notes, status: status };
+    return { ok:ok, area:area, perimeter:perimeter, rows:rows, notes:notes, status:status };
   }
 
-  /* ---------- bounding boxes ---------- */
   function getRoomBBox(room) {
     var i = room.inputs || {};
     if (room.shape === 'rect') return { w: i.length, h: i.width };
     if (room.shape === 'circle') return { w: i.diameter, h: i.diameter };
     var a = i.a, b = i.b, c = i.c;
-    var s = (a + b + c) / 2;
-    var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
+    var s = (a+b+c)/2;
+    var area = Math.sqrt(Math.max(0, s*(s-a)*(s-b)*(s-c)));
     var longest = Math.max(a, b, c);
-    var height = 2 * area / longest;
+    var height = 2*area/longest;
     return { w: longest, h: height };
   }
 
   function roomArea(room) { return room.area || 0; }
 
-  /* ---------- containment ---------- */
-  function bboxContains(parentBox, childBox, margin) {
-    margin = margin || 0.10;
-    return (childBox.w + 2 * margin <= parentBox.w) &&
-           (childBox.h + 2 * margin <= parentBox.h);
-  }
-
   function buildContainmentTree(rooms) {
     var map = {};
-    rooms.forEach(function (r) {
-      map[r.id] = Object.assign({}, r, { children: [] });
-    });
-    var list = Object.values(map);
-    var assigned = {};
-
+    rooms.forEach(function (r) { map[r.id] = Object.assign({}, r, { children: [] }); });
+    var list = Object.values(map), assigned = {};
     list.forEach(function (r) {
-      if (r.parentId && map[r.parentId] && r.parentId !== r.id) {
-        map[r.parentId].children.push(r);
-        assigned[r.id] = true;
-      }
+      if (r.parentId && map[r.parentId] && r.parentId !== r.id) { map[r.parentId].children.push(r); assigned[r.id] = true; }
     });
-
     var roots = [];
     list.forEach(function (r) {
       if (assigned[r.id]) return;
       var best = null;
-      list.forEach(function (other) {
-        if (other.id === r.id) return;
-        if (other.parentId === r.id) return;
-        if (bboxContains(getRoomBBox(other), getRoomBBox(r))) {
-          if (!best || roomArea(other) < roomArea(best)) best = other;
+      list.forEach(function (o) {
+        if (o.id === r.id) return;
+        if (o.parentId === r.id) return;
+        var parentBox = getRoomBBox(o), childBox = getRoomBBox(r);
+        if (childBox.w + 0.2 <= parentBox.w && childBox.h + 0.2 <= parentBox.h) {
+          if (!best || roomArea(o) < roomArea(best)) best = o;
         }
       });
-      if (best) {
-        best.children.push(r);
-        assigned[r.id] = true;
-      } else {
-        roots.push(r);
-      }
+      if (best) { best.children.push(r); assigned[r.id] = true; }
+      else roots.push(r);
     });
-
-    list.forEach(function (r) {
-      if (!assigned[r.id] && roots.indexOf(r) === -1) roots.push(r);
-    });
-
+    list.forEach(function (r) { if (!assigned[r.id] && roots.indexOf(r) === -1) roots.push(r); });
     return roots;
   }
 
-  /* ---------- clip text ---------- */
-  function clipText(str, n) {
-    str = String(str == null ? '' : str);
-    return str.length > n ? str.slice(0, n - 1) + '…' : str;
+  /* ========== triangle vertices ========== */
+  function triangleVertices(room, px, py, pw, ph, PPM) {
+    var i = room.inputs;
+    var sides = [i.a, i.b, i.c].sort(function (x, y) { return x - y; });
+    var a = sides[0], b = sides[1], c = sides[2];
+    var x3 = (b*b + c*c - a*a) / (2*c);
+    var y3sq = b*b - x3*x3;
+    var y3 = y3sq > 0 ? Math.sqrt(y3sq) : 0;
+    return [
+      { x: px, y: py + ph },
+      { x: px + pw, y: py + ph },
+      { x: px + x3 * PPM, y: py + ph - y3 * PPM }
+    ];
   }
 
-  /* ---------- SVG text helper ---------- */
-  function svgText(x, y, str, cls, anchor, extra) {
-    return '<text x="' + x + '" y="' + y + '" class="' + cls + '" text-anchor="' +
-      (anchor || 'middle') + '"' + (extra || '') + '>' + esc(str) + '</text>';
-  }
-
-  /* ---------- architectural room renderer ---------- */
-  function renderRoomArchitectural(room, maxW, maxH) {
-    var bbox = getRoomBBox(room);
-    var aspect = bbox.w / bbox.h;
-    var w = maxW, h = maxW / aspect;
-    if (h > maxH) { h = maxH; w = maxH * aspect; }
-
-    var i = room.inputs || {};
-    var type = room.roomType || 'other';
-    var colors = ROOM_COLORS[type] || ROOM_COLORS.other;
-    var wallT = Math.min(WALL_T * (w / bbox.w), 8); // scaled wall thickness in px
-    var svg = '';
-
-    // ---- wall + floor shape ----
-    if (room.shape === 'rect') {
-      var L = i.length, Wd = i.width;
-      if (!(L > 0 && Wd > 0)) return { w: 80, h: 60, svg: '<text x="0" y="30" font-size="10" fill="#94a3b8">No size</text>' };
-      var rw = w, rh = h;
-      // outer wall
-      svg += '<rect x="0" y="0" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) +
-             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" stroke-linejoin="round" rx="3"/>';
-      // inner floor
-      var t = wallT;
-      svg += '<rect x="' + t.toFixed(1) + '" y="' + t.toFixed(1) +
-             '" width="' + (rw - 2*t).toFixed(1) + '" height="' + (rh - 2*t).toFixed(1) +
-             '" fill="' + colors.fill + '" stroke="none" rx="1"/>';
-    } else if (room.shape === 'circle') {
-      var d = i.diameter;
-      if (!(d > 0)) return { w: 80, h: 60, svg: '<text x="0" y="30" font-size="10" fill="#94a3b8">No size</text>' };
-      var R = Math.min(w, h) / 2;
-      svg += '<circle cx="' + (w/2).toFixed(1) + '" cy="' + (h/2).toFixed(1) + '" r="' + R.toFixed(1) +
-             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>';
-      var rInner = R - wallT;
-      if (rInner > 0) {
-        svg += '<circle cx="' + (w/2).toFixed(1) + '" cy="' + (h/2).toFixed(1) + '" r="' + rInner.toFixed(1) +
-               '" fill="' + colors.fill + '" stroke="none"/>';
-      }
-    } else {
-      // triangle
-      var a = i.a, b = i.b, c = i.c;
-      var s = (a + b + c) / 2;
-      var area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
-      var longest = Math.max(a, b, c);
-      var triH = 2 * area / longest;
-      var px = (b * b + c * c - a * a) / (2 * c);
-      var py2 = b * b - px * px;
-      var py = py2 > 0 ? Math.sqrt(py2) : 0;
-      var sx = w / Math.max(longest, 1e-6);
-      var sy = h / Math.max(py, 1e-6);
-      var A = { x: 0, y: h };
-      var B = { x: w, y: h };
-      var C = { x: px * sx, y: h - py * sy };
-      svg += '<polygon points="' + A.x.toFixed(1) + ',' + A.y.toFixed(1) + ' ' +
-             B.x.toFixed(1) + ',' + B.y.toFixed(1) + ' ' +
-             C.x.toFixed(1) + ',' + C.y.toFixed(1) +
-             '" fill="#e2e8f0" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>';
-      // inner triangle (simplified: scale towards centroid)
-      var G = { x: (A.x + B.x + C.x) / 3, y: (A.y + B.y + C.y) / 3 };
-      function shrink(P) {
-        var dx = P.x - G.x, dy = P.y - G.y;
-        var len = Math.hypot(dx, dy) || 1;
-        return { x: P.x - dx / len * wallT, y: P.y - dy / len * wallT };
-      }
-      var A2 = shrink(A), B2 = shrink(B), C2 = shrink(C);
-      svg += '<polygon points="' + A2.x.toFixed(1) + ',' + A2.y.toFixed(1) + ' ' +
-             B2.x.toFixed(1) + ',' + B2.y.toFixed(1) + ' ' +
-             C2.x.toFixed(1) + ',' + C2.y.toFixed(1) +
-             '" fill="' + colors.fill + '" stroke="none"/>';
-    }
-
-    // ---- door / window openings ----
-    (room.openings || []).forEach(function (op) {
-      if (op.type === 'door') {
-        svg += drawDoor(op, w, h, bbox);
-      } else if (op.type === 'window') {
-        svg += drawWindow(op, w, h, bbox);
-      }
-    });
-
-    // ---- fixtures ----
-    (room.fixtures || []).forEach(function (fx) {
-      svg += drawFixture(fx, w, h, bbox);
-    });
-
-    // ---- labels ----
-    var label = clipText(room.name || 'Room', 22);
-    var areaLabel = fmtArea(room.area);
-    svg += '<text x="' + (w/2).toFixed(1) + '" y="' + (h/2 - 4).toFixed(1) +
-           '" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" font-family="inherit">' +
-           esc(label) + '</text>';
-    if (h > 44) {
-      svg += '<text x="' + (w/2).toFixed(1) + '" y="' + (h/2 + 12).toFixed(1) +
-             '" text-anchor="middle" font-size="9" font-weight="600" fill="#64748b" font-family="inherit">' +
-             esc(areaLabel) + '</text>';
-    }
-
-    // ---- children ----
-    var children = (room.children || []).slice();
-    if (children.length) {
-      children.sort(function (a, b) { return roomArea(b) - roomArea(a); });
-      var pad = Math.min(w, h) * 0.10;
-      var innerW = w - 2 * pad;
-      var innerH = h - 2 * pad;
-      var cols = Math.ceil(Math.sqrt(children.length));
-      var rows = Math.ceil(children.length / cols);
-      var cellW = innerW / cols;
-      var cellH = innerH / rows;
-      var childMaxW = Math.max(cellW * 0.85, 10);
-      var childMaxH = Math.max(cellH * 0.85, 10);
-
-      children.forEach(function (child, idx) {
-        var cl = renderRoomArchitectural(child, childMaxW, childMaxH);
-        var col = idx % cols;
-        var row = Math.floor(idx / cols);
-        var cx = pad + col * cellW + (cellW - cl.w) / 2;
-        var cy = pad + row * cellH + (cellH - cl.h) / 2;
-        svg += '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' + cl.svg + '</g>';
-      });
-    }
-
-    return { w: w, h: h, svg: svg };
-  }
-
-  /* ---------- door ---------- */
+  /* ========== openings (from original) ========== */
   function drawDoor(op, w, h, bbox) {
-    var wall = op.wall || 'bottom';
-    var offset = op.offset || 1.0;
-    var width = op.width || 0.9;
-    var swing = op.swing || 'in-left';
-    var scaleX = w / bbox.w;
-    var scaleY = h / bbox.h;
+    var wall = op.wall || 'bottom', offset = op.offset || 1.0, width = op.width || 0.9;
+    var scaleX = w / bbox.w, scaleY = h / bbox.h;
     var pxWidth = width * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
     var pxOffset = offset * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
-    var t = WALL_T * scaleX;
-    var s = '';
-
+    var t = Math.min(WALL_T * scaleX, 8), s = '';
     if (wall === 'bottom') {
-      var x1 = pxOffset, x2 = pxOffset + pxWidth;
-      var y = h;
-      s += '<rect x="' + x1.toFixed(1) + '" y="' + (y - t).toFixed(1) +
-           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
-           '" fill="' + '#fff' + '" stroke="none"/>';
-      s += '<path d="M' + x1.toFixed(1) + ',' + y.toFixed(1) +
-           ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
-           ' 0 0,0 ' + x2.toFixed(1) + ',' + y.toFixed(1) +
-           '" class="door-swing"/>';
-      s += '<line x1="' + x1.toFixed(1) + '" y1="' + y.toFixed(1) +
-           '" x2="' + x1.toFixed(1) + '" y2="' + (y - pxWidth).toFixed(1) +
-           '" class="door-leaf"/>';
+      var x1 = pxOffset, x2 = pxOffset + pxWidth, y = h;
+      s += '<rect x="'+x1.toFixed(1)+'" y="'+(y-t).toFixed(1)+'" width="'+pxWidth.toFixed(1)+'" height="'+t.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<path d="M'+x1.toFixed(1)+','+y.toFixed(1)+' A'+pxWidth.toFixed(1)+','+pxWidth.toFixed(1)+' 0 0,0 '+x2.toFixed(1)+','+y.toFixed(1)+'" class="door-swing"/>';
+      s += '<line x1="'+x1.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+x1.toFixed(1)+'" y2="'+(y-pxWidth).toFixed(1)+'" class="door-leaf"/>';
     } else if (wall === 'top') {
       var x1t = pxOffset, x2t = pxOffset + pxWidth;
-      s += '<rect x="' + x1t.toFixed(1) + '" y="0" width="' + pxWidth.toFixed(1) +
-           '" height="' + t.toFixed(1) + '" fill="#fff" stroke="none"/>';
-      s += '<path d="M' + x1t.toFixed(1) + ',0 A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
-           ' 0 0,1 ' + x2t.toFixed(1) + ',0" class="door-swing"/>';
-      s += '<line x1="' + x1t.toFixed(1) + '" y1="0" x2="' + x1t.toFixed(1) +
-           '" y2="' + pxWidth.toFixed(1) + '" class="door-leaf"/>';
+      s += '<rect x="'+x1t.toFixed(1)+'" y="0" width="'+pxWidth.toFixed(1)+'" height="'+t.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<path d="M'+x1t.toFixed(1)+',0 A'+pxWidth.toFixed(1)+','+pxWidth.toFixed(1)+' 0 0,1 '+x2t.toFixed(1)+',0" class="door-swing"/>';
+      s += '<line x1="'+x1t.toFixed(1)+'" y1="0" x2="'+x1t.toFixed(1)+'" y2="'+pxWidth.toFixed(1)+'" class="door-leaf"/>';
     } else if (wall === 'left') {
       var y1l = pxOffset, y2l = pxOffset + pxWidth;
-      s += '<rect x="0" y="' + y1l.toFixed(1) + '" width="' + t.toFixed(1) +
-           '" height="' + pxWidth.toFixed(1) + '" fill="#fff" stroke="none"/>';
-      s += '<path d="M0,' + y1l.toFixed(1) + ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
-           ' 0 0,0 0,' + y2l.toFixed(1) + '" class="door-swing"/>';
-      s += '<line x1="0" y1="' + y1l.toFixed(1) + '" x2="' + pxWidth.toFixed(1) +
-           '" y2="' + y1l.toFixed(1) + '" class="door-leaf"/>';
+      s += '<rect x="0" y="'+y1l.toFixed(1)+'" width="'+t.toFixed(1)+'" height="'+pxWidth.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<path d="M0,'+y1l.toFixed(1)+' A'+pxWidth.toFixed(1)+','+pxWidth.toFixed(1)+' 0 0,0 0,'+y2l.toFixed(1)+'" class="door-swing"/>';
+      s += '<line x1="0" y1="'+y1l.toFixed(1)+'" x2="'+pxWidth.toFixed(1)+'" y2="'+y1l.toFixed(1)+'" class="door-leaf"/>';
     } else {
-      var y1r = pxOffset, y2r = pxOffset + pxWidth;
-      var xr = w;
-      s += '<rect x="' + (xr - t).toFixed(1) + '" y="' + y1r.toFixed(1) +
-           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
-           '" fill="#fff" stroke="none"/>';
-      s += '<path d="M' + xr.toFixed(1) + ',' + y1r.toFixed(1) +
-           ' A' + pxWidth.toFixed(1) + ',' + pxWidth.toFixed(1) +
-           ' 0 0,1 ' + xr.toFixed(1) + ',' + y2r.toFixed(1) +
-           '" class="door-swing"/>';
-      s += '<line x1="' + xr.toFixed(1) + '" y1="' + y1r.toFixed(1) +
-           '" x2="' + (xr - pxWidth).toFixed(1) + '" y2="' + y1r.toFixed(1) +
-           '" class="door-leaf"/>';
+      var y1r = pxOffset, y2r = pxOffset + pxWidth, xr = w;
+      s += '<rect x="'+(xr-t).toFixed(1)+'" y="'+y1r.toFixed(1)+'" width="'+t.toFixed(1)+'" height="'+pxWidth.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<path d="M'+xr.toFixed(1)+','+y1r.toFixed(1)+' A'+pxWidth.toFixed(1)+','+pxWidth.toFixed(1)+' 0 0,1 '+xr.toFixed(1)+','+y2r.toFixed(1)+'" class="door-swing"/>';
+      s += '<line x1="'+xr.toFixed(1)+'" y1="'+y1r.toFixed(1)+'" x2="'+(xr-pxWidth).toFixed(1)+'" y2="'+y1r.toFixed(1)+'" class="door-leaf"/>';
     }
     return s;
   }
-
-  /* ---------- window ---------- */
   function drawWindow(op, w, h, bbox) {
-    var wall = op.wall || 'top';
-    var offset = op.offset || 1.0;
-    var width = op.width || 1.2;
-    var scaleX = w / bbox.w;
-    var scaleY = h / bbox.h;
+    var wall = op.wall || 'top', offset = op.offset || 1.0, width = op.width || 1.2;
+    var scaleX = w / bbox.w, scaleY = h / bbox.h;
     var pxWidth = width * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
     var pxOffset = offset * (wall === 'top' || wall === 'bottom' ? scaleX : scaleY);
-    var t = WALL_T * scaleX;
-    var s = '';
-
+    var t = Math.min(WALL_T * scaleX, 8), s = '';
     if (wall === 'top' || wall === 'bottom') {
-      var y = wall === 'top' ? 0 : h - t;
-      var x1 = pxOffset, x2 = pxOffset + pxWidth;
-      s += '<rect x="' + x1.toFixed(1) + '" y="' + y.toFixed(1) +
-           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
-           '" fill="#fff" stroke="none"/>';
-      // double-line glazing
-      s += '<line x1="' + x1.toFixed(1) + '" y1="' + (y + t * 0.3).toFixed(1) +
-           '" x2="' + x2.toFixed(1) + '" y2="' + (y + t * 0.3).toFixed(1) +
-           '" class="window-glass"/>';
-      s += '<line x1="' + x1.toFixed(1) + '" y1="' + (y + t * 0.7).toFixed(1) +
-           '" x2="' + x2.toFixed(1) + '" y2="' + (y + t * 0.7).toFixed(1) +
-           '" class="window-glass"/>';
-      // frame
-      s += '<rect x="' + x1.toFixed(1) + '" y="' + y.toFixed(1) +
-           '" width="' + pxWidth.toFixed(1) + '" height="' + t.toFixed(1) +
-           '" fill="none" class="window-frame"/>';
+      var y = wall === 'top' ? 0 : h - t, x1 = pxOffset, x2 = pxOffset + pxWidth;
+      s += '<rect x="'+x1.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+pxWidth.toFixed(1)+'" height="'+t.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<line x1="'+x1.toFixed(1)+'" y1="'+(y+t*0.3).toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+(y+t*0.3).toFixed(1)+'" class="window-glass"/>';
+      s += '<line x1="'+x1.toFixed(1)+'" y1="'+(y+t*0.7).toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+(y+t*0.7).toFixed(1)+'" class="window-glass"/>';
+      s += '<rect x="'+x1.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+pxWidth.toFixed(1)+'" height="'+t.toFixed(1)+'" fill="none" class="window-frame"/>';
     } else {
-      var x = wall === 'left' ? 0 : w - t;
-      var y1 = pxOffset, y2 = pxOffset + pxWidth;
-      s += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
-           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
-           '" fill="#fff" stroke="none"/>';
-      s += '<line x1="' + (x + t * 0.3).toFixed(1) + '" y1="' + y1.toFixed(1) +
-           '" x2="' + (x + t * 0.3).toFixed(1) + '" y2="' + y2.toFixed(1) +
-           '" class="window-glass"/>';
-      s += '<line x1="' + (x + t * 0.7).toFixed(1) + '" y1="' + y1.toFixed(1) +
-           '" x2="' + (x + t * 0.7).toFixed(1) + '" y2="' + y2.toFixed(1) +
-           '" class="window-glass"/>';
-      s += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) +
-           '" width="' + t.toFixed(1) + '" height="' + pxWidth.toFixed(1) +
-           '" fill="none" class="window-frame"/>';
+      var x = wall === 'left' ? 0 : w - t, y1 = pxOffset, y2 = pxOffset + pxWidth;
+      s += '<rect x="'+x.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+t.toFixed(1)+'" height="'+pxWidth.toFixed(1)+'" fill="#fff" stroke="none"/>';
+      s += '<line x1="'+(x+t*0.3).toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+(x+t*0.3).toFixed(1)+'" y2="'+y2.toFixed(1)+'" class="window-glass"/>';
+      s += '<line x1="'+(x+t*0.7).toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+(x+t*0.7).toFixed(1)+'" y2="'+y2.toFixed(1)+'" class="window-glass"/>';
+      s += '<rect x="'+x.toFixed(1)+'" y="'+y1.toFixed(1)+'" width="'+t.toFixed(1)+'" height="'+pxWidth.toFixed(1)+'" fill="none" class="window-frame"/>';
     }
     return s;
   }
 
-  /* ---------- fixtures ---------- */
-  function drawFixture(fx, w, h, bbox) {
-    var type = fx.type || 'toilet';
-    var wall = fx.wall || 'bottom';
-    var offset = fx.offset || 0.8;
-    var scaleX = w / bbox.w;
-    var scaleY = h / bbox.h;
+  /* ========== unified room render ========== */
+  function renderRoomInner(room, px, py, pw, ph, box, PPM) {
+    var colors = ROOM_COLORS[room.roomType] || ROOM_COLORS.other;
+    var strokeW = Math.max(2, WALL_T * PPM);
     var s = '';
-
-    // Position helper
-    var cx, cy;
-    if (wall === 'bottom') { cx = offset * scaleX; cy = h - 18; }
-    else if (wall === 'top') { cx = offset * scaleX; cy = 18; }
-    else if (wall === 'left') { cx = 18; cy = offset * scaleY; }
-    else { cx = w - 18; cy = offset * scaleY; }
-
-    var g = '<g class="fixture" transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">';
-
-    if (type === 'toilet') {
-      g += '<rect x="-7" y="-12" width="14" height="18" rx="3"/>';
-      g += '<circle cx="0" cy="-16" r="5" fill="#fff"/>';
-    } else if (type === 'sink') {
-      g += '<rect x="-8" y="-6" width="16" height="12" rx="2"/>';
-      g += '<ellipse cx="0" cy="0" rx="5" ry="4" fill="#fff"/>';
-    } else if (type === 'bath') {
-      g += '<rect x="-14" y="-8" width="28" height="16" rx="4"/>';
-      g += '<ellipse cx="-6" cy="0" rx="4" ry="3" fill="#fff"/>';
-    } else if (type === 'bed') {
-      g += '<rect x="-14" y="-20" width="28" height="30" rx="3"/>';
-      g += '<line x1="-12" y1="-14" x2="12" y2="-14" stroke="#334155" stroke-width="1"/>';
-    } else if (type === 'sofa') {
-      g += '<rect x="-16" y="-8" width="32" height="16" rx="4"/>';
-      g += '<rect x="-12" y="-4" width="24" height="8" rx="2" fill="#fff"/>';
-    } else if (type === 'table') {
-      g += '<rect x="-12" y="-8" width="24" height="16" rx="3"/>';
-      g += '<line x1="-8" y1="-4" x2="8" y2="-4" stroke="#334155" stroke-width="1"/>';
+    var shapeClasses = 'floor-shape';
+    if (room.shape === 'rect') {
+      s += '<rect class="'+shapeClasses+'" x="'+px.toFixed(1)+'" y="'+py.toFixed(1)+'" width="'+pw.toFixed(1)+'" height="'+ph.toFixed(1)+'" fill="'+colors.fill+'" stroke="'+colors.wall+'" stroke-width="'+strokeW.toFixed(2)+'" stroke-linejoin="round" rx="2"/>';
+    } else if (room.shape === 'circle') {
+      var cx = px + pw/2, cy = py + ph/2, r = Math.min(pw, ph)/2;
+      s += '<circle class="'+shapeClasses+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+colors.fill+'" stroke="'+colors.wall+'" stroke-width="'+strokeW.toFixed(2)+'"/>';
+    } else {
+      var verts = triangleVertices(room, px, py, pw, ph, PPM);
+      var pts = verts.map(function(v){ return v.x.toFixed(1)+','+v.y.toFixed(1); }).join(' ');
+      s += '<polygon class="'+shapeClasses+'" points="'+pts+'" fill="'+colors.fill+'" stroke="'+colors.wall+'" stroke-width="'+strokeW.toFixed(2)+'" stroke-linejoin="round"/>';
     }
-    g += '</g>';
-    return g;
+    (room.openings || []).forEach(function(op) {
+      var inner = op.type === 'door' ? drawDoor(op, pw, ph, box) : drawWindow(op, pw, ph, box);
+      s += '<g transform="translate('+px.toFixed(1)+','+py.toFixed(1)+')">'+inner+'</g>';
+    });
+    var cx = px + pw/2, cy = py + ph/2;
+    var nameSize = Math.max(10, Math.min(15, pw/15));
+    var areaSize = Math.max(9, Math.min(12, pw/20));
+    var label = clipText(room.name || 'Room', 22);
+    s += '<text x="'+cx.toFixed(1)+'" y="'+(cy-4).toFixed(1)+'" text-anchor="middle" font-size="'+nameSize.toFixed(1)+'" font-weight="800" fill="#0f172a" font-family="inherit" pointer-events="none">'+esc(label)+'</text>';
+    if (ph > 55) {
+      s += '<text x="'+cx.toFixed(1)+'" y="'+(cy+areaSize+2).toFixed(1)+'" text-anchor="middle" font-size="'+areaSize.toFixed(1)+'" font-weight="600" fill="#64748b" font-family="inherit" pointer-events="none">'+esc(fmtArea(room.area))+'</text>';
+    }
+    return s;
   }
 
-  /* ---------- composite property plan ---------- */
+  /* ========== static export rendering ========== */
   function buildPropertyPlanSVG(property) {
     var rooms = property.rooms || [];
     if (!rooms.length) return '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 0">No rooms to display</p>';
-
-    var roots = buildContainmentTree(rooms);
-    if (!roots.length) return '<p style="text-align:center;color:#94a3b8;font-size:13px;padding:24px 0">No rooms to display</p>';
-
-    var maxW = 260, maxH = 200;
-    var layouts = roots.map(function (r) { return renderRoomArchitectural(r, maxW, maxH); });
-    var spacing = 18;
-    var totalW = layouts.reduce(function (s, l) { return s + l.w + spacing; }, 0) - spacing;
-    var maxLayoutH = Math.max.apply(null, layouts.map(function (l) { return l.h; }));
-    var padding = 20;
-    var vbW = Math.max(totalW + 2 * padding, 300);
-    var vbH = Math.max(maxLayoutH + 2 * padding, 200);
-
-    var svg = '<svg class="diag" viewBox="0 0 ' + vbW + ' ' + vbH + '" role="img" aria-label="Property floor plan">';
-    var x = padding;
-    layouts.forEach(function (l) {
-      svg += '<g transform="translate(' + x + ',' + ((vbH - l.h) / 2).toFixed(1) + ')">' + l.svg + '</g>';
-      x += l.w + spacing;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    rooms.forEach(function (r) {
+      var box = getRoomBBox(r);
+      var rx = r.x || 0, ry = r.y || 0;
+      minX = Math.min(minX, rx); minY = Math.min(minY, ry);
+      maxX = Math.max(maxX, rx + box.w); maxY = Math.max(maxY, ry + box.h);
+    });
+    var pad = 0.6, PPM = 40;
+    var vbW = Math.max(300, (maxX - minX + 2*pad) * PPM);
+    var vbH = Math.max(200, (maxY - minY + 2*pad) * PPM);
+    var offX = -(minX - pad) * PPM, offY = -(minY - pad) * PPM;
+    var svg = '<svg class="diag" viewBox="0 0 '+vbW.toFixed(0)+' '+vbH.toFixed(0)+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Floor plan">';
+    svg += '<rect x="0" y="0" width="'+vbW.toFixed(0)+'" height="'+vbH.toFixed(0)+'" fill="#ffffff"/>';
+    rooms.forEach(function (r) {
+      var box = getRoomBBox(r);
+      var px = (r.x || 0) * PPM + offX;
+      var py = (r.y || 0) * PPM + offY;
+      var pw = box.w * PPM, ph = box.h * PPM;
+      svg += '<g>'+renderRoomInner(r, px, py, pw, ph, box, PPM)+'</g>';
     });
     svg += '</svg>';
     return svg;
   }
 
-  /* ---------- export SVG / PNG ---------- */
-  function exportPlanSVG() {
-    var prop = currentProperty();
-    if (!prop) return;
-    var svgContent = buildPropertyPlanSVG(prop);
-    // wrap in a standalone SVG
-    var wrapper = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600">' +
-      '<style>text{font-family:Arial,sans-serif}</style>' + svgContent + '</svg>';
-    download(wrapper, 'datahub-plan-' + stamp() + '.svg', 'image/svg+xml');
-    toast('Plan exported as SVG', 'ok');
+  /* ========== canvas ========== */
+  function updateViewBox() {
+    if (!canvas.svg) return;
+    canvas.svg.setAttribute('viewBox', canvas.viewBox.x.toFixed(2)+' '+canvas.viewBox.y.toFixed(2)+' '+canvas.viewBox.w.toFixed(2)+' '+canvas.viewBox.h.toFixed(2));
+    var zoomEl = $('#zoomDisplay');
+    if (zoomEl) {
+      var defaultW = canvas.defaultView.w;
+      zoomEl.textContent = Math.round((defaultW / canvas.viewBox.w) * 100) + '%';
+    }
+    var sub = $('#gridSubPattern'), main = $('#gridPattern');
+    if (sub) sub.setAttribute('width', canvas.snapCm ? (canvas.snapCm/100 * canvas.PPM).toFixed(1) : '0');
+    if (sub) sub.setAttribute('height', canvas.snapCm ? (canvas.snapCm/100 * canvas.PPM).toFixed(1) : '0');
   }
 
-  function exportPlanPNG() {
-    var prop = currentProperty();
-    if (!prop) return;
-    var svgContent = buildPropertyPlanSVG(prop);
-    var wrapper = '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">' +
-      '<style>text{font-family:Arial,sans-serif}</style>' + svgContent + '</svg>';
-    var blob = new Blob([wrapper], { type: 'image/svg+xml;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var img = new Image();
-    img.onload = function () {
-      var canvas = document.createElement('canvas');
-      canvas.width = 1000; canvas.height = 600;
-      var ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 1000, 600);
-      ctx.drawImage(img, 0, 0);
-      canvas.toBlob(function (pngBlob) {
-        var pngUrl = URL.createObjectURL(pngBlob);
-        var a = document.createElement('a');
-        a.href = pngUrl;
-        a.download = 'datahub-plan-' + stamp() + '.png';
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(pngUrl); URL.revokeObjectURL(url); }, 1500);
-        toast('Plan exported as PNG', 'ok');
-      });
-    };
-    img.onerror = function () { toast('PNG export failed', 'err'); };
-    img.src = url;
+  function fitView() {
+    var rooms = currentRooms();
+    if (!rooms.length) { canvas.viewBox = Object.assign({}, canvas.defaultView); updateViewBox(); return; }
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    rooms.forEach(function (r) {
+      var box = getRoomBBox(r);
+      var rx = r.x || 0, ry = r.y || 0;
+      minX = Math.min(minX, rx); minY = Math.min(minY, ry);
+      maxX = Math.max(maxX, rx + box.w); maxY = Math.max(maxY, ry + box.h);
+    });
+    var pad = 0.8;
+    var w = Math.max(6, maxX - minX + 2*pad) * canvas.PPM;
+    var h = Math.max(4.5, maxY - minY + 2*pad) * canvas.PPM;
+    canvas.viewBox = { x: (minX - pad) * canvas.PPM, y: (minY - pad) * canvas.PPM, w: w, h: h };
+    updateViewBox();
   }
 
-  /* ---------- render: properties list ---------- */
+  function autoArrange() {
+    var rooms = currentRooms();
+    if (!rooms.length) { toast('No rooms to arrange', 'warn'); return; }
+    var cursorX = 0, cursorY = 0, rowH = 0, maxRowW = 14;
+    rooms.forEach(function (r) {
+      var box = getRoomBBox(r);
+      if (cursorX > 0 && cursorX + box.w > maxRowW) { cursorX = 0; cursorY += rowH + 0.5; rowH = 0; }
+      r.x = cursorX; r.y = cursorY;
+      cursorX += box.w + 0.5;
+      rowH = Math.max(rowH, box.h);
+    });
+    persist(); renderCanvas(); fitView();
+    toast('Arranged ' + rooms.length + ' room' + (rooms.length===1?'':'s'), 'ok');
+  }
+
+  function getHandleSize() {
+    var rect = canvas.svg.getBoundingClientRect();
+    var scale = canvas.viewBox.w / Math.max(rect.width, 1);
+    return 8 * scale;
+  }
+
+  function renderHandles(room, px, py, pw, ph) {
+    var s = getHandleSize();
+    var r = s/2, sw = Math.max(1, s * 0.22);
+    var rect = canvas.svg.getBoundingClientRect();
+    var dash = 4 * canvas.viewBox.w / Math.max(rect.width, 1);
+    var sel = '<rect x="'+(px-s).toFixed(2)+'" y="'+(py-s).toFixed(2)+'" width="'+(pw+2*s).toFixed(2)+'" height="'+(ph+2*s).toFixed(2)+'" fill="none" stroke="#2563eb" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="'+dash.toFixed(1)+' '+(dash*0.6).toFixed(1)+'" pointer-events="none"/>';
+    var handles = [];
+    if (room.shape === 'rect') {
+      handles = [
+        { n:'nw', x:px, y:py, c:'nwse-resize' },
+        { n:'n', x:px+pw/2, y:py, c:'ns-resize' },
+        { n:'ne', x:px+pw, y:py, c:'nesw-resize' },
+        { n:'e', x:px+pw, y:py+ph/2, c:'ew-resize' },
+        { n:'se', x:px+pw, y:py+ph, c:'nwse-resize' },
+        { n:'s', x:px+pw/2, y:py+ph, c:'ns-resize' },
+        { n:'sw', x:px, y:py+ph, c:'nesw-resize' },
+        { n:'w', x:px, y:py+ph/2, c:'ew-resize' }
+      ];
+    } else {
+      handles = [
+        { n:'nw', x:px, y:py, c:'nwse-resize' },
+        { n:'ne', x:px+pw, y:py, c:'nesw-resize' },
+        { n:'se', x:px+pw, y:py+ph, c:'nwse-resize' },
+        { n:'sw', x:px, y:py+ph, c:'nesw-resize' }
+      ];
+    }
+    handles.forEach(function (h) {
+      sel += '<circle cx="'+h.x.toFixed(2)+'" cy="'+h.y.toFixed(2)+'" r="'+r.toFixed(2)+'" fill="#fff" stroke="#2563eb" stroke-width="'+sw.toFixed(2)+'" data-handle="'+h.n+'" style="cursor:'+h.c+'"/>';
+    });
+    return sel;
+  }
+
+  function renderCanvas() {
+    if (!canvas.roomsLayer) return;
+    var rooms = currentRooms();
+    var empty = $('#canvasEmpty');
+    if (!rooms.length) {
+      canvas.roomsLayer.innerHTML = '';
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    var html = '';
+    rooms.forEach(function (room) {
+      var box = getRoomBBox(room);
+      var px = (room.x || 0) * canvas.PPM;
+      var py = (room.y || 0) * canvas.PPM;
+      var pw = box.w * canvas.PPM;
+      var ph = box.h * canvas.PPM;
+      if (!(pw > 0 && ph > 0)) return;
+      var selected = canvas.selectedId === room.id;
+      html += '<g class="canvas-room" data-room-id="'+room.id+'">';
+      html += renderRoomInner(room, px, py, pw, ph, box, canvas.PPM);
+      if (selected) html += renderHandles(room, px, py, pw, ph);
+      html += '</g>';
+    });
+    canvas.roomsLayer.innerHTML = html;
+  }
+
+  function screenToWorld(clientX, clientY) {
+    var rect = canvas.svg.getBoundingClientRect();
+    var sx = clientX - rect.left, sy = clientY - rect.top;
+    var wx = canvas.viewBox.x + sx * canvas.viewBox.w / Math.max(rect.width, 1);
+    var wy = canvas.viewBox.y + sy * canvas.viewBox.h / Math.max(rect.height, 1);
+    return { x: wx / canvas.PPM, y: wy / canvas.PPM };
+  }
+  function snapValue(m) {
+    if (!canvas.snapCm) return m;
+    var s = canvas.snapCm / 100;
+    return Math.round(m / s) * s;
+  }
+
+  function findRoom(id) {
+    return currentRooms().find(function (r) { return r.id === id; }) || null;
+  }
+
+  function onPointerDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    var handleEl = e.target.closest('[data-handle]');
+    if (handleEl) {
+      var room = findRoom(canvas.selectedId);
+      if (!room) return;
+      var box = getRoomBBox(room);
+      var w = screenToWorld(e.clientX, e.clientY);
+      canvas.drag = {
+        type: 'resize', handle: handleEl.dataset.handle, roomId: room.id,
+        startWorld: w,
+        startBBox: { x: room.x || 0, y: room.y || 0, w: box.w, h: box.h },
+        startInputs: JSON.parse(JSON.stringify(room.inputs))
+      };
+      e.preventDefault();
+      return;
+    }
+    var roomEl = e.target.closest('.canvas-room');
+    if (roomEl) {
+      canvas.selectedId = roomEl.dataset.roomId;
+      renderCanvas();
+      var r = findRoom(canvas.selectedId);
+      if (!r) return;
+      var startWorld = screenToWorld(e.clientX, e.clientY);
+      canvas.drag = {
+        type: 'move', roomId: r.id,
+        startWorld: startWorld,
+        startPos: { x: r.x || 0, y: r.y || 0 }
+      };
+      e.preventDefault();
+      return;
+    }
+    // empty
+    if (e.target.closest('.canvas-bg, #floorCanvas')) {
+      if (canvas.selectedId) { canvas.selectedId = null; renderCanvas(); }
+      canvas.drag = {
+        type: 'pan',
+        startX: e.clientX, startY: e.clientY,
+        startView: Object.assign({}, canvas.viewBox)
+      };
+      canvas.svg.classList.add('panning');
+      e.preventDefault();
+    }
+  }
+
+  function onPointerMove(e) {
+    if (!canvas.drag) return;
+    var d = canvas.drag;
+    if (d.type === 'pan') {
+      var rect = canvas.svg.getBoundingClientRect();
+      var sx = canvas.viewBox.w / Math.max(rect.width, 1);
+      var sy = canvas.viewBox.h / Math.max(rect.height, 1);
+      canvas.viewBox.x = d.startView.x - (e.clientX - d.startX) * sx;
+      canvas.viewBox.y = d.startView.y - (e.clientY - d.startY) * sy;
+      updateViewBox();
+      return;
+    }
+    var w = screenToWorld(e.clientX, e.clientY);
+    if (d.type === 'move') {
+      var room = findRoom(d.roomId);
+      if (!room) return;
+      room.x = snapValue(d.startPos.x + (w.x - d.startWorld.x));
+      room.y = snapValue(d.startPos.y + (w.y - d.startWorld.y));
+      renderCanvas();
+    } else if (d.type === 'resize') {
+      applyResize(d, w.x - d.startWorld.x, w.y - d.startWorld.y);
+      renderCanvas();
+    }
+  }
+
+  function onPointerUp() {
+    if (!canvas.drag) return;
+    var d = canvas.drag;
+    canvas.drag = null;
+    canvas.svg.classList.remove('panning');
+    if (d.type === 'move' || d.type === 'resize') {
+      persist();
+      updateRoomStatsInUI();
+    }
+  }
+
+  function applyResize(d, dx, dy) {
+    var room = findRoom(d.roomId);
+    if (!room) return;
+    var h = d.handle;
+    var sb = d.startBBox;
+    var x = sb.x, y = sb.y, w = sb.w, ht = sb.h;
+    if (h === 'n' || h === 's' || h === 'e' || h === 'w') {
+      if (room.shape !== 'rect') return;
+    }
+    if (h.indexOf('e') > -1) w += dx;
+    if (h.indexOf('w') > -1) { x += dx; w -= dx; }
+    if (h.indexOf('s') > -1) ht += dy;
+    if (h.indexOf('n') > -1) { y += dy; ht -= dy; }
+    if (w < 0.5) { if (h.indexOf('w') > -1) x = sb.x + sb.w - 0.5; w = 0.5; }
+    if (ht < 0.5) { if (h.indexOf('n') > -1) y = sb.y + sb.h - 0.5; ht = 0.5; }
+    x = snapValue(x); y = snapValue(y); w = snapValue(w); ht = snapValue(ht);
+
+    if (room.shape === 'rect') {
+      room.x = x; room.y = y;
+      room.inputs.length = Math.max(0.1, w);
+      room.inputs.width = Math.max(0.1, ht);
+      room.area = room.inputs.length * room.inputs.width;
+      room.perimeter = 2 * (room.inputs.length + room.inputs.width);
+    } else if (room.shape === 'circle') {
+      var dia = Math.max(0.5, Math.max(w, ht));
+      var ax = h.indexOf('w') > -1 ? sb.x + sb.w : sb.x;
+      var ay = h.indexOf('n') > -1 ? sb.y + sb.h : sb.y;
+      room.x = h.indexOf('w') > -1 ? ax - dia : ax;
+      room.y = h.indexOf('n') > -1 ? ay - dia : ay;
+      room.inputs.diameter = dia;
+      room.area = Math.PI * Math.pow(dia/2, 2);
+      room.perimeter = Math.PI * dia;
+    } else {
+      var scale = Math.min(w / sb.w, ht / sb.h);
+      scale = Math.max(0.1, scale);
+      var newW = sb.w * scale, newH = sb.h * scale;
+      room.x = h.indexOf('w') > -1 ? sb.x + sb.w - newW : sb.x;
+      room.y = h.indexOf('n') > -1 ? sb.y + sb.h - newH : sb.y;
+      room.inputs.a = d.startInputs.a * scale;
+      room.inputs.b = d.startInputs.b * scale;
+      room.inputs.c = d.startInputs.c * scale;
+      var s2 = (room.inputs.a + room.inputs.b + room.inputs.c) / 2;
+      room.area = Math.sqrt(Math.max(0, s2*(s2-room.inputs.a)*(s2-room.inputs.b)*(s2-room.inputs.c)));
+      room.perimeter = room.inputs.a + room.inputs.b + room.inputs.c;
+    }
+  }
+
+  function onWheel(e) {
+    if (!e.ctrlKey && !e.metaKey) {
+      // plain wheel = zoom too (Punch-style)
+    }
+    e.preventDefault();
+    var rect = canvas.svg.getBoundingClientRect();
+    var sx = (e.clientX - rect.left) / Math.max(rect.width, 1);
+    var sy = (e.clientY - rect.top) / Math.max(rect.height, 1);
+    var zoom = Math.exp(-e.deltaY * 0.0015);
+    var newW = Math.max(80, Math.min(8000, canvas.viewBox.w / zoom));
+    var newH = Math.max(60, Math.min(8000, canvas.viewBox.h / zoom));
+    var worldX = canvas.viewBox.x + sx * canvas.viewBox.w;
+    var worldY = canvas.viewBox.y + sy * canvas.viewBox.h;
+    canvas.viewBox.x = worldX - sx * newW;
+    canvas.viewBox.y = worldY - sy * newH;
+    canvas.viewBox.w = newW;
+    canvas.viewBox.h = newH;
+    updateViewBox();
+  }
+
+  function onDoubleClick(e) {
+    var roomEl = e.target.closest('.canvas-room');
+    if (roomEl) startEditRoom(roomEl.dataset.roomId);
+  }
+
+  function onKeyDown(e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
+    if (!canvas.selectedId) return;
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      deleteRoom(canvas.selectedId);
+    } else if (e.key === 'Escape') {
+      canvas.selectedId = null; renderCanvas();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      var step = e.shiftKey ? 0.5 : 0.05;
+      var room = findRoom(canvas.selectedId);
+      if (!room) return;
+      if (e.key === 'ArrowLeft') room.x = (room.x || 0) - step;
+      if (e.key === 'ArrowRight') room.x = (room.x || 0) + step;
+      if (e.key === 'ArrowUp') room.y = (room.y || 0) - step;
+      if (e.key === 'ArrowDown') room.y = (room.y || 0) + step;
+      renderCanvas();
+      updateRoomStatsInUI();
+    }
+  }
+
+  function initCanvas() {
+    canvas.svg = $('#floorCanvas');
+    canvas.roomsLayer = $('#roomsLayer');
+    if (!canvas.svg || !canvas.roomsLayer) return;
+    canvas.svg.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    canvas.svg.addEventListener('wheel', onWheel, { passive: false });
+    canvas.svg.addEventListener('dblclick', onDoubleClick);
+    document.addEventListener('keydown', onKeyDown);
+
+    $('#gridToggle').addEventListener('change', function (e) {
+      canvas.showGrid = e.target.checked;
+      var gsub = $('.canvas-grid-sub'), gmain = $('.canvas-grid');
+      if (gsub) gsub.style.display = canvas.showGrid ? '' : 'none';
+      if (gmain) gmain.style.display = canvas.showGrid ? '' : 'none';
+    });
+    $('#snapSelect').addEventListener('change', function (e) {
+      canvas.snapCm = parseFloat(e.target.value) || 0;
+      updateViewBox();
+    });
+    $('#autoArrangeBtn').addEventListener('click', autoArrange);
+    $('#fitViewBtn').addEventListener('click', fitView);
+    $('#canvasAddRoom').addEventListener('click', function () {
+      var card = document.getElementById('intakeCard');
+      if (card) card.scrollIntoView({ behavior:'smooth', block:'start' });
+      setTimeout(function () { $('#roomName').focus(); }, 320);
+    });
+    updateViewBox();
+  }
+
+  /* ========== positions & auto-layout ========== */
+  function ensureRoomPositions(rooms) {
+    var missing = rooms.some(function (r) { return typeof r.x !== 'number' || typeof r.y !== 'number'; });
+    if (!missing) return false;
+    var cursorX = 0, cursorY = 0, rowH = 0, maxRowW = 14;
+    rooms.forEach(function (r) {
+      if (typeof r.x === 'number' && typeof r.y === 'number') return;
+      var box = getRoomBBox(r);
+      if (cursorX > 0 && cursorX + box.w > maxRowW) { cursorX = 0; cursorY += rowH + 0.5; rowH = 0; }
+      r.x = cursorX; r.y = cursorY;
+      cursorX += box.w + 0.5;
+      rowH = Math.max(rowH, box.h);
+    });
+    return true;
+  }
+
+  function computeNewRoomPosition(rooms) {
+    if (!rooms.length) return { x: 0, y: 0 };
+    var maxY = 0;
+    rooms.forEach(function (r) { var b = getRoomBBox(r); maxY = Math.max(maxY, (r.y || 0) + b.h); });
+    return { x: 0, y: maxY + 0.5 };
+  }
+
+  /* ========== properties list ========== */
   function renderPropertiesList() {
     var u = UNITS[state.unit];
     var totalArea = 0, totalRooms = 0;
-    state.properties.forEach(function (p) {
-      (p.rooms || []).forEach(function (r) { totalArea += r.area; totalRooms++; });
-    });
+    state.properties.forEach(function (p) { (p.rooms || []).forEach(function (r) { totalArea += r.area; totalRooms++; }); });
     els.portfolioArea.textContent = fmtNum(totalArea * u.factor * u.factor, u.areaDec);
     els.portfolioAreaUnit.textContent = u.area;
     els.portfolioAreaFt.textContent = secondaryArea(totalArea);
     els.propertyCount.textContent = state.properties.length;
     els.portfolioRooms.textContent = totalRooms;
-
-    if (!state.properties.length) {
-      els.propertyList.innerHTML = '';
-      els.emptyProperties.hidden = false;
-      return;
-    }
+    if (!state.properties.length) { els.propertyList.innerHTML = ''; els.emptyProperties.hidden = false; return; }
     els.emptyProperties.hidden = true;
-
     els.propertyList.innerHTML = state.properties.map(function (p) {
       var rooms = p.rooms || [];
       var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
       var roots = buildContainmentTree(rooms);
       var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
-
-      return '<li class="property-card" data-id="' + p.id + '">' +
+      return '<li class="property-card" data-id="'+p.id+'">' +
         '<div class="prop-body" role="button" tabindex="0">' +
-          '<div class="prop-head">' +
-            '<h3>' + esc(p.name) + '</h3>' +
-            '<p class="prop-addr">' + esc(p.address || 'No address') + '</p>' +
-          '</div>' +
+          '<div class="prop-head"><h3>'+esc(p.name)+'</h3><p class="prop-addr">'+esc(p.address || 'No address')+'</p></div>' +
           '<div class="prop-stats">' +
-            '<div><span>Rooms</span><strong>' + rooms.length + '</strong></div>' +
-            '<div><span>Gross</span><strong>' + fmtNum(gross * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
-            '<div><span>Net</span><strong>' + fmtNum(net * u.factor * u.factor, u.areaDec) + ' ' + u.area + '</strong></div>' +
+            '<div><span>Rooms</span><strong>'+rooms.length+'</strong></div>' +
+            '<div><span>Gross</span><strong>'+fmtNum(gross * u.factor * u.factor, u.areaDec)+' '+u.area+'</strong></div>' +
+            '<div><span>Net</span><strong>'+fmtNum(net * u.factor * u.factor, u.areaDec)+' '+u.area+'</strong></div>' +
           '</div>' +
         '</div>' +
-        '<div class="prop-actions">' +
-          '<button type="button" class="icon-btn" data-act="edit">Edit</button>' +
-          '<button type="button" class="icon-btn icon-btn--danger" data-act="delete">Delete</button>' +
-        '</div>' +
+        '<div class="prop-actions"><button type="button" class="icon-btn" data-act="edit">Edit</button><button type="button" class="icon-btn icon-btn--danger" data-act="delete">Delete</button></div>' +
       '</li>';
     }).join('');
   }
 
-  /* ---------- render: property detail ---------- */
   function renderPropertyDetail() {
     var p = currentProperty();
     if (!p) { showScreen('properties'); return; }
-
     var u = UNITS[state.unit];
     var rooms = p.rooms || [];
     var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
     var roots = buildContainmentTree(rooms);
     var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
-
     els.totalArea.textContent = fmtNum(gross * u.factor * u.factor, u.areaDec);
     els.totalAreaUnit.textContent = u.area;
     els.totalAreaFt.textContent = secondaryArea(gross);
     els.roomCount.textContent = rooms.length;
     els.netArea.textContent = fmtNum(net * u.factor * u.factor, u.areaDec);
     els.netAreaFt.textContent = secondaryArea(net);
-
-    // Floor plan
-    if (els.planWrap) {
-      if (rooms.length) {
-        els.planWrap.innerHTML = buildPropertyPlanSVG(p) +
-          '<p class="plan-note">Walls are drawn with thickness. Doors and windows are cut into walls. ' +
-          'Nested rooms sit inside their parent footprint.</p>' +
-          '<div class="plan-legend">' +
-            '<span><i style="background:#e2e8f0;border:2px solid #334155"></i>Wall</span>' +
-            '<span><i style="background:#f8fafc;border:1px dashed #94a3b8"></i>Floor</span>' +
-          '</div>';
-      } else {
-        els.planWrap.innerHTML = '<p class="plan-note">Add rooms to see the floor plan.</p>';
-      }
-    }
-
-    // Plan export buttons
-    var planToolbar = $('#planToolbar');
-    if (planToolbar) {
-      planToolbar.innerHTML = '<button type="button" class="btn-export" id="exportPlanSVG">Export SVG</button>' +
-                              '<button type="button" class="btn-export" id="exportPlanPNG">Export PNG</button>';
-      $('#exportPlanSVG').addEventListener('click', exportPlanSVG);
-      $('#exportPlanPNG').addEventListener('click', exportPlanPNG);
-    }
-
     renderInventoryList();
     populateParentSelect();
+    renderCanvas();
+  }
+
+  function updateRoomStatsInUI() {
+    var p = currentProperty();
+    if (!p) return;
+    var u = UNITS[state.unit];
+    var rooms = p.rooms || [];
+    var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+    var roots = buildContainmentTree(rooms);
+    var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
+    els.totalArea.textContent = fmtNum(gross * u.factor * u.factor, u.areaDec);
+    els.totalAreaFt.textContent = secondaryArea(gross);
+    els.netArea.textContent = fmtNum(net * u.factor * u.factor, u.areaDec);
+    els.netAreaFt.textContent = secondaryArea(net);
+    renderInventoryList();
   }
 
   function renderInventoryList() {
@@ -1468,35 +1378,23 @@
     els.invCount.textContent = rooms.length;
     if (!rooms.length) { els.list.innerHTML = ''; els.empty.hidden = false; return; }
     els.empty.hidden = true;
-
     var tree = buildContainmentTree(rooms);
     var depthMap = {};
-    function walk(nodes, d) {
-      nodes.forEach(function (n) { depthMap[n.id] = d; walk(n.children || [], d + 1); });
-    }
+    function walk(nodes, d) { nodes.forEach(function (n) { depthMap[n.id] = d; walk(n.children || [], d+1); }); }
     walk(tree, 0);
-
     els.list.innerHTML = rooms.map(function (r) {
       var shape = SHAPES[r.shape];
       var flag = r.status === 'warn' ? '<span class="flag" title="Not square">!</span>' : '';
       var depth = depthMap[r.id] || 0;
-      var indent = depth > 0 ? ' style="padding-left:' + (depth * 14) + 'px"' : '';
+      var indent = depth > 0 ? ' style="padding-left:'+(depth*14)+'px"' : '';
       var childCount = rooms.filter(function (x) { return x.parentId === r.id; }).length;
-      var childBadge = childCount ? ' <span class="chip" style="background:#f0f9ff;color:#1e40af;border-color:#bae6fd">+' + childCount + '</span>' : '';
-
-      return '<li class="room" data-id="' + r.id + '"' + indent + '>' +
-        '<div class="room-info">' +
-          '<div class="room-title">' +
-            '<h3>' + esc(r.name) + '</h3>' +
-            '<span class="chip chip--' + r.shape + '">' + shape.label + '</span>' +
-            flag + childBadge +
-          '</div>' +
-          '<p class="room-dims">' + esc(dimsText(r)) + '</p>' +
-        '</div>' +
-        '<div class="room-area">' +
-          '<strong>' + fmtNum(r.area * UNITS[state.unit].factor * UNITS[state.unit].factor, UNITS[state.unit].areaDec) + '</strong>' +
-          '<span>' + UNITS[state.unit].area + '</span>' +
-        '</div>' +
+      var childBadge = childCount ? ' <span class="chip" style="background:#f0f9ff;color:#1e40af;border-color:#bae6fd">+'+childCount+'</span>' : '';
+      return '<li class="room" data-id="'+r.id+'"'+indent+'>' +
+        '<div class="room-info"><div class="room-title"><h3>'+esc(r.name)+'</h3>' +
+          '<span class="chip chip--'+r.shape+'">'+shape.label+'</span>'+flag+childBadge+'</div>' +
+          '<p class="room-dims">'+esc(dimsText(r))+'</p></div>' +
+        '<div class="room-area"><strong>'+fmtNum(r.area * UNITS[state.unit].factor * UNITS[state.unit].factor, UNITS[state.unit].areaDec)+'</strong>' +
+          '<span>'+UNITS[state.unit].area+'</span></div>' +
         '<div class="room-actions">' +
           '<button type="button" class="icon-btn" data-act="view">View</button>' +
           '<button type="button" class="icon-btn" data-act="edit">Edit</button>' +
@@ -1518,7 +1416,6 @@
     return fmtLen(i.a) + ' / ' + fmtLen(i.b) + ' / ' + fmtLen(i.c);
   }
 
-  /* ---------- parent select ---------- */
   function populateParentSelect() {
     if (!els.parentSelect) return;
     var rooms = currentRooms();
@@ -1526,25 +1423,22 @@
     var opts = ['<option value="">None — top-level room</option>'];
     rooms.forEach(function (r) {
       if (r.id === editing) return;
-      opts.push('<option value="' + r.id + '">' + esc(r.name) + ' (' + SHAPES[r.shape].label + ')</option>');
+      opts.push('<option value="'+r.id+'">'+esc(r.name)+' ('+SHAPES[r.shape].label+')</option>');
     });
     els.parentSelect.innerHTML = opts.join('');
     if (state.draftParentId) els.parentSelect.value = state.draftParentId;
   }
 
-  /* ---------- screens ---------- */
   function showScreen(name) {
     if (name === 'properties') {
-      els.screenProperties.hidden = false;
-      els.screenProperty.hidden = true;
+      els.screenProperties.hidden = false; els.screenProperty.hidden = true;
       els.backBtn.hidden = true;
       els.topTitle.textContent = 'DataHub';
       els.topSub.textContent = 'Architectural valuation';
     } else if (name === 'property') {
       var p = currentProperty();
       if (!p) return showScreen('properties');
-      els.screenProperties.hidden = true;
-      els.screenProperty.hidden = false;
+      els.screenProperties.hidden = true; els.screenProperty.hidden = false;
       els.backBtn.hidden = false;
       els.topTitle.textContent = p.name;
       els.topSub.textContent = p.address || 'Property survey';
@@ -1558,24 +1452,74 @@
     state.currentPropertyId = id;
     exitEditMode();
     resetForm();
-    renderPropertyDetail();
-    syncUnitButtons();
     showScreen('property');
+    syncUnitButtons();
+    var changed = ensureRoomPositions(p.rooms || []);
+    if (changed) persist();
+    renderPropertyDetail();
+    fitView();
   }
 
   function goBack() {
     state.currentPropertyId = null;
+    canvas.selectedId = null;
     showScreen('properties');
     renderPropertiesList();
   }
 
-  /* ---------- persistence ---------- */
+  function currentProperty() { return state.properties.find(function (p) { return p.id === state.currentPropertyId; }) || null; }
+  function currentRooms() { var p = currentProperty(); return (p && p.rooms) || []; }
+
+  /* ========== load / persist ========== */
+  function seedDemo() {
+    var now = new Date().toISOString();
+    function room(name, len, wid, type, x, y, openings) {
+      return {
+        id: uid(), name: name, shape: 'rect',
+        inputs: { length: len, width: wid, diagonal: null },
+        area: round(len*wid), perimeter: round(2*(len+wid)), status: 'ok', notes: [],
+        parentId: null, x: x, y: y, roomType: type,
+        openings: openings || [], fixtures: [],
+        createdAt: now, updatedAt: now
+      };
+    }
+    state.properties = [{
+      id: uid(), name: "Hope's House — 42 Elm Street", address: 'Bristol, BS1 5TR',
+      createdAt: now, updatedAt: now,
+      rooms: [
+        room('Living Room', 6.5, 5.0, 'living', 0, 0, [
+          { type:'door',   wall:'bottom', offset:2.8, width:0.9 },
+          { type:'window', wall:'top',    offset:1.5, width:1.8 },
+          { type:'window', wall:'left',   offset:1.5, width:1.4 }
+        ]),
+        room('Bedroom', 4.5, 3.8, 'bedroom', 7.0, 0, [
+          { type:'door',   wall:'right', offset:1.5, width:0.9 },
+          { type:'window', wall:'top',   offset:1.0, width:1.4 }
+        ]),
+        room('Kitchen', 3.5, 2.8, 'kitchen', 7.0, 4.3, [
+          { type:'door',   wall:'bottom', offset:1.2, width:0.8 },
+          { type:'window', wall:'top',    offset:0.8, width:1.2 }
+        ]),
+        room('Study', 5.5, 3.0, 'other', 11.2, 0, [
+          { type:'door',   wall:'left', offset:1.2, width:0.9 },
+          { type:'window', wall:'top',  offset:2.5, width:1.6 }
+        ]),
+        room('Hallway', 2.0, 5.0, 'circulation', 11.2, 3.5, [
+          { type:'door', wall:'bottom', offset:0.6, width:0.9 },
+          { type:'door', wall:'top',    offset:0.6, width:0.9 }
+        ])
+      ]
+    }];
+    persist();
+    setTimeout(function () { toast('Demo loaded — try dragging a room', 'ok'); }, 400);
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.properties)) {
+        if (parsed && Array.isArray(parsed.properties) && parsed.properties.length) {
           state.properties = parsed.properties.filter(validProperty).map(function (p) {
             p.rooms = (p.rooms || []).filter(validRoom);
             return p;
@@ -1585,8 +1529,10 @@
           return;
         }
       }
-      tryMigrateV1();
-    } catch (err) { state.properties = []; }
+      var v1raw = localStorage.getItem(V1_KEY);
+      if (v1raw) { tryMigrateV1(); return; }
+      seedDemo();
+    } catch (err) { seedDemo(); }
   }
 
   function tryMigrateV1() {
@@ -1598,30 +1544,22 @@
       var cleaned = rooms.filter(validRoom);
       if (!cleaned.length) return;
       var now = new Date().toISOString();
-      state.properties = [{
-        id: uid(), name: 'Imported survey', address: '', createdAt: now, updatedAt: now, rooms: cleaned
-      }];
+      state.properties = [{ id: uid(), name: 'Imported survey', address: '', createdAt: now, updatedAt: now, rooms: cleaned }];
       persist();
-      setTimeout(function () {
-        toast('Imported ' + cleaned.length + ' room' + (cleaned.length === 1 ? '' : 's') + ' from previous version', 'ok');
-      }, 300);
+      setTimeout(function () { toast('Imported ' + cleaned.length + ' rooms', 'ok'); }, 300);
     } catch (e) {}
   }
 
   function persist() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        properties: state.properties, unit: state.unit, stride: state.stride
-      }));
-      els.savePill.textContent = 'Local · saved';
-      els.savePill.classList.remove('is-busy');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ properties: state.properties, unit: state.unit, stride: state.stride }));
+      if (els.savePill) { els.savePill.textContent = 'Local · saved'; els.savePill.classList.remove('is-busy'); }
     } catch (err) {
-      els.savePill.textContent = 'Session only';
-      els.savePill.classList.add('is-busy');
+      if (els.savePill) { els.savePill.textContent = 'Session only'; els.savePill.classList.add('is-busy'); }
     }
   }
 
-  /* ---------- property CRUD ---------- */
+  /* ========== property CRUD ========== */
   function openPropertyForm(id) {
     state.editingPropertyId = id || null;
     var p = id ? state.properties.find(function (pr) { return pr.id === id; }) : null;
@@ -1633,15 +1571,10 @@
     document.body.style.overflow = 'hidden';
     setTimeout(function () { els.propName.focus(); }, 80);
   }
-  function closePropertyForm() {
-    els.propFormModal.hidden = true;
-    document.body.style.overflow = '';
-    state.editingPropertyId = null;
-  }
+  function closePropertyForm() { els.propFormModal.hidden = true; document.body.style.overflow = ''; state.editingPropertyId = null; }
   function submitPropertyForm(e) {
     e.preventDefault();
-    var name = els.propName.value.trim();
-    var address = els.propAddress.value.trim();
+    var name = els.propName.value.trim(), address = els.propAddress.value.trim();
     if (!name) { toast('Property name is required', 'warn'); els.propName.focus(); return; }
     var now = new Date().toISOString();
     if (state.editingPropertyId) {
@@ -1661,50 +1594,18 @@
     var p = state.properties.find(function (pr) { return pr.id === id; });
     if (!p) return;
     var count = (p.rooms || []).length;
-    var msg = count ? 'Delete "' + p.name + '" and its ' + count + ' room' + (count === 1 ? '' : 's') + '? This can\'t be undone.' : 'Delete "' + p.name + '"?';
+    var msg = count ? 'Delete "'+p.name+'" and its '+count+' room'+(count===1?'':'s')+'? This can\'t be undone.' : 'Delete "'+p.name+'"?';
     if (!window.confirm(msg)) return;
     state.properties = state.properties.filter(function (pr) { return pr.id !== id; });
     if (state.currentPropertyId === id) { state.currentPropertyId = null; showScreen('properties'); }
     persist(); renderPropertiesList(); toast('Property deleted', 'ok');
   }
 
-  /* ---------- move room ---------- */
-  function openMoveRoom(roomId) {
-    var from = currentProperty(); if (!from) return;
-    var room = (from.rooms || []).find(function (r) { return r.id === roomId; }); if (!room) return;
-    var others = state.properties.filter(function (p) { return p.id !== from.id; });
-    if (!others.length) { toast('Create another property first', 'warn'); return; }
-    els.moveList.innerHTML = others.map(function (p) {
-      var count = (p.rooms || []).length;
-      return '<button type="button" class="move-target" data-pid="' + p.id + '">' +
-        '<span>' + esc(p.name) + '</span><small>' + count + ' room' + (count === 1 ? '' : 's') + '</small></button>';
-    }).join('');
-    els.moveModal.hidden = false; els.moveModal.dataset.roomId = roomId;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMoveModal() {
-    els.moveModal.hidden = true; document.body.style.overflow = '';
-    delete els.moveModal.dataset.roomId;
-  }
-  function executeMove(targetPid) {
-    var roomId = els.moveModal.dataset.roomId;
-    var from = currentProperty(); var to = state.properties.find(function (p) { return p.id === targetPid; });
-    if (!from || !to || !roomId) return;
-    var idx = (from.rooms || []).findIndex(function (r) { return r.id === roomId; });
-    if (idx === -1) return;
-    var room = from.rooms.splice(idx, 1)[0];
-    to.rooms = to.rooms || []; to.rooms.push(room);
-    var now = new Date().toISOString(); from.updatedAt = now; to.updatedAt = now;
-    persist(); closeMoveModal(); renderPropertyDetail();
-    toast('Moved "' + room.name + '" to ' + to.name, 'ok');
-  }
-
-  /* ---------- edit / commit room ---------- */
+  /* ========== room CRUD ========== */
   function resetForm() {
     els.name.value = ''; state.draft[state.shape] = {};
     state.draftParentId = '';
     els.parentSelect.value = '';
-    els.positionSelect.value = 'center';
     els.openingsContainer.innerHTML = '';
     renderFields(); resetTraceState();
   }
@@ -1725,18 +1626,16 @@
     setShape(room.shape); setMode('manual');
     populateParentSelect();
     els.parentSelect.value = room.parentId || '';
-    els.positionSelect.value = room.position || 'center';
     state.draftParentId = room.parentId || '';
-    // openings
     els.openingsContainer.innerHTML = '';
     (room.openings || []).forEach(function (op) { addOpeningRow(op); });
-    // fixtures (simplified, skip for brevity)
     els.commitBtn.textContent = 'Update room';
     els.cancelBtn.hidden = false;
     els.modeHint.textContent = 'Editing';
     els.modeHint.classList.add('hint--edit');
-    document.getElementById('intakeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () { els.name.focus({ preventScroll: true }); }, 320);
+    var card = document.getElementById('intakeCard');
+    if (card) card.scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(function () { els.name.focus({ preventScroll:true }); }, 320);
   }
   function commitRoom(event) {
     event.preventDefault();
@@ -1749,622 +1648,553 @@
     var name = typed || (SHAPES[state.shape].label + ' ' + ((prop.rooms || []).length + 1));
     var now = new Date().toISOString();
     var parentId = els.parentSelect.value || null;
-    var position = els.positionSelect.value || 'center';
     var openings = [];
     $$('.opening-row', els.openingsContainer).forEach(function (row) {
       var type = row.querySelector('.op-type').value;
       var wall = row.querySelector('.op-wall').value;
       var offset = parseFloat(row.querySelector('.op-offset').value) || 1.0;
       var width = parseFloat(row.querySelector('.op-width').value) || 0.9;
-      openings.push({ type: type, wall: wall, offset: offset, width: width });
+      openings.push({ type:type, wall:wall, offset:offset, width:width });
     });
-
-    var payload = {
-      name: name, shape: state.shape, inputs: values,
-      area: round(res.area), perimeter: round(res.perimeter),
-      status: res.status, notes: res.notes.map(function (n) { return n.text; }),
-      parentId: parentId, position: position,
-      roomType: els.roomType.value,
-      openings: openings,
-      fixtures: [],
-      updatedAt: now
-    };
     if (state.editingRoomId) {
       var target = (prop.rooms || []).find(function (r) { return r.id === state.editingRoomId; });
-      if (target) Object.assign(target, payload);
+      if (target) {
+        var oldBox = getRoomBBox(target);
+        target.name = name; target.shape = state.shape; target.inputs = values;
+        target.area = round(res.area); target.perimeter = round(res.perimeter);
+        target.status = res.status; target.notes = res.notes.map(function (n) { return n.text; });
+        target.parentId = parentId; target.roomType = els.roomType.value;
+        target.openings = openings; target.updatedAt = now;
+      }
       exitEditMode(); resetForm(); toast('Room updated', 'ok');
     } else {
-      payload.id = uid(); payload.createdAt = now;
+      var pos = computeNewRoomPosition(prop.rooms || []);
+      var payload = {
+        id: uid(), name: name, shape: state.shape, inputs: values,
+        area: round(res.area), perimeter: round(res.perimeter),
+        status: res.status, notes: res.notes.map(function (n) { return n.text; }),
+        parentId: parentId, roomType: els.roomType.value,
+        openings: openings, fixtures: [],
+        x: pos.x, y: pos.y,
+        createdAt: now, updatedAt: now
+      };
       prop.rooms = prop.rooms || []; prop.rooms.unshift(payload);
+      canvas.selectedId = payload.id;
       resetForm(); toast('Room added', 'ok');
     }
-    prop.updatedAt = now; persist(); renderPropertyDetail();
+    prop.updatedAt = now; persist();
+    renderPropertyDetail();
+    if (!state.editingRoomId) fitView();
   }
   function deleteRoom(id) {
     var prop = currentProperty(); if (!prop) return;
     var room = (prop.rooms || []).find(function (r) { return r.id === id; }); if (!room) return;
-    if (!window.confirm('Delete "' + room.name + '"?')) return;
+    if (!window.confirm('Delete "'+room.name+'"?')) return;
     prop.rooms = prop.rooms.filter(function (r) { return r.id !== id; });
     prop.updatedAt = new Date().toISOString();
     if (state.editingRoomId === id) { exitEditMode(); resetForm(); }
+    if (canvas.selectedId === id) canvas.selectedId = null;
     persist(); renderPropertyDetail(); toast('Room deleted', 'ok');
   }
 
-  /* ---------- opening rows ---------- */
   function addOpeningRow(op) {
     var row = document.createElement('div');
     row.className = 'opening-row';
     row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:6px;align-items:center';
     row.innerHTML =
       '<select class="plain-select op-type" style="font-size:12px;padding:8px">' +
-        '<option value="door"' + (op && op.type === 'door' ? ' selected' : '') + '>Door</option>' +
-        '<option value="window"' + (op && op.type === 'window' ? ' selected' : '') + '>Window</option>' +
+        '<option value="door"'+(op && op.type==='door'?' selected':'')+'>Door</option>' +
+        '<option value="window"'+(op && op.type==='window'?' selected':'')+'>Window</option>' +
       '</select>' +
       '<select class="plain-select op-wall" style="font-size:12px;padding:8px">' +
-        '<option value="top"' + (op && op.wall === 'top' ? ' selected' : '') + '>Top</option>' +
-        '<option value="bottom"' + (op && op.wall === 'bottom' ? ' selected' : '') + '>Bottom</option>' +
-        '<option value="left"' + (op && op.wall === 'left' ? ' selected' : '') + '>Left</option>' +
-        '<option value="right"' + (op && op.wall === 'right' ? ' selected' : '') + '>Right</option>' +
+        '<option value="top"'+(op && op.wall==='top'?' selected':'')+'>Top</option>' +
+        '<option value="bottom"'+(op && op.wall==='bottom'?' selected':'')+'>Bottom</option>' +
+        '<option value="left"'+(op && op.wall==='left'?' selected':'')+'>Left</option>' +
+        '<option value="right"'+(op && op.wall==='right'?' selected':'')+'>Right</option>' +
       '</select>' +
-      '<input class="op-offset" type="number" step="0.1" value="' + (op ? op.offset : 1.0) + '" style="padding:8px;border:1.5px solid #e2e8f0;border-radius:9px;font-size:12px" placeholder="Offset">' +
-      '<input class="op-width" type="number" step="0.1" value="' + (op ? op.width : 0.9) + '" style="padding:8px;border:1.5px solid #e2e8f0;border-radius:9px;font-size:12px" placeholder="Width">' +
-      '<button type="button" class="icon-btn icon-btn--danger" style="padding:6px 8px;font-size:11px">×</button>';
-    row.querySelector('.icon-btn').addEventListener('click', function () { row.remove(); });
+      '<input type="number" class="op-offset" step="0.1" min="0" value="'+(op && op.offset!=null?op.offset:1.0)+'" style="padding:8px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:13px;font-weight:600;text-align:center;min-width:0">' +
+      '<input type="number" class="op-width" step="0.1" min="0.2" value="'+(op && op.width!=null?op.width:0.9)+'" style="padding:8px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:13px;font-weight:600;text-align:center;min-width:0">' +
+      '<button type="button" class="icon-btn icon-btn--danger" data-remove="1" style="padding:8px 10px">×</button>';
+    row.querySelector('[data-remove]').addEventListener('click', function () { row.remove(); });
     els.openingsContainer.appendChild(row);
   }
 
-  /* ---------- trace engine (kept) ---------- */
-  var STEP_THRESHOLD = 1.15, STEP_REFRACTORY = 300, STEP_RELEASE = 0.60;
-  var trace = { active:false, sensorOk:false, steps:0, x:0, y:0, pathLength:0,
-    heading:0, headingKnown:false, points:[], samples:[], startTime:0,
-    wakeLock:null, lastStepAt:0, lp:{x:0,y:0,z:0}, armed:true, clock:null };
+  function renderFields() {
+    if (!els.shapeFields) return;
+    var cfg = SHAPES[state.shape], u = UNITS[state.unit];
+    var d = state.draft[state.shape] || {};
+    els.shapeFields.innerHTML = cfg.fields.map(function (f) {
+      var val = d[f.key];
+      var display = (val === undefined || val === null || !isFinite(val)) ? '' : (val * u.factor).toFixed(u.dec);
+      var unit = f.unit === 'len' ? u.short : '';
+      var opt = f.optional ? ' <em class="opt">optional</em>' : '';
+      return '<div class="field">' +
+        '<label class="field-label" for="sf_'+f.key+'">'+f.label+opt+'</label>' +
+        '<span class="input-wrap">' +
+          '<input type="number" id="sf_'+f.key+'" data-key="'+f.key+'" step="0.01" min="0" value="'+display+'" placeholder="0">' +
+          '<span class="unit">'+unit+'</span>' +
+        '</span>' +
+      '</div>';
+    }).join('');
+    $$('input[data-key]', els.shapeFields).forEach(function (input) {
+      input.addEventListener('input', function () {
+        var v = parseFloat(input.value);
+        state.draft[state.shape] = state.draft[state.shape] || {};
+        state.draft[state.shape][input.dataset.key] = isFinite(v) ? v / u.factor : NaN;
+        renderSummary();
+      });
+    });
+    renderSummary();
+  }
 
-  function setSensorStatus(kind, text) { els.sensorDot.className = 'sensor-dot ' + kind; els.sensorStatus.textContent = text; }
-  function initTrace() {
-    if (!window.isSecureContext) { setSensorStatus('err', 'Requires HTTPS — sensors blocked'); els.startTrace.disabled = true; return; }
-    var hasMotion = typeof DeviceMotionEvent !== 'undefined';
-    var hasOrient = typeof DeviceOrientationEvent !== 'undefined';
-    if (!hasMotion) { setSensorStatus('warn', 'No motion sensor on this device'); els.startTrace.disabled = true; return; }
-    var needsPermission = (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') ||
-      (hasOrient && typeof DeviceOrientationEvent.requestPermission === 'function');
-    if (needsPermission) { setSensorStatus('warn', 'Permission required'); els.enableSensors.hidden = false; els.startTrace.hidden = true; }
-    else { setSensorStatus('ok', 'Sensors ready'); trace.sensorOk = true; }
-  }
-  function requestSensorPermission() {
-    var jobs = [];
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') jobs.push(DeviceMotionEvent.requestPermission());
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') jobs.push(DeviceOrientationEvent.requestPermission());
-    if (!jobs.length) { trace.sensorOk = true; setSensorStatus('ok', 'Sensors ready'); els.enableSensors.hidden = true; els.startTrace.hidden = false; return; }
-    Promise.all(jobs).then(function (results) {
-      if (results.every(function (r) { return r === 'granted'; })) {
-        trace.sensorOk = true; setSensorStatus('ok', 'Sensors ready');
-        els.enableSensors.hidden = true; els.startTrace.hidden = false; toast('Motion sensors enabled', 'ok');
-      } else { setSensorStatus('err', 'Permission denied'); toast('Permission denied', 'err'); }
-    }).catch(function () { setSensorStatus('err', 'Permission denied'); });
-  }
-  function handleMotion(ev) {
-    if (!trace.active) return;
-    var a = ev.accelerationIncludingGravity || ev.acceleration; if (!a || a.x == null) return;
-    var k = 0.90;
-    trace.lp.x = trace.lp.x * k + a.x * (1 - k); trace.lp.y = trace.lp.y * k + a.y * (1 - k); trace.lp.z = trace.lp.z * k + a.z * (1 - k);
-    var lx = a.x - trace.lp.x, ly = a.y - trace.lp.y, lz = a.z - trace.lp.z;
-    var mag = Math.sqrt(lx * lx + ly * ly + lz * lz);
-    var now = performance.now();
-    if (mag > STEP_THRESHOLD) {
-      if (trace.armed && now - trace.lastStepAt > STEP_REFRACTORY) { trace.armed = false; trace.lastStepAt = now; registerStep(); }
-    } else if (mag < STEP_THRESHOLD * STEP_RELEASE) { trace.armed = true; }
-  }
-  function handleOrient(ev) {
-    if (!trace.active) return;
-    var h = null;
-    if (typeof ev.webkitCompassHeading === 'number') h = ev.webkitCompassHeading;
-    else if (typeof ev.alpha === 'number') h = ev.alpha;
-    if (h == null || !isFinite(h)) return;
-    h = ((h % 360) + 360) % 360;
-    if (!trace.headingKnown) { trace.heading = h; trace.headingKnown = true; return; }
-    var delta = ((h - trace.heading + 540) % 360) - 180;
-    trace.heading = ((trace.heading + delta * 0.25) % 360 + 360) % 360;
-  }
-  function registerStep() {
-    trace.steps++; trace.pathLength += state.stride;
-    var rad = trace.heading * Math.PI / 180;
-    trace.x += state.stride * Math.sin(rad); trace.y += state.stride * Math.cos(rad);
-    if (state.shape === 'circle') {
-      var last = trace.samples[trace.samples.length - 1];
-      if (!last || dist2d(last, { x: trace.x, y: trace.y }) > 0.20) trace.samples.push({ x: trace.x, y: trace.y });
-      updateTraceResult();
+  function renderSummary() {
+    if (!els.summaryCard) return;
+    var res = compute(), u = UNITS[state.unit];
+    var html = '<div class="summary-head"><span class="summary-title">Live summary</span>' + (res.ok ? '<span class="hint">Ready</span>' : '') + '</div>';
+    if (res.ok) {
+      html += '<div class="summary-area"><strong>'+fmtNum(res.area * u.factor * u.factor, u.areaDec)+'</strong><span>'+u.area+'</span><em>'+secondaryArea(res.area)+'</em></div>';
+      if (res.rows.length) {
+        html += '<dl class="summary-rows">' + res.rows.map(function (r) { return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('') + '</dl>';
+      }
     }
-    renderTraceLive();
+    if (res.notes.length) {
+      html += '<div class="notes">' + res.notes.map(function (n) { return '<p class="note note--'+n.t+'">'+esc(n.text)+'</p>'; }).join('') + '</div>';
+    }
+    els.summaryCard.innerHTML = html;
+    els.summaryCard.classList.toggle('is-valid', res.ok);
+    els.commitBtn.disabled = !res.ok;
   }
-  function renderTraceLive() {
-    if (!els.tSteps) return;
-    els.tSteps.textContent = trace.steps;
-    els.tDist.textContent = fmtLen(trace.pathLength);
-    els.tTime.textContent = formatTime(performance.now() - trace.startTime);
-    els.tHead.textContent = trace.headingKnown ? Math.round(trace.heading) + '°' : '—';
-    var pts = trace.points;
-    if (state.shape === 'circle') {
-      els.tracePoints.innerHTML = pts.length
-        ? pts.map(function (p, i) { return '<div class="trace-point"><span>' + pointLabel(i) + '</span><b>' + fmtLen(dist2d(trace.points[i - 1] || trace.points[0], p)) + '</b></div>'; }).join('')
-        : '<div class="trace-point"><span>Auto-sampling path…</span><b>' + trace.samples.length + ' pts</b></div>';
+
+  function setShape(shape) {
+    if (!SHAPES[shape]) return;
+    state.shape = shape;
+    $$('#shapePicker [data-shape]').forEach(function (btn) { btn.setAttribute('aria-checked', String(btn.dataset.shape === shape)); });
+    renderFields();
+  }
+
+  function setMode(mode) {
+    state.mode = mode;
+    $$('#modeToggle [data-mode]').forEach(function (btn) { btn.setAttribute('aria-selected', String(btn.dataset.mode === mode)); });
+    els.tracePanel.hidden = (mode !== 'trace');
+    if (mode === 'trace') checkSensors();
+  }
+
+  function syncUnitButtons() {
+    $$('[data-unit]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.unit === state.unit)); });
+    if (els.strideUnit) els.strideUnit.textContent = UNITS[state.unit].short;
+    if (els.screenProperties && !els.screenProperties.hidden) renderPropertiesList();
+    if (els.screenProperty && !els.screenProperty.hidden) {
+      renderFields();
+      renderPropertyDetail();
+    }
+  }
+
+  /* ========== trace ========== */
+  function setSensorStatus(kind, text) { els.sensorDot.className = 'sensor-dot ' + kind; els.sensorStatus.textContent = text; }
+  function checkSensors() {
+    var hasMotion = ('DeviceMotionEvent' in window);
+    if (!hasMotion) {
+      setSensorStatus('err', 'Motion sensors unavailable');
+      els.enableSensors.hidden = true; els.startTrace.disabled = true;
+      els.startTrace.textContent = 'Tracing unavailable';
       return;
     }
-    els.tracePoints.innerHTML = pts.map(function (p, i) {
-      var seg = i > 0 ? fmtLen(dist2d(pts[i - 1], p)) : 'origin';
-      return '<div class="trace-point"><span>' + esc(pointLabel(i)) + '</span><b>' + seg + '</b></div>';
-    }).join('') || '<div class="trace-point"><span>No points marked yet</span><b>—</b></div>';
+    var needsPerm = (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function');
+    if (needsPerm && !trace.sensorReady) {
+      els.enableSensors.hidden = false; els.startTrace.hidden = true;
+      setSensorStatus('warn', 'Permission required');
+    } else {
+      els.enableSensors.hidden = true; els.startTrace.hidden = false;
+      els.startTrace.disabled = false; els.startTrace.textContent = 'Start tracing';
+      setSensorStatus('ok', 'Sensors ready');
+    }
   }
-  function pointLabel(i) {
-    if (state.shape === 'rect') return ['Start corner', 'End of length', 'End of width'][i] || ('Point ' + (i + 1));
-    if (state.shape === 'triangle') return ['Corner 1', 'Corner 2', 'Corner 3'][i] || ('Point ' + (i + 1));
-    return 'Point ' + (i + 1);
+  function requestSensors() {
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+      DeviceMotionEvent.requestPermission().then(function (res) {
+        if (res === 'granted') { trace.sensorReady = true; setSensorStatus('ok', 'Sensors ready'); els.enableSensors.hidden = true; els.startTrace.hidden = false; els.startTrace.disabled = false; }
+        else setSensorStatus('err', 'Permission denied');
+      }).catch(function () { setSensorStatus('err', 'Could not request permission'); });
+    } else { trace.sensorReady = true; setSensorStatus('ok', 'Sensors ready'); els.enableSensors.hidden = true; els.startTrace.hidden = false; els.startTrace.disabled = false; }
   }
-  function updateTraceHint() {
-    if (!els.traceHint) return;
-    if (state.shape === 'circle') els.traceHint.innerHTML = 'Walk right around the room at a steady pace. DataHub auto-samples your path and fits a circle to it — no marking needed.';
-    else if (state.shape === 'triangle') els.traceHint.innerHTML = 'Press start, walk the first side, tap <b>Mark point</b>. Walk the second side, mark again. The third side is measured automatically.';
-    else els.traceHint.innerHTML = 'Press start, walk the length of the room, tap <b>Mark point</b>. Turn the corner, walk the width, tap <b>Mark point</b> again.';
+  function startTrace() {
+    if (trace.active) return;
+    if (!trace.sensorReady) { toast('Enable motion sensors first', 'warn'); return; }
+    trace.active = true; trace.startTime = Date.now();
+    trace.steps = 0; trace.distance = 0; trace.points = []; trace.lastStepTime = 0;
+    els.traceActive.hidden = false; els.startTrace.hidden = true;
+    updateTraceMetrics(); renderTracePoints();
+    trace.motionHandler = function (ev) {
+      var a = ev.accelerationIncludingGravity || ev.acceleration;
+      if (!a) return;
+      var x = a.x || 0, y = a.y || 0, z = a.z || 0;
+      var mag = Math.sqrt(x*x + y*y + z*z);
+      var now = Date.now();
+      if (mag > 11.5 && (now - trace.lastStepTime) > 280) {
+        trace.lastStepTime = now; trace.steps++; trace.distance = trace.steps * state.stride;
+        updateTraceMetrics();
+      }
+    };
+    trace.orientHandler = function (ev) {
+      if (ev.webkitCompassHeading != null) trace.heading = ev.webkitCompassHeading;
+      else if (ev.alpha != null) trace.heading = 360 - ev.alpha;
+      updateTraceMetrics();
+    };
+    window.addEventListener('devicemotion', trace.motionHandler);
+    window.addEventListener('deviceorientation', trace.orientHandler);
+    trace.timerId = setInterval(updateTraceMetrics, 1000);
+    toast('Tracing started', 'ok');
+  }
+  function stopTrace() {
+    if (!trace.active) return;
+    trace.active = false;
+    if (trace.timerId) { clearInterval(trace.timerId); trace.timerId = null; }
+    if (trace.motionHandler) { window.removeEventListener('devicemotion', trace.motionHandler); trace.motionHandler = null; }
+    if (trace.orientHandler) { window.removeEventListener('deviceorientation', trace.orientHandler); trace.orientHandler = null; }
+    els.traceActive.hidden = true; els.startTrace.hidden = false;
+    showTraceResult();
+  }
+  function markPoint() {
+    if (!trace.active) return;
+    var pt = { n: trace.points.length + 1, steps: trace.steps, distance: trace.distance, heading: trace.heading, time: Date.now() - trace.startTime };
+    trace.points.push(pt); renderTracePoints(); buzz(20);
+    toast('Point ' + pt.n + ' marked', 'ok');
+  }
+  function updateTraceMetrics() {
+    if (!els.tSteps) return;
+    var u = UNITS[state.unit];
+    els.tSteps.textContent = trace.steps;
+    els.tDist.textContent = fmtNum(trace.distance * u.factor, u.dec) + ' ' + u.short;
+    els.tTime.textContent = trace.active ? formatTime(Date.now() - trace.startTime) : '0:00';
+    els.tHead.textContent = trace.heading == null ? '—' : Math.round(trace.heading) + '°';
+  }
+  function renderTracePoints() {
+    if (!els.tracePoints) return;
+    if (!trace.points.length) { els.tracePoints.innerHTML = '<p class="trace-hint">No points marked yet.</p>'; return; }
+    els.tracePoints.innerHTML = trace.points.map(function (p) {
+      return '<div class="trace-point"><span>Point '+p.n+'</span><b>'+fmtLen(p.distance)+'</b></div>';
+    }).join('');
+  }
+  function showTraceResult() {
+    if (!trace.points.length) { els.traceResult.hidden = true; return; }
+    var pts = trace.points;
+    var html = '<div class="tr-head">Trace result</div>' +
+      '<dl class="tr-row"><dt>Points</dt><dd>'+pts.length+'</dd></dl>' +
+      '<dl class="tr-row"><dt>Total walked</dt><dd>'+fmtLen(trace.distance)+'</dd></dl>';
+    if (pts.length >= 2) html += '<dl class="tr-row"><dt>First leg</dt><dd>'+fmtLen(pts[1].distance - pts[0].distance)+'</dd></dl>';
+    if (pts.length >= 3) {
+      var l1 = pts[1].distance - pts[0].distance;
+      var l2 = pts[2].distance - pts[1].distance;
+      if (l1 > 0 && l2 > 0) {
+        html += '<div class="tr-verdict tr-verdict--ok">Suggested rectangle '+fmtLen(l1)+' × '+fmtLen(l2)+' = '+fmtArea(l1*l2)+'.</div>';
+        html += '<button type="button" class="btn btn-primary" id="useTraceResult" style="margin-top:8px">Use these dimensions</button>';
+      }
+    }
+    els.traceResult.innerHTML = html; els.traceResult.hidden = false;
+    var btn = document.getElementById('useTraceResult');
+    if (btn) btn.addEventListener('click', function () {
+      var l1 = pts[1].distance - pts[0].distance;
+      var l2 = pts[2].distance - pts[1].distance;
+      state.shape = 'rect'; state.draft.rect = { length: l1, width: l2 };
+      setShape('rect'); setMode('manual');
+      toast('Dimensions filled from trace', 'ok');
+    });
   }
   function resetTraceState() {
-    trace.steps = 0; trace.x = 0; trace.y = 0; trace.pathLength = 0;
-    trace.heading = 0; trace.headingKnown = false;
-    trace.points = []; trace.samples = []; trace.lp = { x: 0, y: 0, z: 0 };
-    trace.armed = true; trace.lastStepAt = 0;
+    if (trace.active) stopTrace();
+    trace.steps = 0; trace.distance = 0; trace.points = []; trace.heading = null;
+    if (els.traceActive) els.traceActive.hidden = true;
     if (els.traceResult) els.traceResult.hidden = true;
-  }
-  function acquireWakeLock() { try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function (lock) { trace.wakeLock = lock; }).catch(function () {}); } catch (e) {} }
-  function releaseWakeLock() { if (trace.wakeLock) { try { trace.wakeLock.release(); } catch (e) {} trace.wakeLock = null; } }
-  function startTrace() {
-    if (!trace.sensorOk) { requestSensorPermission(); return; }
-    resetTraceState(); trace.active = true; trace.startTime = performance.now(); trace.points.push({ x: 0, y: 0 });
-    window.addEventListener('devicemotion', handleMotion, { passive: true });
-    window.addEventListener('deviceorientation', handleOrient, { passive: true });
-    window.addEventListener('deviceorientationabsolute', handleOrient, { passive: true });
-    acquireWakeLock();
-    els.startTrace.hidden = true; els.traceActive.hidden = false;
-    els.markPoint.disabled = (state.shape === 'circle');
-    els.markPoint.textContent = (state.shape === 'circle') ? 'Auto-sampling…' : 'Mark point';
-    trace.clock = setInterval(function () { if (!trace.active) return; els.tTime.textContent = formatTime(performance.now() - trace.startTime); }, 500);
-    renderTraceLive(); updateTraceHint(); buzz([12, 40, 12]); toast('Tracing — start walking', 'ok');
-  }
-  function markPoint() { if (!trace.active || state.shape === 'circle') return; trace.points.push({ x: trace.x, y: trace.y }); buzz(25); renderTraceLive(); updateTraceResult(); }
-  function stopTrace(silent) {
-    if (!trace.active) return; trace.active = false;
-    window.removeEventListener('devicemotion', handleMotion);
-    window.removeEventListener('deviceorientation', handleOrient);
-    window.removeEventListener('deviceorientationabsolute', handleOrient);
-    clearInterval(trace.clock); trace.clock = null; releaseWakeLock();
-    els.startTrace.hidden = false; els.traceActive.hidden = true;
-    updateTraceResult();
-    if (!silent) { buzz([20, 60, 20]); toast('Trace stopped — review measurements', 'ok'); }
-  }
-  function fitCircle(pts) {
-    var n = pts.length; if (n < 3) return null;
-    var mx = 0, my = 0; pts.forEach(function (p) { mx += p.x; my += p.y; }); mx /= n; my /= n;
-    var Suu = 0, Svv = 0, Suv = 0, Su = 0, Sv = 0, Suuu = 0, Svvv = 0, Suvv = 0, Svuu = 0;
-    pts.forEach(function (p) {
-      var u = p.x - mx, v = p.y - my;
-      Suu += u * u; Svv += v * v; Suv += u * v; Su += u; Sv += v;
-      Suuu += u * u * u; Svvv += v * v * v; Suvv += u * v * v; Svuu += v * u * u;
-    });
-    var A = [[Suu, Suv, Su, -(Suuu + Suvv)], [Suv, Svv, Sv, -(Svvv + Svuu)], [Su, Sv, n, -(Suu + Svv)]];
-    for (var col = 0; col < 3; col++) {
-      var piv = col;
-      for (var r = col + 1; r < 3; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
-      if (Math.abs(A[piv][col]) < 1e-9) return null;
-      var tmp = A[col]; A[col] = A[piv]; A[piv] = tmp;
-      var pv = A[col][col]; for (var c2 = col; c2 < 4; c2++) A[col][c2] /= pv;
-      for (var rr = 0; rr < 3; rr++) { if (rr === col) continue; var f = A[rr][col]; if (!f) continue; for (var cc = col; cc < 4; cc++) A[rr][cc] -= f * A[col][cc]; }
-    }
-    var D = A[0][3], E = A[1][3], F = A[2][3];
-    var cx = mx - D / 2, cy = my - E / 2;
-    var r2 = (D * D + E * E) / 4 - F; if (!(r2 > 0)) return null;
-    var radius = Math.sqrt(r2); var sum = 0;
-    pts.forEach(function (p) { var d = Math.hypot(p.x - cx, p.y - cy) - radius; sum += d * d; });
-    return { cx: cx, cy: cy, radius: radius, rms: Math.sqrt(sum / n) };
-  }
-  function updateTraceResult() {
-    if (!els.traceResult) return;
-    var res = null;
-    if (state.shape === 'rect') res = rectTraceResult();
-    else if (state.shape === 'triangle') res = triTraceResult();
-    else res = circleTraceResult();
-    if (!res) { els.traceResult.hidden = true; return; }
-    els.traceResult.hidden = false; els.traceResult.innerHTML = res.html;
-    Object.keys(res.values).forEach(function (k) { setFieldValue(k, res.values[k]); });
-    updateSummary();
-  }
-  function rectTraceResult() {
-    var p = trace.points; if (p.length < 3) return null;
-    var L = dist2d(p[0], p[1]), W = dist2d(p[1], p[2]), D = dist2d(p[0], p[2]);
-    var hyp = Math.hypot(L, W), diff = Math.abs(D - hyp);
-    var tol = Math.max(0.08, hyp * 0.04); var verdict, vclass;
-    if (diff <= tol) { verdict = '✓ Right angle verified — traced diagonal ' + fmtLen(D) + ' matches √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').'; vclass = 'ok'; }
-    else { verdict = '⚠ Slight deviation — traced diagonal ' + fmtLen(D) + ' vs √(L²+W²) = ' + fmtLen(hyp) + ' (Δ ' + fmtLen3(diff) + ').'; vclass = 'warn'; }
-    return { html: '<div class="tr-head">Traced measurements</div>' +
-      '<div class="tr-row"><dt>Length</dt><dd>' + fmtLen(L) + '</dd></div>' +
-      '<div class="tr-row"><dt>Width</dt><dd>' + fmtLen(W) + '</dd></div>' +
-      '<div class="tr-row"><dt>Area</dt><dd>' + fmtArea(L * W) + '</dd></div>' +
-      '<div class="tr-verdict tr-verdict--' + vclass + '">' + verdict + '</div>', values: { length: L, width: W } };
-  }
-  function triTraceResult() {
-    var p = trace.points; if (p.length < 3) return null;
-    var a = dist2d(p[0], p[1]), b = dist2d(p[1], p[2]), c = dist2d(p[2], p[0]);
-    var s = (a + b + c) / 2, area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
-    return { html: '<div class="tr-head">Traced triangulation</div>' +
-      '<div class="tr-row"><dt>Side A</dt><dd>' + fmtLen(a) + '</dd></div>' +
-      '<div class="tr-row"><dt>Side B</dt><dd>' + fmtLen(b) + '</dd></div>' +
-      '<div class="tr-row"><dt>Side C</dt><dd>' + fmtLen(c) + '</dd></div>' +
-      '<div class="tr-row"><dt>Area (Heron)</dt><dd>' + fmtArea(area) + '</dd></div>', values: { a: a, b: b, c: c } };
-  }
-  function circleTraceResult() {
-    var pts = trace.samples; if (pts.length < 4) { els.traceResult.hidden = false; els.traceResult.innerHTML = '<div class="tr-head">Tracing…</div><div class="tr-row"><dt>Samples</dt><dd>' + pts.length + '</dd></div><div class="tr-verdict tr-verdict--info">Keep walking — at least 6 samples needed.</div>'; return null; }
-    var fit = fitCircle(pts); var diameter;
-    if (fit && fit.radius > 0.15 && fit.radius < 60) {
-      diameter = fit.radius * 2;
-      return { html: '<div class="tr-head">Traced circle</div>' +
-        '<div class="tr-row"><dt>Radius</dt><dd>' + fmtLen(fit.radius) + '</dd></div>' +
-        '<div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>' +
-        '<div class="tr-row"><dt>Area (πr²)</dt><dd>' + fmtArea(Math.PI * fit.radius * fit.radius) + '</dd></div>', values: { diameter: diameter } };
-    }
-    var maxD = 0;
-    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) { var d = dist2d(pts[i], pts[j]); if (d > maxD) maxD = d; }
-    if (maxD < 0.4) return null; diameter = maxD;
-    return { html: '<div class="tr-head">Traced circle</div><div class="tr-row"><dt>Diameter</dt><dd>' + fmtLen(diameter) + '</dd></div>', values: { diameter: diameter } };
+    updateTraceMetrics(); renderTracePoints();
   }
 
-  /* ---------- mode + units ---------- */
-  function setMode(mode) {
-    if (mode === state.mode) return;
-    if (mode === 'manual' && trace.active) stopTrace(true);
-    state.mode = mode;
-    $$('#modeToggle button').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mode === mode)); });
-    var tracing = (mode === 'trace');
-    els.tracePanel.hidden = !tracing; els.fields.hidden = tracing;
-    if (tracing) { updateTraceHint(); if (!trace.sensorOk) initTrace(); }
+  /* ========== toast / download ========== */
+  var toastTimer = null;
+  function toast(msg, type) {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.className = 'toast show' + (type ? ' toast--' + type : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.className = 'toast' + (type ? ' toast--' + type : ''); }, 2600);
   }
-  function syncUnitButtons() { $$('.unit-btns button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)); }); }
-  function syncStrideInput() {
-    if (!els.strideInput) return;
-    var u = UNITS[state.unit];
-    els.strideInput.value = trimZeros((state.stride * u.factor).toFixed(u.dec));
-    els.strideInput.min = (0.30 * u.factor).toFixed(2);
-    els.strideInput.max = (1.50 * u.factor).toFixed(2);
-    els.strideInput.step = (0.01 * u.factor).toFixed(4);
-    els.strideUnit.textContent = u.short;
-  }
-  function setUnit(key) {
-    if (!UNITS[key] || key === state.unit) return;
-    state.unit = key; persist(); syncUnitButtons(); syncStrideInput();
-    if (!els.screenProperties.hidden) renderPropertiesList();
-    if (!els.screenProperty.hidden) { renderPropertyDetail(); renderFields(); if (!els.traceResult.hidden) updateTraceResult(); }
-    toast('Units: ' + UNITS[key].short, 'ok');
-  }
-
-  /* ---------- sheets + reports ---------- */
-  function sheetRoomHTML(room) {
-    var i = room.inputs || {}; var list = [];
-    if (room.shape === 'rect') {
-      list.push(['Length', fmtLen(i.length)]); list.push(['Width', fmtLen(i.width)]);
-      if (i.diagonal > 0) list.push(['Measured diagonal', fmtLen(i.diagonal)]);
-      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' : (room.status === 'warn' ? 'Out of square' : '—')]);
-    } else if (room.shape === 'circle') {
-      list.push(['Diameter', fmtLen(i.diameter)]); list.push(['Radius', fmtLen(i.diameter / 2)]);
-      list.push(['Circumference', fmtLen(room.perimeter)]); list.push(['Formula', 'π × r²']);
-    } else {
-      list.push(['Side A', fmtLen(i.a)]); list.push(['Side B', fmtLen(i.b)]); list.push(['Side C', fmtLen(i.c)]);
-      list.push(['Squareness', room.status === 'ok' ? 'Right angle verified' : 'Heron\'s formula']);
-    }
-    var rows = list.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
-    return '<article class="sheet-room">' +
-      '<div class="sheet-diagram">' + buildPropertyPlanSVG({ rooms: [room] }) + '</div>' +
-      '<div class="sheet-meta">' +
-        '<div><span>Area</span><strong>' + esc(fmtArea(room.area)) + '</strong></div>' +
-        '<div><span>Perimeter</span><strong>' + esc(fmtLen(room.perimeter)) + '</strong></div>' +
-        '<div><span>Shape</span><strong>' + esc(SHAPES[room.shape].label) + '</strong></div>' +
-      '</div><dl class="sheet-rows">' + rows + '</dl>' +
-      '<div class="sheet-foot">Measured ' + esc(new Date(room.updatedAt).toLocaleString()) + ' · DataHub</div></article>';
-  }
-  function buildPropertyReport(p) {
-    var rooms = p.rooms || [];
-    var total = rooms.reduce(function (s, r) { return s + r.area; }, 0);
-    var roots = buildContainmentTree(rooms);
-    var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
-    var plan = '<div class="plan-sheet-diagram">' + buildPropertyPlanSVG(p) + '</div>';
-    var head = '<div class="sheet-doc-head"><div><strong>' + esc(p.name) + '</strong><span>' + esc(p.address || 'Property survey') + '</span></div>' +
-      '<div class="sheet-doc-meta">' + esc(new Date().toLocaleString()) + '<br>' + rooms.length + ' room' + (rooms.length === 1 ? '' : 's') + ' · ' + esc(fmtArea(total)) + ' gross · ' + esc(fmtArea(net)) + ' net</div></div>';
-    return head + plan + rooms.map(sheetRoomHTML).join('');
-  }
-  function buildPortfolioReport(props) {
-    var grandTotal = 0, grandRooms = 0;
-    props.forEach(function (p) { (p.rooms || []).forEach(function (r) { grandTotal += r.area; grandRooms++; }); });
-    var cover = '<div class="sheet-cover"><strong>DataHub</strong><span>Portfolio report</span><div class="cover-meta">' +
-      props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + ' · ' + grandRooms + ' room' + (grandRooms === 1 ? '' : 's') + ' · ' + esc(fmtArea(grandTotal)) + ' total</div></div>';
-    return cover + props.map(function (p) { return '<div class="sheet-property">' + buildPropertyReport(p) + '</div>'; }).join('');
-  }
-
-  /* ---------- room sheet modal ---------- */
-  function openSheet(roomId) {
-    var room = currentRooms().find(function (r) { return r.id === roomId; }); if (!room) return;
-    els.modalBody.innerHTML = sheetRoomHTML(room); els.modal.hidden = false; els.modal.dataset.roomId = roomId;
-    document.body.style.overflow = 'hidden';
-  }
-  function closeSheet() { els.modal.hidden = true; document.body.style.overflow = ''; delete els.modal.dataset.roomId; }
-  function doPrint(html) { els.printRoot.innerHTML = html; setTimeout(function () { window.print(); }, 80); }
-  function printCurrent() {
-    var id = els.modal.dataset.roomId;
-    var room = currentRooms().find(function (r) { return r.id === id; }); if (!room) return;
-    var prop = currentProperty();
-    doPrint(buildPropertyReport({ name: prop.name, address: prop.address, rooms: [room] }));
-  }
-
-  /* ---------- exports ---------- */
   function download(content, filename, mime) {
-    var blob = new Blob([content], { type: mime }); var url = URL.createObjectURL(blob);
-    var a = document.createElement('a'); a.href = url; a.download = filename;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    var blob = new Blob([content], { type: mime || 'application/octet-stream' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 800);
   }
-  function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
-  function scopeProperties(scope) { if (scope === 'portfolio') return state.properties; var p = currentProperty(); return p ? [p] : []; }
+
+  /* ========== exports ========== */
   function exportJSON(scope) {
-    var props = scopeProperties(scope); var total = 0, rooms = 0;
-    props.forEach(function (p) { (p.rooms || []).forEach(function (r) { total += r.area; rooms++; }); });
-    var payload = { app: 'DataHub', type: scope === 'portfolio' ? 'portfolio-inventory' : 'property-inventory',
-      generatedAt: new Date().toISOString(), baseUnit: 'metre', displayUnit: state.unit,
-      totals: { properties: props.length, rooms: rooms, totalAreaM2: round(total), totalAreaFt2: round(total * FT2) },
-      properties: props };
-    download(JSON.stringify(payload, null, 2), 'datahub-' + scope + '-' + stamp() + '.json', 'application/json;charset=utf-8');
+    var data;
+    if (scope === 'portfolio') data = { exportedAt: new Date().toISOString(), unit: state.unit, properties: state.properties };
+    else { data = currentProperty(); if (!data) { toast('Open a property first', 'warn'); return; } }
+    download(JSON.stringify(data, null, 2), 'datahub-'+scope+'-'+stamp()+'.json', 'application/json');
     toast('JSON exported', 'ok');
   }
   function exportCSV(scope) {
-    var props = scopeProperties(scope);
-    var head = ['Property', 'Room', 'Parent', 'Shape', 'Area (m2)', 'Area (ft2)', 'Perimeter (m)', 'Dimensions', 'Right angle', 'Updated'];
-    var lines = [head.map(csvCell).join(',')]; var grandTotal = 0;
-    props.forEach(function (p) {
-      var propTotal = 0;
-      (p.rooms || []).forEach(function (r) {
-        var parentName = r.parentId ? (p.rooms.find(function (x) { return x.id === r.parentId; }) || {}).name || '' : '';
-        lines.push([p.name, r.name, parentName, SHAPES[r.shape].label, r.area.toFixed(2), (r.area * FT2).toFixed(2),
-          (r.perimeter || 0).toFixed(2), dimsText(r), r.status === 'ok' ? 'Right angle verified' : (r.status === 'warn' ? 'Not square' : '—'),
-          new Date(r.updatedAt).toLocaleString()].map(csvCell).join(','));
-        propTotal += r.area;
+    var rows = [], u = UNITS[state.unit];
+    if (scope === 'portfolio') {
+      rows.push(['Property','Room','Type','Shape','Area ('+u.area+')','Perimeter ('+u.short+')']);
+      state.properties.forEach(function (p) { (p.rooms||[]).forEach(function (r) {
+        rows.push([p.name, r.name, r.roomType||'', SHAPES[r.shape].label, fmtNum(r.area*u.factor*u.factor, u.areaDec), fmtNum(r.perimeter*u.factor, u.dec)]);
+      }); });
+    } else {
+      var p = currentProperty(); if (!p) { toast('Open a property first', 'warn'); return; }
+      rows.push(['Room','Type','Shape','Area ('+u.area+')','Perimeter ('+u.short+')','Status']);
+      (p.rooms||[]).forEach(function (r) {
+        rows.push([r.name, r.roomType||'', SHAPES[r.shape].label, fmtNum(r.area*u.factor*u.factor, u.areaDec), fmtNum(r.perimeter*u.factor, u.dec), r.status||'ok']);
       });
-      lines.push([csvCell(''), csvCell('SUBTOTAL — ' + p.name), csvCell(''), csvCell(''), csvCell(propTotal.toFixed(2)),
-        csvCell((propTotal * FT2).toFixed(2)), csvCell(''), csvCell(''), csvCell(''), csvCell('')].join(','));
-      grandTotal += propTotal;
-    });
-    lines.push(''); lines.push([csvCell('GRAND TOTAL'), csvCell(props.reduce(function (n, p) { return n + (p.rooms || []).length; }, 0) + ' rooms'),
-      csvCell(''), csvCell(''), csvCell(grandTotal.toFixed(2)), csvCell((grandTotal * FT2).toFixed(2))].join(','));
-    download('\uFEFF' + lines.join('\r\n'), 'datahub-' + scope + '-' + stamp() + '.csv', 'text/csv;charset=utf-8');
+    }
+    if (rows.length < 2) { toast('Nothing to export', 'warn'); return; }
+    var csv = rows.map(function (row) { return row.map(function (c) { return '"'+String(c).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+    download(csv, 'datahub-'+scope+'-'+stamp()+'.csv', 'text/csv');
     toast('CSV exported', 'ok');
   }
-  function exportExcel(scope) {
-    var props = scopeProperties(scope); var grandTotal = 0; var rows = '';
-    props.forEach(function (p) {
-      var propTotal = 0;
-      (p.rooms || []).forEach(function (r) {
-        var parentName = r.parentId ? (p.rooms.find(function (x) { return x.id === r.parentId; }) || {}).name || '' : '';
-        rows += '<tr><td>' + esc(p.name) + '</td><td>' + esc(r.name) + '</td><td>' + esc(parentName) + '</td><td>' + esc(SHAPES[r.shape].label) + '</td>' +
-          '<td class="num">' + r.area.toFixed(2) + '</td><td class="num">' + (r.area * FT2).toFixed(2) + '</td><td class="num">' + (r.perimeter || 0).toFixed(2) + '</td>' +
-          '<td>' + esc(dimsText(r)) + '</td><td>' + esc(r.status === 'ok' ? 'Right angle verified' : (r.status === 'warn' ? 'Not square' : '—')) + '</td>' +
-          '<td>' + esc(new Date(r.updatedAt).toLocaleString()) + '</td></tr>';
-        propTotal += r.area;
-      });
-      grandTotal += propTotal;
-      rows += '<tr class="subtotal"><td colspan="4">Subtotal — ' + esc(p.name) + '</td><td class="num">' + propTotal.toFixed(2) + '</td><td class="num">' + (propTotal * FT2).toFixed(2) + '</td><td colspan="4"></td></tr>';
+  function exportXLS(scope) {
+    var u = UNITS[state.unit];
+    var html = '<table border="1"><tr><th>Property</th><th>Room</th><th>Type</th><th>Shape</th><th>Area ('+u.area+')</th><th>Perimeter ('+u.short+')</th></tr>';
+    var rows = [];
+    if (scope === 'portfolio') state.properties.forEach(function (p) { (p.rooms||[]).forEach(function (r) { rows.push([p.name, r]); }); });
+    else { var p = currentProperty(); if (!p) { toast('Open a property first','warn'); return; } (p.rooms||[]).forEach(function (r) { rows.push([p.name, r]); }); }
+    if (!rows.length) { toast('Nothing to export', 'warn'); return; }
+    rows.forEach(function (pair) {
+      var pname = pair[0], r = pair[1];
+      html += '<tr><td>'+esc(pname)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.roomType||'')+'</td><td>'+SHAPES[r.shape].label+'</td><td>'+fmtNum(r.area*u.factor*u.factor, u.areaDec)+'</td><td>'+fmtNum(r.perimeter*u.factor, u.dec)+'</td></tr>';
     });
-    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
-      '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>DataHub Inventory</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
-      '<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:11pt}th{background:#1d4ed8;color:#ffffff;font-weight:700;padding:9px 12px;border:1px solid #1e40af;text-align:left;white-space:nowrap}td{padding:6px 12px;border:1px solid #cbd5e1;vertical-align:middle}.num{mso-number-format:"0\\.00";text-align:right}.title{font-size:16pt;font-weight:700;color:#1d4ed8;border:none;padding:4px 0}.meta{font-size:9pt;color:#64748b;border:none;padding:0 0 10px 0}.subtotal td{background:#f1f5f9;font-weight:600}.tfoot td{font-weight:700;background:#eff6ff;border-top:2px solid #1d4ed8}</style></head><body><table>' +
-      '<tr><td colspan="10" class="title">DataHub — ' + (scope === 'portfolio' ? 'Portfolio Inventory' : 'Property Inventory') + '</td></tr>' +
-      '<tr><td colspan="10" class="meta">Generated ' + esc(new Date().toLocaleString()) + ' · base measurements in metres · display unit ' + esc(state.unit) + '</td></tr>' +
-      '<tr><th>Property</th><th>Room</th><th>Parent</th><th>Shape</th><th>Area (m²)</th><th>Area (ft²)</th><th>Perimeter (m)</th><th>Dimensions</th><th>Right angle</th><th>Updated</th></tr>' + rows +
-      '<tr class="tfoot"><td colspan="4">GRAND TOTAL — ' + props.length + ' propert' + (props.length === 1 ? 'y' : 'ies') + '</td><td class="num">' + grandTotal.toFixed(2) + '</td><td class="num">' + (grandTotal * FT2).toFixed(2) + '</td><td colspan="4"></td></tr></table></body></html>';
-    download(html, 'datahub-' + scope + '-' + stamp() + '.xls', 'application/vnd.ms-excel;charset=utf-8');
-    toast('Excel sheet exported', 'ok');
+    html += '</table>';
+    download(html, 'datahub-'+scope+'-'+stamp()+'.xls', 'application/vnd.ms-excel');
+    toast('Excel exported', 'ok');
   }
-  function handleExport(scope, kind) {
-    if (scope === 'property') {
-      var p = currentProperty(); if (!p) return;
-      if (!(p.rooms || []).length) { toast('This property has no rooms yet', 'warn'); return; }
-      if (kind === 'print') { doPrint(buildPropertyReport(p)); return; }
-      if (kind === 'json') return exportJSON('property');
-      if (kind === 'csv') return exportCSV('property');
-      if (kind === 'xls') return exportExcel('property');
-    } else {
-      if (!state.properties.length) { toast('No properties yet', 'warn'); return; }
-      var hasRooms = state.properties.some(function (p) { return (p.rooms || []).length; });
-      if (!hasRooms) { toast('No rooms measured yet', 'warn'); return; }
-      if (kind === 'print') { doPrint(buildPortfolioReport(state.properties)); return; }
-      if (kind === 'json') return exportJSON('portfolio');
-      if (kind === 'csv') return exportCSV('portfolio');
-      if (kind === 'xls') return exportExcel('portfolio');
-    }
+  function buildPrintSheet(props) {
+    var date = new Date().toLocaleString();
+    var html = '<div class="sheet-cover"><strong>DataHub</strong><span>Architectural survey</span><div class="cover-meta">'+esc(date)+' · '+props.length+' propert'+(props.length===1?'y':'ies')+'</div></div>';
+    props.forEach(function (p) {
+      var rooms = p.rooms || [];
+      var gross = rooms.reduce(function (s, r) { return s + r.area; }, 0);
+      var roots = buildContainmentTree(rooms);
+      var net = roots.reduce(function (s, r) { return s + roomArea(r); }, 0);
+      html += '<div class="sheet-property">' +
+        '<div class="sheet-doc-head"><div><strong>'+esc(p.name)+'</strong><span>'+esc(p.address||'')+'</span></div>' +
+        '<div class="sheet-doc-meta">'+rooms.length+' rooms · '+fmtArea(gross)+' gross<br>'+fmtArea(net)+' net</div></div>' +
+        '<div class="plan-sheet-diagram">'+buildPropertyPlanSVG(p)+'</div>';
+      rooms.forEach(function (r) {
+        var box = getRoomBBox(r);
+        var staticSVG = '<svg viewBox="0 0 '+(box.w*40).toFixed(0)+' '+(box.h*40).toFixed(0)+'" style="display:block;width:100%;height:auto">' + renderRoomInner(r, 0, 0, box.w*40, box.h*40, box, 40) + '</svg>';
+        html += '<div class="sheet-room">' +
+          '<div class="sheet-meta">' +
+            '<div><span>Room</span><strong>'+esc(r.name)+'</strong></div>' +
+            '<div><span>Shape</span><strong>'+SHAPES[r.shape].label+'</strong></div>' +
+            '<div><span>Type</span><strong>'+esc(r.roomType||'—')+'</strong></div>' +
+            '<div><span>Area</span><strong>'+fmtArea(r.area)+'</strong></div>' +
+            '<div><span>Perimeter</span><strong>'+fmtLen(r.perimeter)+'</strong></div>' +
+            '<div><span>Status</span><strong>'+(r.status==='warn'?'Check':'OK')+'</strong></div>' +
+          '</div>' +
+          '<div class="sheet-diagram">'+staticSVG+'</div>' +
+        '</div>';
+      });
+      html += '</div>';
+    });
+    return html;
+  }
+  function printScope(scope) {
+    var props = scope === 'portfolio' ? state.properties : (currentProperty() ? [currentProperty()] : []);
+    if (!props.length) { toast('Nothing to print', 'warn'); return; }
+    els.printRoot.innerHTML = buildPrintSheet(props);
+    window.print();
+  }
+  function exportPlanSVG() {
+    var prop = currentProperty(); if (!prop) return;
+    var svg = buildPropertyPlanSVG(prop);
+    var m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    var vw = m ? m[1] : 1000, vh = m ? m[2] : 600;
+    var wrapper = '<?xml version="1.0" encoding="UTF-8"?>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" width="'+vw+'" height="'+vh+'" viewBox="0 0 '+vw+' '+vh+'">' +
+      '<style>text{font-family:Arial,sans-serif}.door-swing{stroke:#64748b;stroke-width:1.2;fill:none;stroke-dasharray:3 2}.door-leaf{stroke:#0f172a;stroke-width:2;stroke-linecap:round}.window-glass{stroke:#60a5fa;stroke-width:2;stroke-linecap:round}.window-frame{stroke:#334155;stroke-width:1.5;fill:none}</style>' +
+      svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
+    download(wrapper, 'datahub-plan-'+stamp()+'.svg', 'image/svg+xml');
+    toast('Plan exported as SVG', 'ok');
+  }
+  function exportPlanPNG() {
+    var prop = currentProperty(); if (!prop) return;
+    var svg = buildPropertyPlanSVG(prop);
+    var m = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    var vw = m ? parseInt(m[1],10) : 1000, vh = m ? parseInt(m[2],10) : 600;
+    var wrapper = '<svg xmlns="http://www.w3.org/2000/svg" width="'+vw+'" height="'+vh+'" viewBox="0 0 '+vw+' '+vh+'">' +
+      '<style>text{font-family:Arial,sans-serif}.door-swing{stroke:#64748b;stroke-width:1.2;fill:none;stroke-dasharray:3 2}.door-leaf{stroke:#0f172a;stroke-width:2;stroke-linecap:round}.window-glass{stroke:#60a5fa;stroke-width:2;stroke-linecap:round}.window-frame{stroke:#334155;stroke-width:1.5;fill:none}</style>' +
+      svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '') + '</svg>';
+    var blob = new Blob([wrapper], { type: 'image/svg+xml;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () {
+      var scale = 2;
+      var c = document.createElement('canvas'); c.width = vw*scale; c.height = vh*scale;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(function (b) {
+        var pngUrl = URL.createObjectURL(b);
+        var a = document.createElement('a'); a.href = pngUrl; a.download = 'datahub-plan-'+stamp()+'.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(pngUrl); URL.revokeObjectURL(url); }, 1500);
+        toast('Plan exported as PNG', 'ok');
+      });
+    };
+    img.onerror = function () { toast('PNG export failed', 'err'); };
+    img.src = url;
   }
 
-  /* ---------- toast ---------- */
-  var toastTimer = null;
-  function toast(msg, type) {
-    els.toast.textContent = msg; els.toast.className = 'toast show toast--' + (type || 'ok');
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { els.toast.className = 'toast'; }, 2600);
+  /* ========== room sheet ========== */
+  function dimsRows(room) {
+    var i = room.inputs || {}, rows = [];
+    if (room.shape === 'rect') {
+      rows.push(['Length', fmtLen(i.length)]);
+      rows.push(['Width', fmtLen(i.width)]);
+      if (i.diagonal > 0) rows.push(['Diagonal', fmtLen(i.diagonal)]);
+    } else if (room.shape === 'circle') rows.push(['Diameter', fmtLen(i.diameter)]);
+    else { rows.push(['Side A', fmtLen(i.a)]); rows.push(['Side B', fmtLen(i.b)]); rows.push(['Side C', fmtLen(i.c)]); }
+    (room.openings || []).forEach(function (op, idx) { rows.push(['Opening '+(idx+1), op.type+' on '+op.wall+' ('+fmtLen(op.width)+')']); });
+    return rows.map(function (r) { return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join('');
+  }
+  function openSheet(roomId) {
+    var prop = currentProperty(); if (!prop) return;
+    var room = (prop.rooms || []).find(function (r) { return r.id === roomId; });
+    if (!room) return;
+    var box = getRoomBBox(room);
+    var staticSVG = '<svg viewBox="0 0 '+(box.w*40).toFixed(0)+' '+(box.h*40).toFixed(0)+'" style="display:block;width:100%;height:auto">' + renderRoomInner(room, 0, 0, box.w*40, box.h*40, box, 40) + '</svg>';
+    els.modalBody.innerHTML =
+      '<div class="sheet-doc-head"><div><strong>'+esc(room.name)+'</strong><span>'+SHAPES[room.shape].label+' · '+esc(room.roomType||'')+'</span></div></div>' +
+      '<div class="plan-sheet-diagram">'+staticSVG+'</div>' +
+      '<div class="sheet-meta">' +
+        '<div><span>Area</span><strong>'+fmtArea(room.area)+'</strong></div>' +
+        '<div><span>Perimeter</span><strong>'+fmtLen(room.perimeter)+'</strong></div>' +
+        '<div><span>Status</span><strong>'+(room.status==='warn'?'Check':'OK')+'</strong></div>' +
+      '</div>' +
+      '<div class="sheet-rows">'+dimsRows(room)+'</div>';
+    els.sheetModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() { els.sheetModal.hidden = true; document.body.style.overflow = ''; }
+  function printSheet() {
+    els.printRoot.innerHTML = '<div class="sheet-doc-head"><div><strong>Room sheet</strong></div></div>' + els.modalBody.innerHTML;
+    window.print();
   }
 
-  /* ---------- boot ---------- */
-  function init() {
-    els.screenProperties = $('#screenProperties');
-    els.screenProperty   = $('#screenProperty');
-    els.backBtn    = $('#backBtn');
-    els.topTitle   = $('#topTitle');
-    els.topSub     = $('#topSub');
-    els.savePill   = $('#savePill');
-    els.portfolioArea = $('#portfolioArea');
-    els.portfolioAreaUnit = $('#portfolioAreaUnit');
-    els.portfolioAreaFt = $('#portfolioAreaFt');
-    els.propertyCount = $('#propertyCount');
-    els.portfolioRooms = $('#portfolioRooms');
-    els.propertyList = $('#propertyList');
-    els.emptyProperties = $('#emptyProperties');
-    els.newPropBtn = $('#newPropBtn');
-    els.shapePicker = $('#shapePicker');
-    els.fields = $('#shapeFields');
-    els.summary = $('#summaryCard');
-    els.form = $('#roomForm');
-    els.name = $('#roomName');
-    els.roomType = $('#roomType');
-    els.commitBtn = $('#commitBtn');
-    els.cancelBtn = $('#cancelEdit');
-    els.modeHint = $('#modeHint');
-    els.list = $('#inventoryList');
-    els.empty = $('#emptyState');
-    els.invCount = $('#invCount');
-    els.totalArea = $('#totalArea');
-    els.totalAreaUnit = $('#totalAreaUnit');
-    els.totalAreaFt = $('#totalAreaFt');
-    els.roomCount = $('#roomCount');
-    els.largestRoom = $('#largestRoom');
-    els.largestArea = $('#largestArea');
-    els.netArea = $('#netArea');
-    els.netAreaFt = $('#netAreaFt');
-    els.planWrap = $('#planWrap');
-    els.modeToggle = $('#modeToggle');
-    els.tracePanel = $('#tracePanel');
-    els.sensorDot = $('#sensorDot');
-    els.sensorStatus = $('#sensorStatus');
-    els.traceHint = $('#traceHint');
-    els.enableSensors = $('#enableSensors');
-    els.startTrace = $('#startTrace');
-    els.traceActive = $('#traceActive');
-    els.markPoint = $('#markPoint');
-    els.stopTrace = $('#stopTrace');
-    els.tracePoints = $('#tracePoints');
-    els.traceResult = $('#traceResult');
-    els.tSteps = $('#tSteps');
-    els.tDist = $('#tDist');
-    els.tTime = $('#tTime');
-    els.tHead = $('#tHead');
-    els.strideInput = $('#strideInput');
-    els.strideUnit = $('#strideUnit');
-    els.parentSelect = $('#parentSelect');
-    els.positionSelect = $('#positionSelect');
-    els.openingsContainer = $('#openingsContainer');
-    els.addDoorBtn = $('#addDoorBtn');
-    els.addWindowBtn = $('#addWindowBtn');
-    els.modal = $('#sheetModal');
-    els.modalBody = $('#modalBody');
-    els.modalPrint = $('#modalPrint');
-    els.modalClose = $('#modalClose');
-    els.moveModal = $('#moveModal');
-    els.moveList = $('#moveList');
-    els.moveClose = $('#moveClose');
-    els.propFormModal = $('#propFormModal');
-    els.propForm = $('#propForm');
-    els.propFormTitle = $('#propFormTitle');
-    els.propFormSubmit = $('#propFormSubmit');
-    els.propFormClose = $('#propFormClose');
-    els.propFormCancel = $('#propFormCancel');
-    els.propName = $('#propName');
-    els.propAddress = $('#propAddress');
-    els.printRoot = $('#printRoot');
-    els.toast = $('#toast');
+  /* ========== bind / init ========== */
+  function bindEls() {
+    els = {
+      backBtn: $('#backBtn'), savePill: $('#savePill'), topTitle: $('#topTitle'), topSub: $('#topSub'),
+      screenProperties: $('#screenProperties'), screenProperty: $('#screenProperty'),
+      portfolioArea: $('#portfolioArea'), portfolioAreaUnit: $('#portfolioAreaUnit'), portfolioAreaFt: $('#portfolioAreaFt'),
+      propertyCount: $('#propertyCount'), portfolioRooms: $('#portfolioRooms'),
+      propertyList: $('#propertyList'), emptyProperties: $('#emptyProperties'), newPropBtn: $('#newPropBtn'),
+      totalArea: $('#totalArea'), totalAreaUnit: $('#totalAreaUnit'), totalAreaFt: $('#totalAreaFt'),
+      roomCount: $('#roomCount'), netArea: $('#netArea'), netAreaFt: $('#netAreaFt'),
+      modeHint: $('#modeHint'), modeToggle: $('#modeToggle'),
+      tracePanel: $('#tracePanel'), sensorDot: $('#sensorDot'), sensorStatus: $('#sensorStatus'),
+      enableSensors: $('#enableSensors'), startTrace: $('#startTrace'), traceActive: $('#traceActive'),
+      tSteps: $('#tSteps'), tDist: $('#tDist'), tTime: $('#tTime'), tHead: $('#tHead'),
+      tracePoints: $('#tracePoints'), markPoint: $('#markPoint'), stopTrace: $('#stopTrace'),
+      traceResult: $('#traceResult'), strideInput: $('#strideInput'), strideUnit: $('#strideUnit'),
+      roomForm: $('#roomForm'), name: $('#roomName'), roomType: $('#roomType'),
+      shapePicker: $('#shapePicker'), shapeFields: $('#shapeFields'),
+      openingsContainer: $('#openingsContainer'), addDoorBtn: $('#addDoorBtn'), addWindowBtn: $('#addWindowBtn'),
+      parentSelect: $('#parentSelect'),
+      summaryCard: $('#summaryCard'), commitBtn: $('#commitBtn'), cancelBtn: $('#cancelEdit'),
+      list: $('#inventoryList'), invCount: $('#invCount'), empty: $('#emptyState'),
+      sheetModal: $('#sheetModal'), modalBody: $('#modalBody'), modalPrint: $('#modalPrint'), modalClose: $('#modalClose'),
+      moveModal: $('#moveModal'), moveList: $('#moveList'), moveClose: $('#moveClose'),
+      propFormModal: $('#propFormModal'), propForm: $('#propForm'), propName: $('#propName'), propAddress: $('#propAddress'),
+      propFormSubmit: $('#propFormSubmit'), propFormCancel: $('#propFormCancel'), propFormClose: $('#propFormClose'), propFormTitle: $('#propFormTitle'),
+      printRoot: $('#printRoot'), toast: $('#toast')
+    };
+  }
 
-    load();
-    syncUnitButtons();
-    syncStrideInput();
-
-    /* Back */
+  function wireEvents() {
     els.backBtn.addEventListener('click', goBack);
-
-    /* Property list interactions */
+    els.newPropBtn.addEventListener('click', function () { openPropertyForm(); });
     els.propertyList.addEventListener('click', function (e) {
-      var actionBtn = e.target.closest('button[data-act]');
       var card = e.target.closest('.property-card'); if (!card) return;
       var id = card.dataset.id;
-      if (actionBtn) {
-        e.stopPropagation();
-        if (actionBtn.dataset.act === 'edit') openPropertyForm(id);
-        else if (actionBtn.dataset.act === 'delete') deleteProperty(id);
-        return;
-      }
+      var act = e.target.closest('[data-act]');
+      if (act) { if (act.dataset.act === 'edit') openPropertyForm(id); else if (act.dataset.act === 'delete') deleteProperty(id); return; }
       if (e.target.closest('.prop-body')) openProperty(id);
     });
     els.propertyList.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      var body = e.target.closest('.prop-body'); if (!body) return;
-      var card = body.closest('.property-card'); if (!card) return;
-      e.preventDefault(); openProperty(card.dataset.id);
+      if (e.key === 'Enter' || e.key === ' ') {
+        var body = e.target.closest('.prop-body'); if (!body) return;
+        e.preventDefault(); var card = body.closest('.property-card'); if (card) openProperty(card.dataset.id);
+      }
     });
-
-    els.newPropBtn.addEventListener('click', function () { openPropertyForm(null); });
-    els.propForm.addEventListener('submit', submitPropertyForm);
+    $$('[data-unit]').forEach(function (btn) {
+      btn.addEventListener('click', function () { state.unit = btn.dataset.unit; persist(); syncUnitButtons(); });
+    });
+    $$('[data-export]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var scope = btn.dataset.scope, kind = btn.dataset.export;
+        if (kind === 'json') exportJSON(scope);
+        else if (kind === 'csv') exportCSV(scope);
+        else if (kind === 'xls') exportXLS(scope);
+        else if (kind === 'print') printScope(scope);
+      });
+    });
+    $$('#modeToggle [data-mode]').forEach(function (btn) { btn.addEventListener('click', function () { setMode(btn.dataset.mode); }); });
+    $$('#shapePicker [data-shape]').forEach(function (btn) { btn.addEventListener('click', function () { setShape(btn.dataset.shape); }); });
+    els.enableSensors.addEventListener('click', requestSensors);
+    els.startTrace.addEventListener('click', startTrace);
+    els.stopTrace.addEventListener('click', stopTrace);
+    els.markPoint.addEventListener('click', markPoint);
+    els.strideInput.addEventListener('change', function () {
+      var v = parseFloat(els.strideInput.value);
+      if (isFinite(v) && v >= 0.3 && v <= 1.5) { state.stride = v; persist(); }
+    });
+    els.addDoorBtn.addEventListener('click', function () { addOpeningRow({ type:'door', wall:'bottom', offset:1.0, width:0.9 }); });
+    els.addWindowBtn.addEventListener('click', function () { addOpeningRow({ type:'window', wall:'top', offset:1.0, width:1.2 }); });
+    els.parentSelect.addEventListener('change', function () { state.draftParentId = els.parentSelect.value; });
+    els.roomForm.addEventListener('submit', commitRoom);
+    els.cancelBtn.addEventListener('click', function () { exitEditMode(); resetForm(); });
+    els.list.addEventListener('click', function (e) {
+      var li = e.target.closest('.room'); if (!li) return;
+      var id = li.dataset.id; var act = e.target.closest('[data-act]'); if (!act) return;
+      if (act.dataset.act === 'view') openSheet(id);
+      else if (act.dataset.act === 'edit') startEditRoom(id);
+      else if (act.dataset.act === 'delete') deleteRoom(id);
+    });
+    els.modalClose.addEventListener('click', closeSheet);
+    els.modalPrint.addEventListener('click', printSheet);
+    els.sheetModal.addEventListener('click', function (e) { if (e.target === els.sheetModal) closeSheet(); });
+    els.moveClose.addEventListener('click', function () { els.moveModal.hidden = true; document.body.style.overflow = ''; });
+    els.moveModal.addEventListener('click', function (e) { if (e.target === els.moveModal) { els.moveModal.hidden = true; document.body.style.overflow = ''; } });
     els.propFormClose.addEventListener('click', closePropertyForm);
     els.propFormCancel.addEventListener('click', closePropertyForm);
     els.propFormModal.addEventListener('click', function (e) { if (e.target === els.propFormModal) closePropertyForm(); });
-
-    els.moveClose.addEventListener('click', closeMoveModal);
-    els.moveModal.addEventListener('click', function (e) {
-      if (e.target === els.moveModal) { closeMoveModal(); return; }
-      var btn = e.target.closest('button[data-pid]'); if (!btn) return;
-      executeMove(btn.dataset.pid);
-    });
-
-    els.modalClose.addEventListener('click', closeSheet);
-    els.modalPrint.addEventListener('click', printCurrent);
-    els.modal.addEventListener('click', function (e) { if (e.target === els.modal) closeSheet(); });
-
+    els.propForm.addEventListener('submit', submitPropertyForm);
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      if (!els.modal.hidden) return closeSheet();
-      if (!els.moveModal.hidden) return closeMoveModal();
-      if (!els.propFormModal.hidden) return closePropertyForm();
+      if (e.key === 'Escape') {
+        if (!els.sheetModal.hidden) closeSheet();
+        if (!els.moveModal.hidden) { els.moveModal.hidden = true; document.body.style.overflow = ''; }
+        if (!els.propFormModal.hidden) closePropertyForm();
+      }
     });
+  }
 
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-unit]'); if (!btn) return;
-      setUnit(btn.dataset.unit);
-    });
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-export]'); if (!btn) return;
-      handleExport(btn.dataset.scope, btn.dataset.export);
-    });
-
-    els.modeToggle.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-mode]'); if (!btn) return;
-      setMode(btn.dataset.mode);
-    });
-    els.shapePicker.addEventListener('click', function (e) {
-      var btn = e.target.closest('.shape'); if (!btn) return;
-      setShape(btn.dataset.shape); toast(SHAPES[btn.dataset.shape].label + ' mode', 'ok');
-    });
-    els.name.addEventListener('input', updateSummary);
-    els.enableSensors.addEventListener('click', requestSensorPermission);
-    els.startTrace.addEventListener('click', startTrace);
-    els.stopTrace.addEventListener('click', function () { stopTrace(false); });
-    els.markPoint.addEventListener('click', markPoint);
-    els.strideInput.addEventListener('input', function () {
-      var u = UNITS[state.unit]; var v = parseFloat(els.strideInput.value);
-      if (!isFinite(v) || v <= 0) return; var m = v / u.factor;
-      if (m >= 0.30 && m <= 1.50) { state.stride = m; persist(); }
-    });
-    els.form.addEventListener('submit', commitRoom);
-    els.cancelBtn.addEventListener('click', function () { exitEditMode(); resetForm(); toast('Edit cancelled', 'ok'); });
-    els.list.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-act]'); if (!btn) return;
-      var li = btn.closest('.room'); if (!li) return;
-      var id = li.dataset.id, act = btn.dataset.act;
-      if (act === 'view') openSheet(id);
-      else if (act === 'edit') startEditRoom(id);
-      else if (act === 'move') openMoveRoom(id);
-      else if (act === 'delete') deleteRoom(id);
-    });
-
-    els.addDoorBtn.addEventListener('click', function () { addOpeningRow({ type: 'door', wall: 'bottom', offset: 1.0, width: 0.9 }); });
-    els.addWindowBtn.addEventListener('click', function () { addOpeningRow({ type: 'window', wall: 'top', offset: 1.0, width: 1.2 }); });
-
-    setShape('rect');
+  function init() {
+    bindEls();
+    wireEvents();
+    initCanvas();
+    load();
     renderPropertiesList();
     showScreen('properties');
-    initTrace();
-    persist();
+    syncUnitButtons();
+    setMode('manual');
+    setShape('rect');
+    if (els.strideInput) els.strideInput.value = state.stride;
+    if (els.strideUnit) els.strideUnit.textContent = UNITS[state.unit].short;
+    updateTraceMetrics();
+    renderTracePoints();
+    updateViewBox();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
